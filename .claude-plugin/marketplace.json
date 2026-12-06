@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "digital-product-factory",
+  "owner": {
+    "name": "Sven Kräuter",
+    "url": "https://github.com/5v3n"
+  },
+  "description": "Skills for an AI-powered digital product factory: from story map card to live, test-first, with one human in the loop.",
+  "plugins": [
+    {
+      "name": "rails-render-hosting",
+      "source": "./plugins/rails-render-hosting",
+      "description": "Host a Rails 8 app on Render with staging and production, Postgres via Supabase pooler, and a fast-forward release.",
+      "keywords": ["rails", "render", "hosting", "deployment", "supabase"]
+    }
+  ]
+}
