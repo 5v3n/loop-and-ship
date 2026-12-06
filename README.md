@@ -1,6 +1,10 @@
 # digital-product-factory
 What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet the ai powered digital product factory
 
+<!-- TODO when public: add the skills.sh badge, linking to https://www.skills.sh/5v3n/digital-product-factory
+     e.g. [![skills.sh](https://img.shields.io/badge/skills.sh-5v3n%2Fdigital--product--factory-black)](https://www.skills.sh/5v3n/digital-product-factory)
+     Check first whether skills.sh offers its own badge with install counts, and that `npx skills add 5v3n/digital-product-factory` finds all skills. -->
+
 ## The workflow
 
 <!-- TODO: diagram of the workflow, from story map card to live: setup once, then to-card, to-spec, (approval), implement, (acceptance on staging), release; practices underneath; statuses waiting/active alongside; who acts where (human vs agent). -->
