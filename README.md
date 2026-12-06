@@ -7,9 +7,9 @@ TODO: [![skills.sh](https://skills.sh/b/5v3n/digital-product-factory)](https://s
 
 ## The workflow
 
-<!-- TODO: diagram of the workflow, from story map card to live: setup once, then to-card, to-spec, (approval), implement, (acceptance on staging), release; practices underneath; statuses waiting/active alongside; who acts where (human vs agent). -->
+![From story map card to live: the team talks in team chat, Claude runs each step (draft)](docs/workflow-draft.png)
 
-**TODO:** a diagram of the whole flow goes here.
+Draft. Also as [PDF](docs/workflow-draft.pdf); source: [docs/workflow-draft.html](docs/workflow-draft.html).
 
 ## The plugin
 
@@ -60,7 +60,7 @@ Whoever asks Claude to run a step, in chat or anywhere else, needs a session wit
 
 Until the factory tracks itself (see the last item), open work lives here.
 
-- [ ] **Workflow diagram** for the section above: a draft exists (swimlane, team in chat vs Claude, gates and statuses). Content about 80% ready; the look is still too generic.
+- [ ] **Workflow diagram**: the draft is in the README (`docs/workflow-draft.*`). Content about 80% ready; the look is still too generic.
 - [ ] **Agent-neutral wording**, so the skills also run in Codex, Copilot and other agents: sender prefix `[<agent> via <name>]` instead of `[Claude via <name>]`; no Claude-only tool names (`add_repo`, `.claude/agents/`) without a neutral fallback; connectors described by job (story map, tracker, chat), not by product.
 - [ ] **Does the merge to staging need a human?** Today a person says "put it on staging" after the pull request. Check whether green CI plus an approved spec could send it to staging directly, keeping the human for acceptance and release.
 - [ ] **skills.sh badge** under the title when the repo goes public; check that `npx skills add 5v3n/digital-product-factory` lists every skill.
