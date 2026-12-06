@@ -62,6 +62,7 @@ Until the factory tracks itself (see the last item), open work lives here.
 
 - [ ] **Workflow diagram** for the section above: a draft exists (swimlane, team in chat vs Claude, gates and statuses). Content about 80% ready; the look is still too generic.
 - [ ] **Agent-neutral wording**, so the skills also run in Codex, Copilot and other agents: sender prefix `[<agent> via <name>]` instead of `[Claude via <name>]`; no Claude-only tool names (`add_repo`, `.claude/agents/`) without a neutral fallback; connectors described by job (story map, tracker, chat), not by product.
+- [ ] **Does the merge to staging need a human?** Today a person says "put it on staging" after the pull request. Check whether green CI plus an approved spec could send it to staging directly, keeping the human for acceptance and release.
 - [ ] **skills.sh badge** under the title when the repo goes public; check that `npx skills add 5v3n/digital-product-factory` lists every skill.
 - [ ] **The factory for the factory:** run `/setup-factory` on this repo with GitHub Issues as the tracker, and move this list there. Good test for a tracker other than Linear.
 
