@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "digital-product-factory",
+  "owner": {
+    "name": "Sven Kräuter",
+    "url": "https://github.com/5v3n"
+  },
+  "description": "Skills for an AI-powered digital product factory: from story map card to live, test-first, with one human in the loop.",
+  "plugins": [
+    {
+      "name": "digital-product-factory",
+      "source": "./plugins/digital-product-factory",
+      "description": "An AI-powered digital product factory: the workflow from story map card to live, test-first Rails development, and Rails hosting on Render.",
+      "keywords": ["workflow", "story-mapping", "tdd", "rails", "render"]
+    }
+  ]
+}
