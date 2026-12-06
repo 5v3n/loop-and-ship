@@ -8,5 +8,9 @@
   },
   "repository": "https://github.com/5v3n/digital-product-factory",
   "license": "MIT",
-  "skills": ["./skills/rails-render-hosting"]
+  "skills": [
+    "./skills/commands/setup-factory",
+    "./skills/practices/story-map-status",
+    "./skills/practices/rails-render-hosting"
+  ]
 }

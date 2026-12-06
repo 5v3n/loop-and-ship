@@ -1,0 +1,73 @@
+# Digital product factory: <product name>
+
+Configuration for the `digital-product-factory` skills in this repo. Written by `/setup-factory`; edit by hand or run it again. No secrets in this file.
+
+## People
+
+| Role | Who |
+|---|---|
+| Starts each step | <name(s)> |
+| Approves specs | <name(s)> |
+| Accepts on staging | <name(s)> (customer-facing text: <name(s)>) |
+| Gives the go to merge and release | <name> |
+| Merges and releases after the go | <the agent / name> |
+| Sets release tags | <the agent / name> |
+
+Address line in posts: `(<name(s)>)`. Agent messages start with `[Claude via <name>]`.
+
+## Story map
+
+| | |
+|---|---|
+| Tool | <Miro / other> |
+| Board | <URL> |
+| Frame | <frame title> (<frame id>) |
+| Bands (slices) | <band> = milestone "<milestone>"; <band> = milestone "<milestone>" |
+| Columns (steps) | <column names>; non-functional column: <name> |
+| Card title | `NN - Short title` |
+| Card number | <taken from the tracker issue / counted on card NN> |
+| Colors | live `#8fd14f`, in progress `#ff8c00`, open `#c4c4c4`, open question pink |
+| Layout notes | <band y-ranges, card size, anything the agent must know to place cards> |
+
+## Tracker
+
+| | |
+|---|---|
+| Tool | <Linear / GitHub Issues / other> |
+| Team / project | <team (KEY)>, project <id> |
+| Issue key in commits | `Linear: <KEY>-NN` |
+| Labels | non-functional: "<label>"; open question: "<label>"; bug: "<label>" |
+| Statuses | see below; all must exist in the tracker |
+
+Statuses in order (waiting / active): Backlog, Ready for Refinement, In Refinement, Ready for Delivery, In Specification, Ready for Spec Review, In Spec Review, Ready for Development, In Development, Ready for Review, In Review, Ready for Release, In Release, Done, Canceled.
+<Note any status the team leaves out or renames.>
+
+## Chat
+
+| | |
+|---|---|
+| Tool | <Slack / other> |
+| Channels | refinement: <#channel (id)>; specs, review, release: <#channel (id)>; team decisions: <#channel (id)> |
+| Thread rule | one short post per card, everything else in its thread |
+| Thread reply opener | <e.g. `_The gist:_`> |
+
+## Code and environments
+
+| | |
+|---|---|
+| Repo | <owner/repo> |
+| Stack skills | <e.g. digital-product-factory:rails-development, digital-product-factory:rails-render-hosting> |
+| Branch per card | `feature/NN-short-name` from `main` |
+| Merge | merge commit, no squash |
+| Staging | branch `main`, <URL>, service <id> |
+| Production | branch `production` (fast-forward only), <URL>, service <id> |
+| Tags | `card-NN` / `karte-NN` on the released commit |
+| Agents | <e.g. .claude/agents/spec.md, .claude/agents/implement.md> |
+
+## Language
+
+Cards, posts and specs in <language>. Code and commit messages in <language>.
+
+## Project rules
+
+<Anything this product adds to the factory rules, e.g. who must approve customer-facing text, blocked hosts, cost notes.>
