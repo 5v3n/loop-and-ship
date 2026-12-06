@@ -38,7 +38,7 @@ Command: runs only when a person asks for it. Load `factory-basics`, `story-map-
 
 - In the spec thread, gist first: pull request link and suite result, then anything that must happen before the merge (e.g. variables to fill on staging), then two or three sentences on what to accept.
 - Attach the pull request to the issue. **Ready for Review** means the change can be accepted, so set it only when it is on staging (or a preview): card "Ready for Review since <date>" with the link.
-- **Stop.** Merging and release belong to `release`, after a go. If `docs/factory.md` sets "Merge to staging: on green CI", that setting is the team's standing go: continue with `release` part 1 once CI is green.
+- **Stop.** Merging and release belong to `release`, after a go. If `docs/factory.md` sets "Merge to staging: on green CI", that setting is the team's standing go: continue with `release` part 1 once CI is green, within its guardrails.
 
 ## Never
 

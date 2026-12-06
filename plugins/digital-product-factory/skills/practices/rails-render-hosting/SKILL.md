@@ -79,7 +79,13 @@ How to run a Rails 8 app on Render with a staging and a production environment, 
 
 ## Pull request previews
 
-Keep them off (or "Manual" without the trigger in the PR title). A service preview copies all variables of the service it belongs to, including the database and analytics key, and would write into real data. Accept changes on staging instead.
+A service preview copies all variables of the service it belongs to, including the database and analytics key. So:
+
+- **On the production service: keep them off** (or "Manual" without the trigger in the PR title). A preview would write into real data.
+- **On the staging service: an option.** Each pull request gets its own URL to accept, with staging's variables (staging database, no analytics), and `main` stays free of unaccepted cards. All previews share the staging database: fine for one card at a time, but two cards with conflicting migrations would get in each other's way.
+- **Preview environments** (a full environment with its own database per pull request, defined in a Blueprint) separate cleanly but need a paid workspace.
+
+Without previews, accept changes on staging (see the guardrails in `release`).
 
 ## Render MCP
 

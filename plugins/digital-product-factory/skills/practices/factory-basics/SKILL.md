@@ -30,7 +30,7 @@ A chat's cost grows with the number of round trips: every request re-reads the w
 
 ## 3. A person starts each step
 
-Commands (`setup-factory`, `to-card`, `to-spec`, `implement`, `release`) run only when a person asks for them, in any words ("make this a card", "go for the spec", "ship it"). A finished step never starts the next one by itself.
+Commands (`setup-factory`, `to-card`, `to-spec`, `implement`, `release`) run only when a person asks for them, in any words ("make this a card", "go for the spec", "ship it"). A finished step never starts the next one by itself, unless `docs/factory.md` sets a **standing go** for that step (e.g. "Merge to staging: on green CI"). A standing go has guardrails in the command that uses it, and it is named in the thread like any other go ("merged to staging on green CI, standing go in docs/factory.md").
 
 - **A pointer is not a start.** "There is something new for you in #channel" means: read the thread. Act only on what the thread says.
 - **Read the thread before you answer.** If a person refers to something that does not match the state you know ("it's approved", "see Slack"), read the card's thread first, then answer.
