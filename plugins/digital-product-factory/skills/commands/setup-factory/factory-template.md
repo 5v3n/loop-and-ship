@@ -11,6 +11,8 @@ Configuration for the `digital-product-factory` skills in this repo. Written by 
 | Accepts on staging | <name(s)> (customer-facing text: <name(s)>) |
 | Gives the go to merge and release | <name> |
 | Merges and releases after the go | <the agent / name> |
+| Merge to staging | <on green CI / after the go> |
+| WIP limit in delivery | <number of cards, or none yet> |
 | Sets release tags | <the agent / name> |
 
 Address line in posts: `(<name(s)>)`. Agent messages start with `[Claude via <name>]`.

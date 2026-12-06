@@ -2,6 +2,19 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.8.0 (2026-12-06)
+
+Lessons from the first feature built with the factory (PhoDoodle3000, card 34 "preview images", refinement to live in one chat, without agents).
+
+- `factory-basics`: every thread reply starts with the sender, then the opener; read the card's thread before answering something that does not match the known state; take words strictly ("spec" is the test, not the card; a test report is not an acceptance; a yes is never widened to another step, a new repository or a pull request).
+- `to-card`: a refinement held in a private chat is also posted as the card's post in the channel, so the team sees it.
+- **Merge to staging on green CI** as a product setting (`docs/factory.md`, asked by `setup-factory`): then `implement` continues with `release` part 1 without a separate go; the go stays for production. Ready for Review only once the change is live on staging.
+- `release`: check the host (events, memory) after the first test on staging.
+- `setup-factory` and template: settings "Merge to staging" and "WIP limit in delivery".
+- `implement`: counter-check with an amendable commit rather than a stash.
+- `rails-development`: prefer a prebuilt Ruby over compiling (ask first); native libraries like libvips in CI, README and host.
+- `rails-render-hosting`: memory and CPU on 512 MB instances (`WEB_CONCURRENCY`, libvips limits, `oomKilled`), Render MCP `list_events` and `get_metrics`.
+
 ## 0.7.0 (2026-12-06)
 
 - New practice **`team-memory`**: three small shared files per product (state, decisions, open questions), read at the start, written back with one lock per sync, open team decisions posted to chat. Chats of different people hand work to each other asynchronously.

@@ -45,6 +45,12 @@ How to run a Rails 8 app on Render with a staging and a production environment, 
 
 **Order matters:** if new code needs a variable at boot, the variable must be filled on staging before the merge and on production before the fast-forward. Otherwise the start fails and Render keeps the previous version running.
 
+## Memory and CPU on small instances
+
+- Free and Starter have 512 MB; Free has 0.1 CPU and sleeps after 15 idle minutes (cold start about a minute), Starter 0.5 CPU and stays awake. Speed for CPU-bound work (image variants) comes from CPU, not RAM.
+- Puma reads `WEB_CONCURRENCY`. Two workers with three threads each already use about 340 MB idle in a Rails 8 app; image variants computed in parallel on first view then exceed 512 MB and Render kills the process (`oomKilled` in `list_events`, not visible in error tracking). Use `WEB_CONCURRENCY=0` (single mode, Puma recommends it for one worker) or `1`, and limit libvips (`Vips.concurrency_set(1)`, `Vips.cache_set_max(0)` in an initializer).
+- After the first test on staging, check `list_events` and `get_metrics` (memory), not only the page.
+
 ## Reading errors in the build or start log
 
 | Log line | Cause |
@@ -77,7 +83,7 @@ Keep them off (or "Manual" without the trigger in the PR title). A service previ
 
 ## Render MCP
 
-- **Can:** `list_services`, `get_service` (e.g. check the branch), `list_deploys`, `list_logs` (filter `type: build`, `text` with wildcards like `*rror*`), `trigger_deploy`, `update_environment_variables`.
+- **Can:** `list_services`, `get_service` (e.g. check the branch), `list_deploys`, `list_logs` (filter `type: build`, `text` with wildcards like `*rror*`; request timings are in the app log lines `Completed ... in <ms>`), `list_events` (restarts and their reason, e.g. `oomKilled`), `get_metrics` (memory, CPU), `trigger_deploy`, `update_environment_variables`.
 - **Cannot:** change branch, build command, start command or health check path; read the values of environment variables. Send the human to the dashboard or ask for a screenshot (values stay hidden), then verify with `get_service`; a settings change in the dashboard is sometimes not saved.
 - `trigger_deploy` and `submit_feedback` only after the human says okay.
 - A sandboxed agent shell often cannot reach `*.onrender.com`. Check through `list_deploys` and `list_logs` (request and app logs) instead.

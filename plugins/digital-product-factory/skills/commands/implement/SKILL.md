@@ -23,7 +23,7 @@ Command: runs only when a person asks for it. Load `factory-basics`, `story-map-
 1. **Green:** the simplest code that makes the approved spec pass. Use the framework's generators where it has them. Do not touch the approved spec.
 2. **Older specs that turn red** only because an approved flow changes (e.g. a redirect after login) may be adjusted: amend them into the spec commit and list each with file and line in the pull request and the thread. Any other change to a spec: stop and ask; a changed spec needs a new approval.
 3. **Whole suite green.**
-4. **Counter-check:** save the working state first (a commit you may still amend, or a stash you re-apply), then break the code on purpose in two or three targeted places (remove the owner check, shift a limit). The spec must turn red each time. Go back to the saved state.
+4. **Counter-check:** save the working state first, preferably as a commit you may still amend (a stash cannot be re-applied while local-only files, e.g. a temporary `.ruby-version`, are changed, and the working state is lost), then break the code on purpose in two or three targeted places (remove the owner check, shift a limit). The spec must turn red each time. Go back to the saved state.
 5. **Refactor** with the suite green; behaviour and specs stay unchanged.
 6. **Second commit** with only the implementation: `NN - Card title`, with the card and issue lines.
 
@@ -37,8 +37,8 @@ Command: runs only when a person asks for it. Load `factory-basics`, `story-map-
 ## Report and stop
 
 - In the spec thread, gist first: pull request link and suite result, then anything that must happen before the merge (e.g. variables to fill on staging), then two or three sentences on what to accept.
-- Issue → **Ready for Review**, pull request attached; card "Ready for Review since <date>" with the link.
-- **Stop.** Merging and release belong to `release`, after a go.
+- Attach the pull request to the issue. **Ready for Review** means the change can be accepted, so set it only when it is on staging (or a preview): card "Ready for Review since <date>" with the link.
+- **Stop.** Merging and release belong to `release`, after a go. If `docs/factory.md` sets "Merge to staging: on green CI", that setting is the team's standing go: continue with `release` part 1 once CI is green.
 
 ## Never
 

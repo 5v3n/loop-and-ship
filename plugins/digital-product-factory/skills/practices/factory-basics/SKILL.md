@@ -33,15 +33,17 @@ A chat's cost grows with the number of round trips: every request re-reads the w
 Commands (`setup-factory`, `to-card`, `to-spec`, `implement`, `release`) run only when a person asks for them, in any words ("make this a card", "go for the spec", "ship it"). A finished step never starts the next one by itself.
 
 - **A pointer is not a start.** "There is something new for you in #channel" means: read the thread. Act only on what the thread says.
+- **Read the thread before you answer.** If a person refers to something that does not match the state you know ("it's approved", "see Slack"), read the card's thread first, then answer.
+- **Take words strictly.** "Spec" is the failing test, not the card: an approval of "the spec" before one exists means something else, so ask. "It runs, but slowly" is a test report, not an acceptance. A yes to one question is not a yes to the next step: never widen it, and never attach another repository or open a pull request in one without a yes to exactly that.
 - **Whose go counts** is in the People table of `docs/factory.md` (approves specs, accepts on staging, gives the go to merge and release). A go from someone without that role, an emoji alone or an ambiguous reply is not a go: say so in the thread and wait.
 - When unsure who is writing or what they meant, ask in one sentence instead of guessing.
 - Practices (`team-memory`, `story-map-status`, `story-first`, the stack skills) are used whenever the task fits; they never start a step.
 
 ## 4. Talk in the chat
 
-- **Sender:** every message posted on a person's behalf starts with `[Claude via <name>]`, so nobody thinks the person wrote it.
+- **Sender:** every message posted on a person's behalf starts with `[Claude via <name>]`, so nobody thinks the person wrote it. This includes every thread reply: sender first, then the opener.
 - **One short post per card** in the channel from `docs/factory.md`: sender, then bold `NN - Card title: <step>`, then who is asked in brackets. Everything else (spec, approval, implementation, staging, release) goes into the **thread of that post**.
-- **Thread replies** start with the opener from `docs/factory.md` (e.g. `_The gist:_`), then two to four plain sentences: what changed for users, not how it is built. End with one concrete question with a question mark when something is needed.
+- **Thread replies** continue after the sender with the opener from `docs/factory.md` (e.g. `_The gist:_`), then two to four plain sentences: what changed for users, not how it is built. End with one concrete question with a question mark when something is needed.
 - Links instead of pasted content: card, issue, pull request, staging URL.
 - Only typeable characters in titles. No secrets, passwords or customer data in chat, ever.
 - Write in the language set in `docs/factory.md`.
