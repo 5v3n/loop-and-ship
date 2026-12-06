@@ -68,6 +68,7 @@ Until the factory tracks itself (see the last item), open work lives here.
 - [ ] **skills.sh badge** under the title when the repo goes public; check that `npx skills add 5v3n/digital-product-factory` lists every skill.
 - [ ] **Idea: an AI maturity model for self-assessment**, derived from the Kanban Maturity Model (personal optimization, then team optimization, and onward): single-player AI with a human in the loop, multiplayer AI with the team in the loop, and what comes after.
 - [ ] **Team memory in the repo or in a claude.ai project?** Project: every chat in the project reads it without repo access, but no history and claude.ai only. Repo (own branch): versioned, readable from any agent and surface, git replaces the lock, but everyone needs repo access. Try the repo variant with the factory for the factory.
+- [ ] **Watch the new Claude Projects** (coordinator, parallel threads, project memory; beta for Pro and Max since September 2026, Team and Enterprise planned). Still single-player today. Once a team can share one: can `team-memory` write into the project memory instead of its own files, and can `to-spec` and `implement` run as threads instead of agent files?
 - [ ] **The factory for the factory:** run `/setup-factory` on this repo with GitHub Issues as the tracker, and move this list there. Good test for a tracker other than Linear.
 
 ## Releases
