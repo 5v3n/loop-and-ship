@@ -11,22 +11,33 @@ TODO: [![skills.sh](https://skills.sh/b/5v3n/digital-product-factory)](https://s
 
 ## The plugin
 
-One plugin, `digital-product-factory`, built like [mattpocock/skills](https://github.com/mattpocock/skills): **commands** you start yourself, which orchestrate a step, and **practices** the agent picks up when the task fits. A command may use practices, never another command, so a human starts each step.
+One plugin, `digital-product-factory`, built like [mattpocock/skills](https://github.com/mattpocock/skills): **commands**, which orchestrate a step, and **practices**, which the agent picks up when the task fits. A command may use practices, never another command, so a human starts each step.
+
+Unlike a CLI-only setup, the factory is meant to run where the team talks: in Slack or Teams threads, in a DM, or in a chat with Claude. Nobody types `/to-card` there. A person asks in their own words ("make this a card", "go for the spec"), and the session behind the chat loads the command. A pointer like "there is something new for you" only makes Claude read the thread; the go from the right person, as set in `docs/factory.md`, starts the step.
 
 | Skill | Kind | What it does | Status |
 |---|---|---|---|
 | [`setup-factory`](plugins/digital-product-factory/skills/commands/setup-factory/SKILL.md) | command | Once per product repo: people, story map, tracker, chat, environments → `docs/factory.md` | ready |
-| `to-card` | command | From a refinement (chat or meeting) to a card with an acceptance criterion, on the map and in the tracker | next |
+| [`to-card`](plugins/digital-product-factory/skills/commands/to-card/SKILL.md) | command | From a refinement (chat or meeting) to a card with an acceptance criterion, on the map and in the tracker | ready |
 | `to-spec` | command | Write the failing spec (red) and post it for approval | next |
 | `implement` | command | Make it green, refactor, open the pull request | next |
 | `release` | command | Merge after the go, acceptance on staging, fast-forward to production | next |
 | `ask-factory` | command | Which step fits where you are | next |
+| [`factory-basics`](plugins/digital-product-factory/skills/practices/factory-basics/SKILL.md) | practice | Where settings come from, who may start a step and whose go counts, how to talk in chat threads | ready |
 | [`story-map-status`](plugins/digital-product-factory/skills/practices/story-map-status/SKILL.md) | practice | Map leads, tracker mirrors; waiting/active statuses; flow efficiency | ready |
 | `tdd` | practice | Story-map-driven test-first with RSpec | next |
 | `rails-development` | practice | Coding rules for Rails | next |
 | [`rails-render-hosting`](plugins/digital-product-factory/skills/practices/rails-render-hosting/SKILL.md) | practice | Ruby on Rails, Rails on Render: staging and production, Supabase pooler, environment variables, release by fast-forward, build errors, Render MCP | ready |
 
 Everything about one product (boards, channels, URLs, who approves) lives in `docs/factory.md` in that product's repo, written by `/setup-factory`.
+
+## What a session needs
+
+Whoever asks Claude to run a step, in chat or anywhere else, needs a session with:
+- this plugin enabled (an organization marketplace with default access does this for everyone),
+- access to the product repo (GitHub app access for that repo),
+- the connectors for story map, tracker and chat, authorized for the right team or workspace,
+- `docs/factory.md` in the product repo (`/setup-factory`).
 
 ## Install
 

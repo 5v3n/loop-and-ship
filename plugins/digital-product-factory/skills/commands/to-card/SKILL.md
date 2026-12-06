@@ -1,0 +1,33 @@
+---
+name: to-card
+description: "Use when a person asks to turn a refinement into a card: from a chat thread, meeting notes or a conversation to a story with an acceptance criterion, on the story map and in the tracker; post open questions for refinement; or pull cards the team added in a meeting into the tracker. Stops before the spec."
+---
+
+# /to-card
+
+Command: runs only when a person asks for it. Load `factory-basics` and `story-map-status` first, and read `docs/factory.md`.
+
+Refinement means: idea, discussion, decision. This command turns its result into a card everyone can see on the map and measure in the tracker. Every spec later grows from the card's acceptance criterion: **no acceptance criterion, no spec.**
+
+## From a thread or a conversation
+
+1. **Read the source** the person points to (thread, notes, this conversation). Write a user story and an acceptance criterion from what is there. Invent nothing. If something is unclear, it becomes a question, not an assumption. If the whole thing is an untested assumption rather than a clear need, make the card pink (open question).
+2. **Number:** follow the rule in `docs/factory.md` (e.g. create the tracker issue first and use its number, or take the next number from a counter card and count it up in the same step). Numbers are never reused.
+3. **Card** on the story map, in the frame from the settings: title `NN - Short title`, description with story, acceptance criterion, origin (where it came from and who said it) and the link to the issue. Band and column as discussed; without one, the band for ideas/inbox. Grey, or pink for an open question.
+4. **Issue** in the tracker, mirrored as in `story-map-status`: same title, short description with the link back to the card, band → milestone, labels. Status:
+   - Backlog: captured, nothing more yet.
+   - Ready for Refinement: open questions, or picked for clarification.
+   - Ready for Delivery: definition of ready met (story, acceptance criterion, questions answered or consciously parked, band and column set).
+5. **Open questions** go to the refinement channel as one post per card: sender, bold `NN - Card title: Refinement` and who is asked; the questions numbered, each with a proposal where one is obvious; the card link; last line asking to reply in the thread. The post alone does not change the status. The first answer in the thread does: In Refinement.
+6. **Report** in the source thread (or the chat): card number, links to card and issue, status, and what is still open.
+
+## After a meeting on the map
+
+The team refined directly on the story map. When a person asks to pull the new cards in:
+- Find cards without a tracker issue, create the issues, and mirror band, column and color.
+- Check each card: number assigned by the rule? Acceptance criterion there? If not, ask instead of filling it in.
+- Set the status each card has really reached; report the list in one short message.
+
+## Stop
+
+The command ends with the card and the issue. It never starts the spec: that is `/to-spec`, and a person starts it.
