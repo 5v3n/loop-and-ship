@@ -3,6 +3,8 @@ What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet 
 
 TODO: [![skills.sh](https://skills.sh/b/5v3n/digital-product-factory)](https://skills.sh/5v3n/digital-product-factory)
 
+**Multiplayer by design.** Claude chats belong to one person, even on team plans: nobody else writes in your chat. Product work is a team sport. The factory moves the work into the team's own chat (Slack, Teams), where several people talk in one thread, ask Claude in plain words, and approve, accept and ship. Roles decide whose go counts. The state lives where everyone can see it: story map, tracker, repo and thread, not inside one person's chat.
+
 ## The workflow
 
 <!-- TODO: diagram of the workflow, from story map card to live: setup once, then to-card, to-spec, (approval), implement, (acceptance on staging), release; practices underneath; statuses waiting/active alongside; who acts where (human vs agent). -->
@@ -44,7 +46,7 @@ The skills are the same everywhere. What differs is how a step is started and wh
 | Who writes | one person | one person | several people; a go counts only from the role set in `docs/factory.md` |
 | Typical use | developers, heavy steps with agents | one person steering the flow | the team: refinement, approval, acceptance |
 
-Most skill collections target developers in the CLI. This one is built for a team working in chat, with the CLI as one of three places to work.
+Most skill collections target one developer in the CLI. This one is built for a team working together in chat, with the CLI and claude.ai as places where one person works on their own.
 
 ## What a session needs
 
