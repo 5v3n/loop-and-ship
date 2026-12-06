@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>From story map card to live</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1320px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 1228px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Swimlane · digital product factory</p>
+    <h1>From story map card to live</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 56 1228 416" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="factory-workflow-title factory-workflow-desc">
+<title id="factory-workflow-title">From story map card to live</title>
+<desc id="factory-workflow-desc">The team talks in a shared chat and asks Claude in plain words to make a story, approves the spec, asks to merge and to ship; Claude turns each request into the next step, from card and spec to implementation, staging and production.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker></defs>
+<rect x="0" y="56" width="1228" height="416" fill="#f5f5f5"/>
+<line x1="48" y1="80" x2="1180" y2="80" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+<line x1="48" y1="216" x2="1180" y2="216" stroke="rgba(45,49,66,0.1)" stroke-width="1"/>
+<line x1="48" y1="352" x2="1180" y2="352" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+<line x1="172" y1="80" x2="172" y2="352" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+<text x="56" y="144" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.18em">TEAM</text>
+<text x="56" y="160" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">in team chat:</text>
+<text x="56" y="172" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">Slack, Teams</text>
+<text x="56" y="276" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.18em">CLAUDE</text>
+<text x="56" y="292" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">plugin + repo</text>
+<path d="M 284,148 H 338 Q 346,148 346,156 V 256" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="396" y1="278" x2="408" y2="278" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 508,278 H 562 Q 570,278 570,270 V 170" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 660,148 H 674 Q 682,148 682,156 V 256" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M 732,278 H 786 Q 794,278 794,270 V 176" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 884,148 H 898 Q 906,148 906,156 V 256" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 956,278 H 1010 Q 1018,278 1018,270 V 176" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 1108,148 H 1122 Q 1130,148 1130,156 V 256" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<text x="234" y="116" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle">In Refinement</text>
+<path d="M 192,126 H 276 Q 284,126 284,134 V 162 Q 284,170 276,170 H 210 L 196,180 L 198,170 H 192 Q 184,170 184,162 V 134 Q 184,126 192,126 Z" fill="rgba(79,93,117,0.10)" stroke="#5c6880" stroke-width="1" stroke-linejoin="round"/>
+<text x="234" y="143" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">“Turn this thread</text>
+<text x="234" y="158" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">into a story”</text>
+<text x="570" y="116" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle">In Spec Review</text>
+<path d="M 488,126 H 652 Q 660,126 660,134 V 162 Q 660,170 652,170 H 506 L 492,180 L 494,170 H 488 Q 480,170 480,162 V 134 Q 480,126 488,126 Z" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1" stroke-linejoin="round"/>
+<text x="570" y="143" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">“The specs are looking good,</text>
+<text x="570" y="157" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">it’s ready for development”</text>
+<text x="794" y="112" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle">Ready for Review</text>
+<path d="M 712,122 H 876 Q 884,122 884,130 V 170 Q 884,178 876,178 H 730 L 716,188 L 718,178 H 712 Q 704,178 704,170 V 130 Q 704,122 712,122 Z" fill="rgba(79,93,117,0.10)" stroke="#5c6880" stroke-width="1" stroke-linejoin="round"/>
+<text x="794" y="139" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">“Looks done, put it on</text>
+<text x="794" y="153" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">staging so we can</text>
+<text x="794" y="167" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">click through it”</text>
+<text x="1018" y="112" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle">In Review</text>
+<path d="M 936,122 H 1100 Q 1108,122 1108,130 V 170 Q 1108,178 1100,178 H 954 L 940,188 L 942,178 H 936 Q 928,178 928,170 V 130 Q 928,122 936,122 Z" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1" stroke-linejoin="round"/>
+<text x="1018" y="139" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">“We all clicked through the</text>
+<text x="1018" y="153" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">new feature, we all agreed:</text>
+<text x="1018" y="167" fill="#2d3142" font-size="10" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">let’s ship it!”</text>
+<rect x="296" y="256" width="100" height="44" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="346" y="275" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">to-card</text>
+<text x="346" y="289" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">card + issue</text>
+<text x="346" y="316" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle">Ready for Delivery</text>
+<rect x="408" y="256" width="100" height="44" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="458" y="275" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">to-spec</text>
+<text x="458" y="289" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">red spec, post</text>
+<text x="458" y="316" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle">In Specification</text>
+<rect x="632" y="256" width="100" height="44" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="682" y="275" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">implement</text>
+<text x="682" y="289" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">green, PR</text>
+<text x="682" y="316" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle">In Development</text>
+<rect x="856" y="256" width="100" height="44" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="906" y="275" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">release</text>
+<text x="906" y="289" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">main, staging</text>
+<rect x="1080" y="256" width="100" height="44" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="1130" y="275" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">release</text>
+<text x="1130" y="289" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">production</text>
+<text x="1130" y="316" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace" text-anchor="middle">In Release, Done</text>
+<text x="48" y="380" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">ONCE PER REPO</text>
+<text x="184" y="380" fill="#2d3142" font-size="9" font-family="'Geist', sans-serif">setup-factory writes docs/factory.md: people, story map, tracker, chat, environments. Every step reads it.</text>
+<text x="48" y="400" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">PRACTICES</text>
+<text x="184" y="400" fill="#2d3142" font-size="9" font-family="'Geist', sans-serif">factory-basics · story-map-status · story-first · rspec · rails-development · rails-render-hosting</text>
+<line x1="48" y1="420" x2="1180" y2="420" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="48" y="438" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+<path d="M 50,450 H 60 Q 62,450 62,452 V 458 Q 62,460 60,460 H 55 L 50,464 L 51,460 H 50 Q 48,460 48,458 V 452 Q 48,450 50,450 Z" fill="rgba(79,93,117,0.10)" stroke="#5c6880" stroke-width="1" stroke-linejoin="round"/><text x="68" y="458" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">What a person says in team chat</text>
+<path d="M 222,450 H 232 Q 234,450 234,452 V 458 Q 234,460 232,460 H 227 L 222,464 L 223,460 H 222 Q 220,460 220,458 V 452 Q 220,450 222,450 Z" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1" stroke-linejoin="round"/><text x="240" y="458" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Main gates: what is built, what goes live</text>
+<rect x="460" y="450" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="480" y="458" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Claude command</text>
+<line x1="584" y1="455" x2="612" y2="455" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/><text x="620" y="458" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Handoff: a person asks, Claude starts</text>
+<text x="840" y="458" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">status in the tracker: mono text</text>
+<text x="614" y="276" fill="#2d3142" fill-opacity="0.07" font-size="96" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle" letter-spacing="0.12em" transform="rotate(-12 614 264)">DRAFT DRAFT DRAFT</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>
