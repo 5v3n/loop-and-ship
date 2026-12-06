@@ -1,10 +1,11 @@
 ---
 name: setup-factory
-description: "Set up a product repo for the digital product factory: ask for people and roles, story map, tracker, chat, environments and language, check what the connected tools can see, and write docs/factory.md plus a pointer in CLAUDE.md. Run once per product repo, and again when something changes."
-disable-model-invocation: true
+description: "Use when a person asks to set up a product (repo) for the digital product factory, or to change its settings: ask for people and roles, story map, tracker, chat, environments and language, check what the connected tools can see, and write docs/factory.md plus a pointer in CLAUDE.md. Run once per product repo, and again when something changes."
 ---
 
 # /setup-factory
+
+Command: runs only when a person asks for it (see `factory-basics`).
 
 Every other factory skill reads `docs/factory.md` in the product repo for names, URLs and rules. This command writes it. The skills stay generic; everything about one product lives in that file.
 
