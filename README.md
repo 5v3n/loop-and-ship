@@ -26,7 +26,7 @@ Unlike a CLI-only setup, the factory is meant to run where the team talks: in Sl
 | [`factory-basics`](plugins/digital-product-factory/skills/practices/factory-basics/SKILL.md) | practice | Where settings come from, who may start a step and whose go counts, how to talk in chat threads | ready |
 | [`story-map-status`](plugins/digital-product-factory/skills/practices/story-map-status/SKILL.md) | practice | Map leads, tracker mirrors; waiting/active statuses; flow efficiency | ready |
 | [`tdd`](plugins/digital-product-factory/skills/practices/tdd/SKILL.md) | practice | Story-map-driven test-first with RSpec | ready |
-| `rails-development` | practice | Coding rules for Rails | next |
+| [`rails-development`](plugins/digital-product-factory/skills/practices/rails-development/SKILL.md) | practice | Coding rules for Rails 8: session setup, built-ins before gems, two languages, request and browser specs, journeys, parallel agents | ready |
 | [`rails-render-hosting`](plugins/digital-product-factory/skills/practices/rails-render-hosting/SKILL.md) | practice | Ruby on Rails, Rails on Render: staging and production, Supabase pooler, environment variables, release by fast-forward, build errors, Render MCP | ready |
 
 Everything about one product (boards, channels, URLs, who approves) lives in `docs/factory.md` in that product's repo, written by `/setup-factory`.
