@@ -58,7 +58,7 @@ How to run a Rails 8 app on Render with a staging and a production environment, 
 
 ## Merge, acceptance on staging, release
 
-1. **Merge to `main`** only after the human's explicit go, with CI green, no conflicts and any new variables filled. Use a merge commit, not squash, so the history shows what went live together. With the GitHub CLI: `gh api -X PUT repos/<owner>/<repo>/pulls/<n>/merge -f merge_method=merge -f sha=<head-sha>`. Name who gave the go in the merge message. No go, no merge.
+1. **Merge to `main`** only after the human's explicit go, with CI green, no conflicts and any new variables filled. With the GitHub CLI: `gh api -X PUT repos/<owner>/<repo>/pulls/<n>/merge -f merge_method=<merge|squash|rebase> -f sha=<head-sha>`. Name who gave the go in the merge message. No go, no merge.
 2. **Staging deploys** after CI on `main` is green (usually two to three minutes). Check with `list_deploys` that the staging service is `live` on the merge commit, then post the staging URL. Production is untouched.
 3. **Acceptance on staging** by the human. If rejected: fix or revert on `main`; production is not affected.
 4. **Release after the human's go** by fast-forwarding `production`, never by a commit of its own:
