@@ -4,7 +4,7 @@ All notable changes to the `digital-product-factory` plugin. Versions match `plu
 
 ## 0.8.0 (2026-12-06)
 
-Lessons from the first feature built with the factory (PhoDoodle3000, card 34 "preview images", refinement to live in one chat, without agents).
+Lessons from the first feature built end to end with the factory (refinement to live in one chat, without agents).
 
 - `factory-basics`: every thread reply starts with the sender, then the opener; read the card's thread before answering something that does not match the known state; take words strictly ("spec" is the test, not the card; a test report is not an acceptance; a yes is never widened to another step, a new repository or a pull request).
 - `to-card`: a refinement held in a private chat is also posted as the card's post in the channel, so the team sees it.

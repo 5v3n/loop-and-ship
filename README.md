@@ -63,9 +63,8 @@ Until the factory tracks itself (see the last item), open work lives here.
 
 - [ ] **Workflow diagram**: the draft is in the README (`docs/workflow-draft.*`). Content about 80% ready; the look is still too generic.
 - [ ] **Agent-neutral wording**, so the skills also run in Codex, Copilot and other agents: sender prefix `[<agent> via <name>]` instead of `[Claude via <name>]`; no Claude-only tool names (`add_repo`, `.claude/agents/`) without a neutral fallback; connectors described by job (story map, tracker, chat), not by product.
-- [x] **Does the merge to staging need a human?** No (decided 2026-12-06 with PhoDoodle3000): "Merge to staging: on green CI" is a setting in `docs/factory.md`; the human stays for acceptance and release (0.8.0).
+- [x] **Does the merge to staging need a human?** No (decided 2026-12-06): "Merge to staging: on green CI" is a setting in `docs/factory.md`; the human stays for acceptance and release (0.8.0).
 - [ ] **WIP limit instead of a go after the spec:** after the spec approval, `implement` could start right away as long as the WIP limit in delivery allows; otherwise not too many features run at once. The setting exists (0.8.0); the commands do not check it yet.
-- [ ] **Prebuilt Ruby in product skills:** PhoDoodle3000's account skill `pd3k-entwicklung` still names `rbenv install` (compiling) as the normal way; switch it to the prebuilt package like `rails-development` (0.8.0).
 - [ ] **Clarify the license** before going public: MIT for now; check whether it fits skills that are mostly prose (alternatives: Apache 2.0, CC BY 4.0 for docs), and who holds the copyright.
 - [ ] **skills.sh badge** under the title when the repo goes public; check that `npx skills add 5v3n/digital-product-factory` lists every skill.
 - [ ] **Idea: an AI maturity model for self-assessment**, derived from the Kanban Maturity Model (personal optimization, then team optimization, and onward): single-player AI with a human in the loop, multiplayer AI with the team in the loop, and what comes after.
