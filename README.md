@@ -1,9 +1,9 @@
 # digital-product-factory
 What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet the ai powered digital product factory
 
-<!-- TODO when public: add the skills.sh badge, linking to https://www.skills.sh/5v3n/digital-product-factory
-     e.g. [![skills.sh](https://img.shields.io/badge/skills.sh-5v3n%2Fdigital--product--factory-black)](https://www.skills.sh/5v3n/digital-product-factory)
-     Check first whether skills.sh offers its own badge with install counts, and that `npx skills add 5v3n/digital-product-factory` finds all skills. -->
+<!-- TODO when public: add the skills.sh badge right under the title:
+     [![skills.sh](https://skills.sh/b/5v3n/digital-product-factory)](https://skills.sh/5v3n/digital-product-factory)
+     Check first that `npx skills add 5v3n/digital-product-factory` finds all skills. -->
 
 ## The workflow
 
@@ -32,6 +32,20 @@ Unlike a CLI-only setup, the factory is meant to run where the team talks: in Sl
 | [`rails-render-hosting`](plugins/digital-product-factory/skills/practices/rails-render-hosting/SKILL.md) | practice | Ruby on Rails, Rails on Render: staging and production, Supabase pooler, environment variables, release by fast-forward, build errors, Render MCP | ready |
 
 Everything about one product (boards, channels, URLs, who approves) lives in `docs/factory.md` in that product's repo, written by `/setup-factory`.
+
+## Where it runs
+
+The skills are the same everywhere. What differs is how a step is started and what the session brings along.
+
+| | Claude Code (CLI) | claude.ai (chat, project) | Team chat (Slack, Teams) |
+|---|---|---|---|
+| Start a step | `/digital-product-factory:to-spec 12`, or in words | in words: "write the spec for card 12" | in the card's thread: "go for the spec" |
+| Repo | checked out locally | attached to the session | attached to the session |
+| `docs/factory.md` | read from the checkout | from the repo, else from project knowledge | from the repo |
+| Who writes | one person | one person | several people; a go counts only from the role set in `docs/factory.md` |
+| Typical use | developers, heavy steps with agents | one person steering the flow | the team: refinement, approval, acceptance |
+
+Most skill collections target developers in the CLI. This one is built for a team working in chat, with the CLI as one of three places to work.
 
 ## What a session needs
 
