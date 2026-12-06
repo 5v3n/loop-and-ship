@@ -5,7 +5,9 @@ description: "Use when a person asks where a card or the whole board stands, wha
 
 # /ask-factory
 
-Command: runs only when a person asks. Load `factory-basics` and `story-map-status`, and read `docs/factory.md`. This command only reads and answers; it starts no step.
+Command: runs only when a person asks. This command only reads and answers; it starts no step.
+
+**Keep it to one or two rounds** (see "Cost-effective by default" in `factory-basics`): load `factory-basics` and `story-map-status` together, and in the same round fetch `docs/factory.md` (single file, no clone) and the tracker issues. If this session already holds the board state, answer from it and only fill gaps. Open card threads only for cards that wait on someone, to name whom.
 
 ## For one card
 

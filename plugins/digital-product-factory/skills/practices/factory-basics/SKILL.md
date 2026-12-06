@@ -11,14 +11,24 @@ The factory runs where the team talks: in chat threads, not in a terminal. Behin
 
 Every command needs `docs/factory.md` of the product (people, story map, tracker, chat, environments, language). Look in this order and say where you found it:
 
-1. The product repo in this session: read `docs/factory.md`.
-2. Repo not attached: attach it if the session can (e.g. `add_repo`), then read it. Or read the single file through GitHub.
-3. No repo access: the product's project knowledge, if it holds a copy.
-4. Nothing found: ask the person, and suggest `/setup-factory`.
+1. The product repo is already in this session: read `docs/factory.md`.
+2. Repo not attached and the step only reads or talks (status, card, approval, release): fetch the single file in one call (e.g. `gh api repos/<owner>/<repo>/contents/docs/factory.md -H "Accept: application/vnd.github.raw"`). Do not attach and clone a repo just to read one file.
+3. The step writes code or specs: attach and clone the repo, then read the file there.
+4. No repo access: the product's project knowledge, if it holds a copy.
+5. Nothing found: ask the person, and suggest `/setup-factory`.
 
 Never fill gaps from memory or from another product's settings.
 
-## 2. A person starts each step
+## 2. Cost-effective by default
+
+A chat's cost grows with the number of round trips: every request re-reads the whole base (system prompt, instructions, tool and skill lists). Measured on 2026-12-06: a status question answered from memory files and one tracker query took 4 requests; the same question answered again through a command took 8 more and about 2.5 times the tokens, with no new content.
+
+- **Batch:** load every skill a step needs in one round, and send independent reads (tracker, board, thread, settings file) in parallel.
+- **Reuse:** do not re-read what this session already read and nothing changed since; do not reload a skill that is loaded.
+- **Read only what is missing:** if memory files and the tracker already answer the question, answer; open threads or the board only for the cards where they add something.
+- **No clone without code** (see 1).
+
+## 3. A person starts each step
 
 Commands (`setup-factory`, `to-card`, `to-spec`, `implement`, `release`) run only when a person asks for them, in any words ("make this a card", "go for the spec", "ship it"). A finished step never starts the next one by itself.
 
@@ -27,7 +37,7 @@ Commands (`setup-factory`, `to-card`, `to-spec`, `implement`, `release`) run onl
 - When unsure who is writing or what they meant, ask in one sentence instead of guessing.
 - Practices (`story-map-status`, `story-first`, the stack skills) are used whenever the task fits; they never start a step.
 
-## 3. Talk in the chat
+## 4. Talk in the chat
 
 - **Sender:** every message posted on a person's behalf starts with `[Claude via <name>]`, so nobody thinks the person wrote it.
 - **One short post per card** in the channel from `docs/factory.md`: sender, then bold `NN - Card title: <step>`, then who is asked in brackets. Everything else (spec, approval, implementation, staging, release) goes into the **thread of that post**.
@@ -38,7 +48,7 @@ Commands (`setup-factory`, `to-card`, `to-spec`, `implement`, `release`) run onl
 - Before posting to a channel the settings do not name, check its description; if it says this kind of message belongs elsewhere, ask.
 - Read the channel before posting: if the card already has a post, answer in its thread instead of posting again.
 
-## 4. What a session needs
+## 5. What a session needs
 
 For a person to run the factory from chat, their session needs:
 - this plugin enabled (an organization marketplace with default access does this for everyone),
