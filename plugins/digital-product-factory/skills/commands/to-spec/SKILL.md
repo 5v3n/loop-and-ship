@@ -5,7 +5,7 @@ description: "Use when a person asks to start the spec for a card: write the fai
 
 # /to-spec
 
-Command: runs only when a person asks for it. Load `factory-basics`, `story-map-status`, `tdd` and the stack skills named in `docs/factory.md` first.
+Command: runs only when a person asks for it. Load `factory-basics`, `story-map-status`, `story-first` and the stack skills named in `docs/factory.md` first.
 
 The spec is the definition of done. The human approves **what** is checked, not the code. So the spec is written first, shown in plain words, and approved before anyone builds.
 
