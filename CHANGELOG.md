@@ -2,6 +2,21 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.8.0 (2026-12-06)
+
+Lessons from the first feature built end to end with the factory (refinement to live in one chat, without agents).
+
+- `factory-basics`: every thread reply starts with the sender, then the opener; read the card's thread before answering something that does not match the known state; take words strictly ("spec" is the test, not the card; a test report is not an acceptance; a yes is never widened to another step, a new repository or a pull request).
+- `to-card`: a refinement held in a single-player chat (e.g. a claude.ai chat only one person sees) is also posted as the card's post in the channel, so the team sees it.
+- **Standing go:** a step may start without a person's go only if `docs/factory.md` sets a standing go for it (`factory-basics`). First one: **merge to staging on green CI** (asked by `setup-factory`); `implement` then continues with `release` part 1, with guardrails: at most one unaccepted card on staging, no new environment variables or data-changing migrations, named in the thread. The go stays for production. Ready for Review only once the change is live on staging.
+- Workflow diagram: the merge to staging is a standing go (dashed), no longer a person's sentence; team-memory listed with the practices.
+- `rails-render-hosting`: pull request previews as an option on the staging service (not on production); preview environments need a paid workspace.
+- `release`: check the host (events, memory) after the first test on staging.
+- `setup-factory` and template: settings "Merge to staging" and "WIP limit in delivery".
+- `implement`: counter-check with an amendable commit rather than a stash.
+- `rails-development`: prefer a prebuilt Ruby over compiling (ask first); native libraries like libvips in CI, README and host.
+- `rails-render-hosting`: memory and CPU on 512 MB instances (`WEB_CONCURRENCY`, libvips limits, `oomKilled`), Render MCP `list_events` and `get_metrics`.
+
 ## 0.7.0 (2026-12-06)
 
 - New practice **`team-memory`**: three small shared files per product (state, decisions, open questions), read at the start, written back with one lock per sync, open team decisions posted to chat. Chats of different people hand work to each other asynchronously.
