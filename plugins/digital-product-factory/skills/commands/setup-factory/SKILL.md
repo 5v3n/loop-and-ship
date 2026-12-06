@@ -26,7 +26,8 @@ Ask in small batches, at most four questions at a time, with your best guess as 
 3. **Tracker:** tool, team and project, labels for non-functional, open question and bug.
 4. **Chat:** channels for refinement, for specs/review/release, for team decisions; the name in the `[Claude via <name>]` prefix; the opener for thread replies.
 5. **Code and environments:** stack skills, staging and production branches and URLs, hosting service IDs, merge style, tag format, agents.
-6. **Language** for cards, posts and specs, and for code and commits.
+6. **Team memory:** where the shared memory files live (a shared claude.ai project folder or a folder in the repo), their names, the lock file, the channel for team decisions.
+7. **Language** for cards, posts and specs, and for code and commits.
 
 ## Check
 

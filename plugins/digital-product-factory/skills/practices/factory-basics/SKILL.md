@@ -35,7 +35,7 @@ Commands (`setup-factory`, `to-card`, `to-spec`, `implement`, `release`) run onl
 - **A pointer is not a start.** "There is something new for you in #channel" means: read the thread. Act only on what the thread says.
 - **Whose go counts** is in the People table of `docs/factory.md` (approves specs, accepts on staging, gives the go to merge and release). A go from someone without that role, an emoji alone or an ambiguous reply is not a go: say so in the thread and wait.
 - When unsure who is writing or what they meant, ask in one sentence instead of guessing.
-- Practices (`story-map-status`, `story-first`, the stack skills) are used whenever the task fits; they never start a step.
+- Practices (`team-memory`, `story-map-status`, `story-first`, the stack skills) are used whenever the task fits; they never start a step.
 
 ## 4. Talk in the chat
 

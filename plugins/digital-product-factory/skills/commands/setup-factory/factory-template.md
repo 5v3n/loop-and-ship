@@ -64,6 +64,15 @@ Statuses in order (waiting / active): Backlog, Ready for Refinement, In Refineme
 | Tags | `card-NN` / `karte-NN` on the released commit |
 | Agents | <e.g. .claude/agents/spec.md, .claude/agents/implement.md> |
 
+## Team memory
+
+| | |
+|---|---|
+| Location | <e.g. folder `product/` in the claude.ai project "<name>", or `docs/memory/` in this repo> |
+| Files | `context.md`, `decisions.md`, `open-questions.md` (or the names this team uses) |
+| Lock file | <path> |
+| Decisions channel | <#channel (id)> |
+
 ## Language
 
 Cards, posts and specs in <language>. Code and commit messages in <language>.
