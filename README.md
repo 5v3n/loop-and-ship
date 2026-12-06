@@ -19,17 +19,31 @@ Unlike a CLI-only setup, the factory is meant to run where the team talks: in Sl
 |---|---|---|---|
 | [`setup-factory`](plugins/digital-product-factory/skills/commands/setup-factory/SKILL.md) | command | Once per product repo: people, story map, tracker, chat, environments → `docs/factory.md` | ready |
 | [`to-card`](plugins/digital-product-factory/skills/commands/to-card/SKILL.md) | command | From a refinement (chat or meeting) to a card with an acceptance criterion, on the map and in the tracker | ready |
-| `to-spec` | command | Write the failing spec (red) and post it for approval | next |
-| `implement` | command | Make it green, refactor, open the pull request | next |
-| `release` | command | Merge after the go, acceptance on staging, fast-forward to production | next |
-| `ask-factory` | command | Which step fits where you are | next |
+| [`to-spec`](plugins/digital-product-factory/skills/commands/to-spec/SKILL.md) | command | Write the failing spec (red) and post it for approval | ready |
+| [`implement`](plugins/digital-product-factory/skills/commands/implement/SKILL.md) | command | Make it green, refactor, open the pull request | ready |
+| [`release`](plugins/digital-product-factory/skills/commands/release/SKILL.md) | command | Merge after the go, acceptance on staging, fast-forward to production | ready |
+| [`ask-factory`](plugins/digital-product-factory/skills/commands/ask-factory/SKILL.md) | command | Which step fits where you are | ready |
 | [`factory-basics`](plugins/digital-product-factory/skills/practices/factory-basics/SKILL.md) | practice | Where settings come from, who may start a step and whose go counts, how to talk in chat threads | ready |
 | [`story-map-status`](plugins/digital-product-factory/skills/practices/story-map-status/SKILL.md) | practice | Map leads, tracker mirrors; waiting/active statuses; flow efficiency | ready |
-| `tdd` | practice | Story-map-driven test-first with RSpec | next |
+| [`tdd`](plugins/digital-product-factory/skills/practices/tdd/SKILL.md) | practice | Story-map-driven test-first with RSpec | ready |
 | `rails-development` | practice | Coding rules for Rails | next |
 | [`rails-render-hosting`](plugins/digital-product-factory/skills/practices/rails-render-hosting/SKILL.md) | practice | Ruby on Rails, Rails on Render: staging and production, Supabase pooler, environment variables, release by fast-forward, build errors, Render MCP | ready |
 
 Everything about one product (boards, channels, URLs, who approves) lives in `docs/factory.md` in that product's repo, written by `/setup-factory`.
+
+## Where it runs
+
+The skills are the same everywhere. What differs is how a step is started and what the session brings along.
+
+| | Claude Code (CLI) | claude.ai (chat, project) | Team chat (Slack, Teams) |
+|---|---|---|---|
+| Start a step | `/digital-product-factory:to-spec 12`, or in words | in words: "write the spec for card 12" | in the card's thread: "go for the spec" |
+| Repo | checked out locally | attached to the session | attached to the session |
+| `docs/factory.md` | read from the checkout | from the repo, else from project knowledge | from the repo |
+| Who writes | one person | one person | several people; a go counts only from the role set in `docs/factory.md` |
+| Typical use | developers, heavy steps with agents | one person steering the flow | the team: refinement, approval, acceptance |
+
+Most skill collections target developers in the CLI. This one is built for a team working in chat, with the CLI as one of three places to work.
 
 ## What a session needs
 
