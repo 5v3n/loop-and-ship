@@ -1,17 +1,30 @@
 # digital-product-factory
 What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet the ai powered digital product factory
 
+## The workflow
+
+<!-- TODO: diagram of the workflow, from story map card to live: setup once, then to-card, to-spec, (approval), implement, (acceptance on staging), release; practices underneath; statuses waiting/active alongside; who acts where (human vs agent). -->
+
+**TODO:** a diagram of the whole flow goes here.
+
 ## The plugin
 
-One plugin, `digital-product-factory`, with these skills:
+One plugin, `digital-product-factory`, built like [mattpocock/skills](https://github.com/mattpocock/skills): **commands** you start yourself, which orchestrate a step, and **practices** the agent picks up when the task fits. A command may use practices, never another command, so a human starts each step.
 
-| Skill | What it does | Status |
-|---|---|---|
-| `workflow` | From story map card to live: refinement, spec first, human approval, implementation by agents, acceptance on staging, release; status and flow metrics | coming next |
-| `rails-development` | Test-first coding rules for Rails | coming next |
-| [`rails-render-hosting`](plugins/digital-product-factory/skills/rails-render-hosting/SKILL.md) | Rails 8 on Render: staging and production, Supabase pooler, environment variables, release by fast-forward, reading build errors, Render MCP | ready |
+| Skill | Kind | What it does | Status |
+|---|---|---|---|
+| [`setup-factory`](plugins/digital-product-factory/skills/commands/setup-factory/SKILL.md) | command | Once per product repo: people, story map, tracker, chat, environments → `docs/factory.md` | ready |
+| `to-card` | command | From a refinement (chat or meeting) to a card with an acceptance criterion, on the map and in the tracker | next |
+| `to-spec` | command | Write the failing spec (red) and post it for approval | next |
+| `implement` | command | Make it green, refactor, open the pull request | next |
+| `release` | command | Merge after the go, acceptance on staging, fast-forward to production | next |
+| `ask-factory` | command | Which step fits where you are | next |
+| [`story-map-status`](plugins/digital-product-factory/skills/practices/story-map-status/SKILL.md) | practice | Map leads, tracker mirrors; waiting/active statuses; flow efficiency | ready |
+| `tdd` | practice | Story-map-driven test-first with RSpec | next |
+| `rails-development` | practice | Coding rules for Rails | next |
+| [`rails-render-hosting`](plugins/digital-product-factory/skills/practices/rails-render-hosting/SKILL.md) | practice | Ruby on Rails, Rails on Render: staging and production, Supabase pooler, environment variables, release by fast-forward, build errors, Render MCP | ready |
 
-Project-specific details (boards, channels, URLs, who approves) live in a small skill in each product's own repo, which points to these.
+Everything about one product (boards, channels, URLs, who approves) lives in `docs/factory.md` in that product's repo, written by `/setup-factory`.
 
 ## Install
 

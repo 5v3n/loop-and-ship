@@ -1,0 +1,50 @@
+---
+name: setup-factory
+description: "Set up a product repo for the digital product factory: ask for people and roles, story map, tracker, chat, environments and language, check what the connected tools can see, and write docs/factory.md plus a pointer in CLAUDE.md. Run once per product repo, and again when something changes."
+disable-model-invocation: true
+---
+
+# /setup-factory
+
+Every other factory skill reads `docs/factory.md` in the product repo for names, URLs and rules. This command writes it. The skills stay generic; everything about one product lives in that file.
+
+## Before asking
+
+1. Find the product repo (the repo in this session, or ask which one). If `docs/factory.md` exists, read it: this is an update, ask only about what is missing or what the person wants to change.
+2. Collect what you can without asking:
+   - repo owner and name, default branch, whether a `production` branch exists (`git ls-remote --heads origin`)
+   - `CLAUDE.md`, `README.md`, `.claude/agents/` for existing rules, agents and stack
+   - which connectors this session has (story map, tracker, chat, hosting). A missing connector is not a blocker; note it in the file.
+
+## Ask
+
+Ask in small batches, at most four questions at a time, with your best guess as the first option. Never ask for secrets.
+
+1. **Product and people:** product name; who starts steps, approves specs, accepts on staging, gives the go to merge and release; whether the agent may merge and release after that go; who sets tags.
+2. **Story map:** board URL, frame, bands and what they mean (they become tracker milestones), the non-functional column, how card numbers are assigned.
+3. **Tracker:** tool, team and project, labels for non-functional, open question and bug.
+4. **Chat:** channels for refinement, for specs/review/release, for team decisions; the name in the `[Claude via <name>]` prefix; the opener for thread replies.
+5. **Code and environments:** stack skills, staging and production branches and URLs, hosting service IDs, merge style, tag format, agents.
+6. **Language** for cards, posts and specs, and for code and commits.
+
+## Check
+
+Use the connectors to confirm what the answers claim, and report gaps instead of guessing:
+- **Story map:** the board opens and the frame exists. A "board access denied" usually means the connector was authorized for the wrong team or workspace.
+- **Tracker:** list the team's statuses and compare them with the status model in `story-map-status`. Connectors usually cannot create statuses: list the missing ones and ask the human to add them in the tracker's settings.
+- **Chat:** the channels exist and the agent can post there (read only; do not post a test message unless asked).
+- **Hosting:** the services exist and deploy from the stated branches.
+
+## Write
+
+1. Fill `factory-template.md` (next to this file) and write it to `docs/factory.md`. Keep placeholders that the person left open, marked `TODO`.
+2. Add or update a short block in the repo's `CLAUDE.md`:
+   ```markdown
+   ## Digital product factory
+   This repo uses the `digital-product-factory` skills. Product settings: `docs/factory.md`.
+   ```
+3. Commit on a branch (`chore/setup-factory`), open a pull request and show the person the result. Never push to `main` or `production` directly.
+
+## Finish
+
+Tell the person in a few lines: what was written, which checks failed or were skipped, and what they must do by hand (e.g. create tracker statuses). Then point to the next step: `/to-card` for the first card.
