@@ -58,7 +58,7 @@ Statuses in order (waiting / active): Backlog, Ready for Refinement, In Refineme
 | Repo | <owner/repo> |
 | Stack skills | <e.g. digital-product-factory:rails-development, digital-product-factory:rails-render-hosting> |
 | Branch per card | `feature/NN-short-name` from `main` |
-| Merge | merge commit, no squash |
+| Merge style | <merge commit / squash / rebase> |
 | Staging | branch `main`, <URL>, service <id> |
 | Production | branch `production` (fast-forward only), <URL>, service <id> |
 | Tags | `card-NN` / `karte-NN` on the released commit |
