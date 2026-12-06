@@ -3,7 +3,7 @@ What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet 
 
 **TODO**: [![skills.sh](https://skills.sh/b/5v3n/digital-product-factory)](https://skills.sh/5v3n/digital-product-factory)
 
-**Multiplayer by design.** Claude chats belong to one person, even on team plans: nobody else writes in your chat. Product work is a team sport. The factory moves the work into the team's own chat (Slack, Teams), where several people talk in one thread, ask Claude in plain words, and approve, accept and ship. Roles decide whose go counts. Not human in the loop, but **team in the loop**: single-player AI becomes multiplayer AI. The state lives where everyone can see it: story map, tracker, repo and thread, not inside one person's chat.
+**Multiplayer by design.** Claude chats belong to one person, even on team plans: nobody else writes in your chat. Product work is a team sport. The factory moves the work into the team's own chat (Slack, Teams), where several people talk in one thread, ask Claude in plain words, and approve, accept and ship. Roles decide whose go counts. Not human in the loop, but **team in the loop**: single-player AI becomes multiplayer AI. The state lives where everyone can see it: story map, tracker, repo and thread, not inside one person's chat. And because each chat writes what it found into a small **team memory** that every other chat reads, chats of different people hand work to each other, live in the thread and asynchronously through the memory.
 
 ## The workflow
 
@@ -26,6 +26,7 @@ Unlike a CLI-only setup, the factory is meant to run where the team talks: in Sl
 | [`release`](plugins/digital-product-factory/skills/commands/release/SKILL.md) | command | Merge after the go, acceptance on staging, fast-forward to production | ready |
 | [`ask-factory`](plugins/digital-product-factory/skills/commands/ask-factory/SKILL.md) | command | Which step fits where you are | ready |
 | [`factory-basics`](plugins/digital-product-factory/skills/practices/factory-basics/SKILL.md) | practice | Where settings come from, who may start a step and whose go counts, how to talk in chat threads | ready |
+| [`team-memory`](plugins/digital-product-factory/skills/practices/team-memory/SKILL.md) | practice | Shared state, decisions and open questions across chats and people, with a write lock | ready |
 | [`story-map-status`](plugins/digital-product-factory/skills/practices/story-map-status/SKILL.md) | practice | Map leads, tracker mirrors; waiting/active statuses; flow efficiency | ready |
 | [`story-first`](plugins/digital-product-factory/skills/practices/story-first/SKILL.md) | practice | Story first, then spec, then code: BDD without Gherkin, strict TDD, any language | ready |
 | [`rspec`](plugins/digital-product-factory/skills/practices/rspec/SKILL.md) | practice | Writing those specs in RSpec, for Ruby apps and apps tested from outside (e.g. Node with Capybara) | ready |
@@ -66,6 +67,7 @@ Until the factory tracks itself (see the last item), open work lives here.
 - [ ] **Clarify the license** before going public: MIT for now; check whether it fits skills that are mostly prose (alternatives: Apache 2.0, CC BY 4.0 for docs), and who holds the copyright.
 - [ ] **skills.sh badge** under the title when the repo goes public; check that `npx skills add 5v3n/digital-product-factory` lists every skill.
 - [ ] **Idea: an AI maturity model for self-assessment**, derived from the Kanban Maturity Model (personal optimization, then team optimization, and onward): single-player AI with a human in the loop, multiplayer AI with the team in the loop, and what comes after.
+- [ ] **Team memory in the repo or in a claude.ai project?** Project: every chat in the project reads it without repo access, but no history and claude.ai only. Repo (own branch): versioned, readable from any agent and surface, git replaces the lock, but everyone needs repo access. Try the repo variant with the factory for the factory.
 - [ ] **The factory for the factory:** run `/setup-factory` on this repo with GitHub Issues as the tracker, and move this list there. Good test for a tracker other than Linear.
 
 ## Releases

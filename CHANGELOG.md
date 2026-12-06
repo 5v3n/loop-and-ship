@@ -2,6 +2,11 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.7.0 (2026-12-06)
+
+- New practice **`team-memory`**: three small shared files per product (state, decisions, open questions), read at the start, written back with one lock per sync, open team decisions posted to chat. Chats of different people hand work to each other asynchronously.
+- `setup-factory` asks where the team memory lives; `docs/factory.md` template has a Team memory section.
+
 ## 0.6.1 (2026-12-06)
 
 - `factory-basics`: if the single-file fetch of `docs/factory.md` is refused, attach the repo without cloning and fetch again (tested: the fetch works once the repo is in the session).
