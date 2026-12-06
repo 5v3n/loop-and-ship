@@ -1,0 +1,45 @@
+---
+name: to-spec
+description: "Use when a person asks to start the spec for a card: write the failing spec from the card's acceptance criterion (red), post it for approval in the card's thread, then stop. Also handles the reactions to that post until the spec is approved."
+---
+
+# /to-spec
+
+Command: runs only when a person asks for it. Load `factory-basics`, `story-map-status`, `tdd` and the stack skills named in `docs/factory.md` first.
+
+The spec is the definition of done. The human approves **what** is checked, not the code. So the spec is written first, shown in plain words, and approved before anyone builds.
+
+## Start
+
+1. Read the card and its issue: story, acceptance criteria, what is consciously out of scope, origin. **No acceptance criterion, no spec:** stop and say what is missing.
+2. Card must be at Ready for Delivery (definition of ready met). Read the current status first; then set **In Specification** and color the card as in progress. This is the commitment point.
+3. If `docs/factory.md` names a spec agent, start it now with the card number and let it do the steps below; otherwise do them in this session. An agent costs a fresh context: for a tiny card, do it here.
+
+## Write the spec (red)
+
+1. Own branch `feature/NN-short-name` from the current `main`, in its own worktree, with its own test database when cards run in parallel.
+2. Run the whole suite first. If it is already red, stop and report; never build on a red suite.
+3. Write the spec for this card only, tagged with the card (`story: "CARD-NN"` or the project's equivalent), in the style of the existing specs. No production code, no migration, no new dependency (name any need in the post).
+4. Run it: it must fail **for the right reason** (missing behaviour, not a typo or load error), and every other example stays green. If the card depends on cards not built yet, prove red with throwaway stubs, delete them, and say that the proof is repeated later.
+5. One commit with only the spec and test files: `NN - Card title: Spec`, plus lines naming card and issue (e.g. `Card: NN`, `Linear: KEY-NN`). **Do not push in red.**
+
+## Post for approval
+
+In the card's thread, or as the card's first post in the delivery channel (see `factory-basics` for the format):
+
+- **Short post:** `NN - Card title: Spec for approval` and the approver(s) from `docs/factory.md`; one sentence what it is about; number of red examples; "details in the thread".
+- **First thread reply, most important first:**
+  1. The gist: the two or three questions or choices the approver must decide (texts not on the card, deviations, effects on other cards).
+  2. Given / When / Then in plain words, grouped by acceptance criterion.
+  3. How the spec checks it (one or two sentences) and what it **consciously does not check** (e.g. what only staging can show: real devices, uploads, external services).
+  4. Older specs that had to change along with it, with file and line; new environment variables by name only.
+  5. The red output as a code block; links to card and issue.
+- Link the post on the issue. Set **Ready for Spec Review**; card stays in progress with "Ready for Spec Review since <date>" and the link.
+
+**Stop.** Do not make it green.
+
+## Reactions in the thread
+
+- First reaction from an approver → **In Spec Review**.
+- Changes asked → change the spec, new red output, post again in the thread → Ready for Spec Review.
+- Clear approval from a person with the approver role → **Ready for Development**, and say in the thread that `implement` can start when someone asks. An approval does not start the implementation by itself unless the approver says so in the same message ("approved, go ahead").

@@ -1,0 +1,45 @@
+---
+name: implement
+description: "Use when a person asks to build a card whose spec is approved: make the approved spec green, check the spec really guards the behaviour, refactor, open the pull request and report it in the card's thread, then stop. Never merges."
+---
+
+# /implement
+
+Command: runs only when a person asks for it. Load `factory-basics`, `story-map-status`, `tdd` and the stack skills named in `docs/factory.md` first.
+
+## Start
+
+1. Read the card, its issue and the spec thread: what exactly was approved, and were there additions?
+2. The spec must be approved (Ready for Development). Read the current status, then set **In Development**.
+3. If `docs/factory.md` names an implementation agent, start it with card number, spec commit and thread link; otherwise work in this session.
+
+## Base
+
+- Branch `feature/NN-short-name` fresh from the current `main`, with the approved spec commit picked onto it. Own test database if cards run in parallel.
+- Red proof against the current `main`: the new examples fail for the right reason.
+
+## Build (green, then refactor)
+
+1. **Green:** the simplest code that makes the approved spec pass. Use the framework's generators where it has them. Do not touch the approved spec.
+2. **Older specs that turn red** only because an approved flow changes (e.g. a redirect after login) may be adjusted: amend them into the spec commit and list each with file and line in the pull request and the thread. Any other change to a spec: stop and ask; a changed spec needs a new approval.
+3. **Whole suite green.**
+4. **Counter-check:** save the working state first (a commit you may still amend, or a stash you re-apply), then break the code on purpose in two or three targeted places (remove the owner check, shift a limit). The spec must turn red each time. Go back to the saved state.
+5. **Refactor** with the suite green; behaviour and specs stay unchanged.
+6. **Second commit** with only the implementation: `NN - Card title`, with the card and issue lines.
+
+## Pull request
+
+- Push the branch (never to `main` or `production`).
+- Open the pull request (in sandboxed sessions through the REST API, e.g. `gh api repos/<owner>/<repo>/pulls -f title=… -f head=… -f base=main -F body=@file`). Title `NN - Card title`.
+- Body: links to card, issue and spec thread; what was built, short; red output; green suite and counter-check; specs changed along with it; new variables (names only), dependencies, migrations; what to check on staging after the merge.
+- Wait for CI and report its result.
+
+## Report and stop
+
+- In the spec thread, gist first: pull request link and suite result, then anything that must happen before the merge (e.g. variables to fill on staging), then two or three sentences on what to accept.
+- Issue → **Ready for Review**, pull request attached; card "Ready for Review since <date>" with the link.
+- **Stop.** Merging and release belong to `release`, after a go.
+
+## Never
+
+Merge; push to `main` or `production`; set tags; set environment variables with values; set any status beyond Ready for Review.
