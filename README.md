@@ -1,9 +1,7 @@
 # digital-product-factory
 What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet the ai powered digital product factory
 
-<!-- TODO when public: add the skills.sh badge right under the title:
-     [![skills.sh](https://skills.sh/b/5v3n/digital-product-factory)](https://skills.sh/5v3n/digital-product-factory)
-     Check first that `npx skills add 5v3n/digital-product-factory` finds all skills. -->
+TODO: [![skills.sh](https://skills.sh/b/5v3n/digital-product-factory)](https://skills.sh/5v3n/digital-product-factory)
 
 ## The workflow
 
