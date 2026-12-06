@@ -63,9 +63,14 @@ Until the factory tracks itself (see the last item), open work lives here.
 - [ ] **Workflow diagram**: the draft is in the README (`docs/workflow-draft.*`). Content about 80% ready; the look is still too generic.
 - [ ] **Agent-neutral wording**, so the skills also run in Codex, Copilot and other agents: sender prefix `[<agent> via <name>]` instead of `[Claude via <name>]`; no Claude-only tool names (`add_repo`, `.claude/agents/`) without a neutral fallback; connectors described by job (story map, tracker, chat), not by product.
 - [ ] **Does the merge to staging need a human?** Today a person says "put it on staging" after the pull request. Check whether green CI plus an approved spec could send it to staging directly, keeping the human for acceptance and release.
+- [ ] **Clarify the license** before going public: MIT for now; check whether it fits skills that are mostly prose (alternatives: Apache 2.0, CC BY 4.0 for docs), and who holds the copyright.
 - [ ] **skills.sh badge** under the title when the repo goes public; check that `npx skills add 5v3n/digital-product-factory` lists every skill.
 - [ ] **Idea: an AI maturity model for self-assessment**, derived from the Kanban Maturity Model (personal optimization, then team optimization, and onward): single-player AI with a human in the loop, multiplayer AI with the team in the loop, and what comes after.
 - [ ] **The factory for the factory:** run `/setup-factory` on this repo with GitHub Issues as the tracker, and move this list there. Good test for a tracker other than Linear.
+
+## Releases
+
+Every change to a skill raises the version in `plugins/digital-product-factory/.claude-plugin/plugin.json` (semantic versioning: patch for wording, minor for new or changed behaviour, major for breaking renames) and adds a section to [CHANGELOG.md](CHANGELOG.md) in the same pull request. After the merge, a maintainer creates the GitHub Release `vX.Y.Z` on the merge commit, with that section as its notes; this also creates the tag. Agents in sandboxed sessions usually may neither push tags nor create releases: they prepare the exact command, e.g. `gh release create vX.Y.Z --target <merge-sha> --title vX.Y.Z --notes-file notes.md`, and check the result afterwards.
 
 ## Install
 
