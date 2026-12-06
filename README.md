@@ -1,6 +1,8 @@
 # digital-product-factory
 What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet the ai powered digital product factory
 
+[![skills.sh](https://skills.sh/b/5v3n/digital-product-factory)](https://skills.sh/5v3n/digital-product-factory)
+
 ## The workflow
 
 <!-- TODO: diagram of the workflow, from story map card to live: setup once, then to-card, to-spec, (approval), implement, (acceptance on staging), release; practices underneath; statuses waiting/active alongside; who acts where (human vs agent). -->
