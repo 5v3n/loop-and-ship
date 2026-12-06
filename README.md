@@ -3,7 +3,7 @@ What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet 
 
 TODO: [![skills.sh](https://skills.sh/b/5v3n/digital-product-factory)](https://skills.sh/5v3n/digital-product-factory)
 
-**Multiplayer by design.** Claude chats belong to one person, even on team plans: nobody else writes in your chat. Product work is a team sport. The factory moves the work into the team's own chat (Slack, Teams), where several people talk in one thread, ask Claude in plain words, and approve, accept and ship. Roles decide whose go counts. The state lives where everyone can see it: story map, tracker, repo and thread, not inside one person's chat.
+**Multiplayer by design.** Claude chats belong to one person, even on team plans: nobody else writes in your chat. Product work is a team sport. The factory moves the work into the team's own chat (Slack, Teams), where several people talk in one thread, ask Claude in plain words, and approve, accept and ship. Roles decide whose go counts. Not human in the loop, but **team in the loop**: single-player AI becomes multiplayer AI. The state lives where everyone can see it: story map, tracker, repo and thread, not inside one person's chat.
 
 ## The workflow
 
@@ -64,6 +64,7 @@ Until the factory tracks itself (see the last item), open work lives here.
 - [ ] **Agent-neutral wording**, so the skills also run in Codex, Copilot and other agents: sender prefix `[<agent> via <name>]` instead of `[Claude via <name>]`; no Claude-only tool names (`add_repo`, `.claude/agents/`) without a neutral fallback; connectors described by job (story map, tracker, chat), not by product.
 - [ ] **Does the merge to staging need a human?** Today a person says "put it on staging" after the pull request. Check whether green CI plus an approved spec could send it to staging directly, keeping the human for acceptance and release.
 - [ ] **skills.sh badge** under the title when the repo goes public; check that `npx skills add 5v3n/digital-product-factory` lists every skill.
+- [ ] **Idea: an AI maturity model for self-assessment**, derived from the Kanban Maturity Model (personal optimization, then team optimization, and onward): single-player AI with a human in the loop, multiplayer AI with the team in the loop, and what comes after.
 - [ ] **The factory for the factory:** run `/setup-factory` on this repo with GitHub Issues as the tracker, and move this list there. Good test for a tracker other than Linear.
 
 ## Install
