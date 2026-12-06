@@ -2,12 +2,15 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## Unreleased
+
+- This changelog; README: releases with changelog notes, TODO to clarify the license.
+
 ## 0.6.0 (2026-12-06)
 
 - **Cost-effective by default** (`factory-basics`): a chat costs per round trip, because every request re-reads the whole base. Load skills and send independent reads in one round, reuse what the session already read, read only what is missing, no clone without code.
 - Settings for read-only steps come from `docs/factory.md` as a single file through the GitHub API; attach and clone only when code or specs are written.
 - `ask-factory` answers in one or two rounds.
-- README: releases and tags; TODO to clarify the license.
 
 ## 0.5.0 (2026-12-06)
 
