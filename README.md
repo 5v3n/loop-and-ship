@@ -70,7 +70,7 @@ Until the factory tracks itself (see the last item), open work lives here.
 
 ## Releases
 
-Every change to a skill raises the version in `plugins/digital-product-factory/.claude-plugin/plugin.json` (semantic versioning: patch for wording, minor for new or changed behaviour, major for breaking renames) and adds a section to [CHANGELOG.md](CHANGELOG.md) in the same pull request. After the merge, a GitHub Release `vX.Y.Z` on the merge commit carries that section as its notes; creating the release through the GitHub API also creates the tag, so no tag push is needed from sandboxed sessions.
+Every change to a skill raises the version in `plugins/digital-product-factory/.claude-plugin/plugin.json` (semantic versioning: patch for wording, minor for new or changed behaviour, major for breaking renames) and adds a section to [CHANGELOG.md](CHANGELOG.md) in the same pull request. After the merge, a maintainer creates the GitHub Release `vX.Y.Z` on the merge commit, with that section as its notes; this also creates the tag. Agents in sandboxed sessions usually may neither push tags nor create releases: they prepare the exact command, e.g. `gh release create vX.Y.Z --target <merge-sha> --title vX.Y.Z --notes-file notes.md`, and check the result afterwards.
 
 ## Install
 
