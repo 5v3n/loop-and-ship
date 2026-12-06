@@ -5,7 +5,7 @@ description: "Use when a person asks to build a card whose spec is approved: mak
 
 # /implement
 
-Command: runs only when a person asks for it. Load `factory-basics`, `story-map-status`, `tdd` and the stack skills named in `docs/factory.md` first.
+Command: runs only when a person asks for it. Load `factory-basics`, `story-map-status`, `story-first` and the stack skills named in `docs/factory.md` first.
 
 ## Start
 

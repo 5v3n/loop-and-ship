@@ -5,7 +5,7 @@ description: "Coding rules for Rails 8 apps built card by card by agents: settin
 
 # Rails development
 
-Complements `tdd` (red, green, refactor) and `rails-render-hosting` (deploy). Product-specific choices (Ruby version, design system, languages, spec style to copy) are in `docs/factory.md` of the product repo.
+Complements `story-first` (red, green, refactor), `rspec` (writing the specs) and `rails-render-hosting` (deploy). Product-specific choices (Ruby version, design system, languages, spec style to copy) are in `docs/factory.md` of the product repo.
 
 ## Session setup
 
@@ -18,7 +18,16 @@ Complements `tdd` (red, green, refactor) and `rails-render-hosting` (deploy). Pr
 ## Code
 
 - Rails built-ins before gems: e.g. accounts with the Rails 8 authentication generator plus a registrations controller, rather than Devise.
-- Use the generators for migrations and models. Delete the empty spec stubs and fixtures they create unless a card needs them. Configure the generators once so they do not create spec stubs that clash with spec-first work (see `tdd`).
+- Use `bin/rails generate` for anything with a timestamp or a framework convention (migrations, models, the authentication generator); write controllers, views and specs by hand. Configure the generators once, with the first card that needs a migration, so they do not create spec stubs that clash with spec-first work:
+  ```ruby
+  # config/application.rb
+  config.generators do |g|
+    g.test_framework :rspec, view_specs: false, helper_specs: false, routing_specs: false, controller_specs: false
+    g.helper false
+    g.assets false
+  end
+  ```
+  The model generator still writes an empty `spec/models/*_spec.rb` and a fixture file; delete them unless a card needs them.
 - Two or more languages: all user-facing text in `config/locales/<lang>.yml`; locale from `?locale=` before `Accept-Language`, else the default.
 - Assets live in the repo (CSS framework, fonts). No CDN calls: pages must work without third-party hosts, and sandboxed test runs often cannot reach them.
 - JavaScript through importmap and Stimulus.

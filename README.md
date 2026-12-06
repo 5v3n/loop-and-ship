@@ -25,7 +25,8 @@ Unlike a CLI-only setup, the factory is meant to run where the team talks: in Sl
 | [`ask-factory`](plugins/digital-product-factory/skills/commands/ask-factory/SKILL.md) | command | Which step fits where you are | ready |
 | [`factory-basics`](plugins/digital-product-factory/skills/practices/factory-basics/SKILL.md) | practice | Where settings come from, who may start a step and whose go counts, how to talk in chat threads | ready |
 | [`story-map-status`](plugins/digital-product-factory/skills/practices/story-map-status/SKILL.md) | practice | Map leads, tracker mirrors; waiting/active statuses; flow efficiency | ready |
-| [`tdd`](plugins/digital-product-factory/skills/practices/tdd/SKILL.md) | practice | Story-map-driven test-first with RSpec | ready |
+| [`story-first`](plugins/digital-product-factory/skills/practices/story-first/SKILL.md) | practice | Story first, then spec, then code: BDD without Gherkin, strict TDD, any language | ready |
+| [`rspec`](plugins/digital-product-factory/skills/practices/rspec/SKILL.md) | practice | Writing those specs in RSpec, for Ruby apps and apps tested from outside (e.g. Node with Capybara) | ready |
 | [`rails-development`](plugins/digital-product-factory/skills/practices/rails-development/SKILL.md) | practice | Coding rules for Rails 8: session setup, built-ins before gems, two languages, request and browser specs, journeys, parallel agents | ready |
 | [`rails-render-hosting`](plugins/digital-product-factory/skills/practices/rails-render-hosting/SKILL.md) | practice | Ruby on Rails, Rails on Render: staging and production, Supabase pooler, environment variables, release by fast-forward, build errors, Render MCP | ready |
 
