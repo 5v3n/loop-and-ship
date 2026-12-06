@@ -7,7 +7,7 @@ All notable changes to the `digital-product-factory` plugin. Versions match `plu
 Lessons from the first feature built end to end with the factory (refinement to live in one chat, without agents).
 
 - `factory-basics`: every thread reply starts with the sender, then the opener; read the card's thread before answering something that does not match the known state; take words strictly ("spec" is the test, not the card; a test report is not an acceptance; a yes is never widened to another step, a new repository or a pull request).
-- `to-card`: a refinement held in a private chat is also posted as the card's post in the channel, so the team sees it.
+- `to-card`: a refinement held in a single-player chat (e.g. a claude.ai chat only one person sees) is also posted as the card's post in the channel, so the team sees it.
 - **Standing go:** a step may start without a person's go only if `docs/factory.md` sets a standing go for it (`factory-basics`). First one: **merge to staging on green CI** (asked by `setup-factory`); `implement` then continues with `release` part 1, with guardrails: at most one unaccepted card on staging, no new environment variables or data-changing migrations, named in the thread. The go stays for production. Ready for Review only once the change is live on staging.
 - Workflow diagram: the merge to staging is a standing go (dashed), no longer a person's sentence; team-memory listed with the practices.
 - `rails-render-hosting`: pull request previews as an option on the staging service (not on production); preview environments need a paid workspace.
