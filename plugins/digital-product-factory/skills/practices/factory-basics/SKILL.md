@@ -12,7 +12,7 @@ The factory runs where the team talks: in chat threads, not in a terminal. Behin
 Every command needs `docs/factory.md` of the product (people, story map, tracker, chat, environments, language). Look in this order and say where you found it:
 
 1. The product repo is already in this session: read `docs/factory.md`.
-2. Repo not attached and the step only reads or talks (status, card, approval, release): fetch the single file in one call (e.g. `gh api repos/<owner>/<repo>/contents/docs/factory.md -H "Accept: application/vnd.github.raw"`). Do not attach and clone a repo just to read one file.
+2. Repo not attached and the step only reads or talks (status, card, approval, release): fetch the single file in one call (e.g. `gh api repos/<owner>/<repo>/contents/docs/factory.md -H "Accept: application/vnd.github.raw"`). If GitHub refuses because the session has no access to the repo yet, attach it (e.g. `add_repo`, no clone) and fetch again. Do not clone a repo just to read one file.
 3. The step writes code or specs: attach and clone the repo, then read the file there.
 4. No repo access: the product's project knowledge, if it holds a copy.
 5. Nothing found: ask the person, and suggest `/setup-factory`.
@@ -21,7 +21,7 @@ Never fill gaps from memory or from another product's settings.
 
 ## 2. Cost-effective by default
 
-A chat's cost grows with the number of round trips: every request re-reads the whole base (system prompt, instructions, tool and skill lists). Measured on 2026-12-06: a status question answered from memory files and one tracker query took 4 requests; the same question answered again through a command took 8 more and about 2.5 times the tokens, with no new content.
+A chat's cost grows with the number of round trips: every request re-reads the whole base (system prompt, instructions, tool and skill lists). Measured on 2026-12-06: a status question answered from memory files and one tracker query took 4 requests; the same question answered again through a command took 8 more and roughly twice the cost, with no new content.
 
 - **Batch:** load every skill a step needs in one round, and send independent reads (tracker, board, thread, settings file) in parallel.
 - **Reuse:** do not re-read what this session already read and nothing changed since; do not reload a skill that is loaded.

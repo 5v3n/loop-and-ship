@@ -2,8 +2,10 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
-## Unreleased
+## 0.6.1 (2026-12-06)
 
+- `factory-basics`: if the single-file fetch of `docs/factory.md` is refused, attach the repo without cloning and fetch again (tested: the fetch works once the repo is in the session).
+- Measured cost of the extra round trips stated as roughly twice, not 2.5 times.
 - This changelog; README: releases with changelog notes, TODO to clarify the license.
 
 ## 0.6.0 (2026-12-06)
