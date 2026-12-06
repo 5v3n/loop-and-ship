@@ -54,6 +54,15 @@ Whoever asks Claude to run a step, in chat or anywhere else, needs a session wit
 - the connectors for story map, tracker and chat, authorized for the right team or workspace,
 - `docs/factory.md` in the product repo (`/setup-factory`).
 
+## TODO
+
+Until the factory tracks itself (see the last item), open work lives here.
+
+- [ ] **Workflow diagram** for the section above: a draft exists (swimlane, team in chat vs Claude, gates and statuses). Content about 80% ready; the look is still too generic.
+- [ ] **Agent-neutral wording**, so the skills also run in Codex, Copilot and other agents: sender prefix `[<agent> via <name>]` instead of `[Claude via <name>]`; no Claude-only tool names (`add_repo`, `.claude/agents/`) without a neutral fallback; connectors described by job (story map, tracker, chat), not by product.
+- [ ] **skills.sh badge** under the title when the repo goes public; check that `npx skills add 5v3n/digital-product-factory` lists every skill.
+- [ ] **The factory for the factory:** run `/setup-factory` on this repo with GitHub Issues as the tracker, and move this list there. Good test for a tracker other than Linear.
+
 ## Install
 
 - **Claude Code:** `/plugin marketplace add 5v3n/digital-product-factory`, then `/plugin install digital-product-factory@digital-product-factory`.
