@@ -19,7 +19,7 @@ Every command needs `docs/factory.md` of the product (people, story map, tracker
 
 Never fill gaps from memory or from another product's settings.
 
-## 2. Cheap by default
+## 2. Cost-effective by default
 
 A chat's cost grows with the number of round trips: every request re-reads the whole base (system prompt, instructions, tool and skill lists). Measured on 2026-12-06: a status question answered from memory files and one tracker query took 4 requests; the same question answered again through a command took 8 more and about 2.5 times the tokens, with no new content.
 
