@@ -16,9 +16,10 @@ The story map is where the team thinks; the tracker is where the numbers come fr
 
 ## Order of work: the map decides
 
-The position on the map is the priority, and the team pulls from the top.
+The position on the map is the priority: slices from top to bottom, and within a slice along the backbone from left to right, so the first slice becomes a thin cut through the whole journey (walking skeleton) before anything goes deeper.
 
-- **Next card:** among the cards in the status in question (e.g. Ready for Delivery), the one in the topmost slice; within that slice, the one placed highest. If two candidates sit at the same height in different columns, ask which comes first; do not guess.
+- **Next card:** among the cards in the status in question (e.g. Ready for Delivery), take the topmost slice that still has such cards; in it, the leftmost column; in that column, the card placed highest. Example: in the MVP slice, the cards under the first task come before those under the second.
+- If `docs/factory.md` sets a different order (e.g. by height across the slice), that wins. If the map leaves it open (two cards side by side in one column, a card spanning columns), ask; do not guess.
 - **Order agreed in a thread or meeting** ("12 before 15", "this one next") is reflected on the map in the same step: move the card, then say in the thread that it moved. Without that move the agreement is lost for the next chat.
 - **Never take the order from the tracker.** Tracker connectors usually return issues sorted by creation or update time, not by the position on the board (Linear: see Tool notes). If someone sorts the tracker by hand as well, the map still wins when the two differ.
 
