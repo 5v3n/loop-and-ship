@@ -14,7 +14,7 @@ Accountabilities, not job titles: who holds each one is the team's working agree
 | Accepts | Sven Kräuter, on the pull request (diff and eval results); there is no staging |
 | Gives the go to merge and release | Sven Kräuter |
 | Merges and releases after the go | Merge: Sven, or the agent after his explicit go. Release: Sven (the agent prepares the command, see Code and environments) |
-| Merge to staging | n/a (no staging); merge to `main` only after the go |
+| Merge to staging | n/a (no staging); merge to `main` only after the go. `main` is not live |
 | Standing go: spec | none: after a go |
 | Standing go: implement | none: after a go |
 | Technical cards without spec review | allowed, Sven waives it per card (e.g. pure wording, README, CHANGELOG) |
@@ -47,7 +47,7 @@ Address line in posts: `(Sven)`. Agent messages start with `[Claude via Sven]`.
 |---|---|
 | Tool | GitHub Issues in this repo |
 | Team / project | `5v3n/digital-product-factory`; slices as milestones |
-| Issue key in commits | `Refs #NN` in commits, `Closes #NN` in the pull request description |
+| Issue key in commits | `Refs #NN` in commits and pull requests. `Closes #NN` only fires on the default branch (`production`), so the released issues are closed at release |
 | Labels | non-functional: "non-functional"; open question: "question"; bug: "bug" |
 | Statuses | as labels `status: <Status>`, exactly one per open issue; the agent swaps them via the REST API |
 
@@ -71,9 +71,9 @@ GitHub Issues has no status field, and the status field of GitHub Projects needs
 | Stack skills | `skill-creator` for evals: skills are Markdown, their specs are evals (see Project rules) |
 | Branch per card | `feature/NN-short-name` (or `docs/`, `fix/`) from `main` |
 | Merge style | merge commit |
-| Staging | none |
-| Production | `main`: the marketplace installs from it |
-| Release | release train: `main` collects merged cards; Sven creates the GitHub release when it is worth one |
+| Staging | none: `main` collects the merged cards and reaches nobody |
+| Production | branch `production`, the default branch: claude.ai (personal and organization) and Claude Code install from it. Fast-forward only, protected; only Sven moves it, at release |
+| Release | release train: `main` collects merged cards. When it is worth a release: version and CHANGELOG on `main` (by pull request), then Sven fast-forwards `production` to that commit and creates the GitHub release `vX.Y.Z` on it; the agent closes the released issues (status Done) |
 | Release extras | the agent prepares the notes with the `awk` line from the README and `gh release create vX.Y.Z --target <full 40-character merge sha> --title vX.Y.Z --notes-file notes.md`, then checks the result |
 | Tags | `vX.Y.Z`, with `CHANGELOG.md` and a GitHub release |
 | Agents | none; card chats instead |
@@ -93,9 +93,10 @@ Issues, comments, cards and scenarios in English. Code, skills, docs and commit 
 
 ## Project rules
 
-- **Never directly on `main`:** branch, pull request, Sven merges (or the agent after his explicit go).
+- **Never directly on `main` or `production`:** branch from `main`, pull request to `main`, Sven merges (or the agent after his explicit go). GitHub proposes `production` as the target of a new pull request: always change it to `main`.
+- **Settings from `main`:** `production` is the default branch, so a fresh clone and the GitHub API without `ref` give the released state. Read `docs/factory.md` and the team memory's sources from `main` (e.g. `gh api repos/5v3n/digital-product-factory/contents/docs/factory.md?ref=main`).
 - **Every skill change** raises the version in `plugins/digital-product-factory/.claude-plugin/plugin.json` (patch for wording, minor for new behaviour, major for breaking renames) and adds a section to `CHANGELOG.md` in the same pull request.
 - **Spec = eval.** For a skill card the failing spec is one or more eval cases in the skill's own folder, `plugins/digital-product-factory/skills/<kind>/<skill>/evals/<case-name>/` (`prompt.md`, `case.yaml`, `graders/`), in the layout `skill-creator` writes and `claude plugin eval` runs. Red = the skill text on `main` fails the graders; green = the branch's skill text passes them. The eval commit comes before the skill change and is approved first (see `story-first`).
-- **Evals are the staging.** `main` is what users install, so nothing is merged before the card's evals are green on the branch and Sven has accepted the pull request. The pull request reports the eval results (pass rate with and without the change). Until the stable channel exists, this is the only gate.
+- **Evals before the merge.** Nothing is merged into `main` before the card's evals are green on the branch and Sven has accepted the pull request. The pull request reports the eval results (pass rate with and without the change). `production` is the second gate: nothing reaches users before Sven fast-forwards it at release.
 - **Lessons from products** (e.g. PhoDoodle3000, Team-Scan) come as a pull request with `Source: <product>` in the CHANGELOG. Before the merge, check them critically: contradictions with central rules, product-specific values that belong in a product's `docs/factory.md`, and the same names everywhere.
 - **Rules for posts and threads** live only in `factory-basics`, section "Talk in the chat". Commands only name their step.
