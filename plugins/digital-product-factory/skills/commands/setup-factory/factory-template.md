@@ -54,6 +54,26 @@ Address line in posts: `(<name(s)>)`. Agent messages start with `[Claude via <na
 Statuses in order (waiting / active): Backlog, Ready for Refinement, In Refinement, Ready for Delivery, In Specification, Ready for Spec Review, In Spec Review, Ready for Development, In Development, Ready for Review, In Review, Ready for Release, In Release, Done, Canceled.
 <Note any status the team leaves out or renames.>
 
+## Flow dashboard
+
+Read by `/flow-dashboard`. Leave the section out if the product has no dashboard yet.
+
+| | |
+|---|---|
+| Dashboard | <artifact link>; seen by <the team / the organization / only the owner> |
+| Commitment point | <In Specification (default)>; changed on <date>: before that <status> |
+| Active in delivery | <In Specification, In Spec Review, In Development, In Review, In Release (default)> |
+| Discovery | <Ready for Refinement, In Refinement (default)>; active: <In Refinement> |
+| Renamed statuses | <old name → new name, from <date>, or none> |
+| Card number | <the issue number / the number at the start of the title> |
+| Bands first | <e.g. Walking Skeleton, then Smallest shippable version>; last: <inbox band> |
+| Headline | <e.g. progress toward the MVP band "<name>"> |
+| Cumulative flow interval | <15 minutes / 1 hour / 1 day> |
+| Unit | <minutes / days> |
+| Percentile lines | <50 and 85 % of the delivery times of done cards / none> |
+| History reliable since | <date, or "start"> |
+| Refresh | <when a person asks / scheduled task "<name>"> |
+
 ## Chat
 
 | | |
