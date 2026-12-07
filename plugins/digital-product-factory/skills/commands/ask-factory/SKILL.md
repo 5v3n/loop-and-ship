@@ -17,6 +17,8 @@ Read the card, its issue and its thread, then answer in three lines: where it st
 
 A short table: card, status, waiting for whom. Waiting statuses first, oldest first, because that is where time is lost.
 
+"What comes next?" is answered from the order on the map, never from the tracker's list order (see "Order of work" in `story-map-status`): name the next card per status and who would start it.
+
 ## Which step fits
 
 | Situation | Step |

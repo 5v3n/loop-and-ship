@@ -2,8 +2,10 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
-## 0.8.1 (2026-12-07)
+## 0.9.0 (2026-12-07)
 
+- **Order of work comes from the map** (`story-map-status`): the team pulls from the top; the next card is the highest one in the topmost slice; an order agreed in a thread or meeting is moved onto the map in the same step; never take the order from the tracker. Reason: the Linear connector can neither read nor set the manual board order (requested from Linear).
+- `ask-factory`: "what comes next" answered from the map order.
 - README: install with the skills CLI, `npx skills add 5v3n/digital-product-factory`, for Claude Code and other agents; checked that it finds all 13 skills.
 - Install walkthrough for people who do not use a terminal: text draft in `docs/install-walkthrough.md`, screenshots to come.
 

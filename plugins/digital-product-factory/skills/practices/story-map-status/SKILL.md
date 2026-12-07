@@ -14,6 +14,14 @@ The story map is where the team thinks; the tracker is where the numbers come fr
 - In tracker descriptions, write full repo URLs instead of `#7`; trackers linked to several repos resolve short references to the wrong one.
 - Card titles use only typeable characters: no `#`, no typographic quotes, no emoji.
 
+## Order of work: the map decides
+
+The position on the map is the priority, and the team pulls from the top.
+
+- **Next card:** among the cards in the status in question (e.g. Ready for Delivery), the one in the topmost slice; within that slice, the one placed highest. If two candidates sit at the same height in different columns, ask which comes first; do not guess.
+- **Order agreed in a thread or meeting** ("12 before 15", "this one next") is reflected on the map in the same step: move the card, then say in the thread that it moved. Without that move the agreement is lost for the next chat.
+- **Never take the order from the tracker.** Tracker connectors usually return issues sorted by creation or update time, not by the position on the board (Linear: see Tool notes). If someone sorts the tracker by hand as well, the map still wins when the two differ.
+
 ## Two-way sync
 
 People change cards in both places. Before touching a card, compare band/milestone and status on both sides. If they differ, the side changed last wins: update the other one and say so in one sentence. Read the current tracker status **before every status change**; a human may have moved the card already.
@@ -66,7 +74,8 @@ Flow efficiency = time in active statuses ÷ total time.
 - "Board access denied" almost always means the connector was authorized for the wrong team; check with `user_who_am_i`. A new login disconnects the previous one.
 
 **Linear (connector):**
-- Cannot create or rename statuses, cannot set manual sort order. Ask a human.
+- Cannot create or rename statuses. Ask a human.
+- Can neither read nor set the manual order of issues on the board: `list_issues` sorts only by creation or update time and offers no `sortOrder` field, and a saved view passed to it keeps the default list order. Take the order from the map (see "Order of work"). Requested from Linear on 2026-12-07.
 - Use `addLabels` / `removeLabels` rather than replacing the label set.
 
 ## Never
