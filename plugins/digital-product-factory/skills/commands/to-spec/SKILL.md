@@ -13,6 +13,7 @@ The spec is the definition of done. The human approves **what** is checked, not 
 
 1. Read the card and its issue: story, acceptance criteria, what is consciously out of scope, origin. **No acceptance criterion, no spec:** stop and say what is missing.
 2. Card must be at Ready for Delivery (definition of ready met). Read the current status first; then set **In Specification** and color the card as in progress. This is the commitment point.
+   With "Standing go: spec" set to Ready for Delivery in `docs/factory.md`, this step starts when the card reaches Ready for Delivery, without a separate go: within the WIP limit, the next card by order of work, named in the thread.
 3. If `docs/factory.md` names a spec agent, start it now with the card number and let it do the steps below; otherwise do them in this session. An agent costs a fresh context: for a tiny card, do it here.
 
 ## Write the spec (red)
@@ -25,10 +26,9 @@ The spec is the definition of done. The human approves **what** is checked, not 
 
 ## Post for approval
 
-In the card's thread, or as the card's first post in the delivery channel (see `factory-basics` for the format):
+In the card's thread with the step `Spec for approval`, addressed to the approver(s) from `docs/factory.md`; if the card has no post yet, start it in the delivery channel first (layout in "Talk in the chat" in `factory-basics`).
 
-- **Short post:** `NN - Card title: Spec for approval` and the approver(s) from `docs/factory.md`; one sentence what it is about; number of red examples; "details in the thread".
-- **First thread reply, most important first:**
+- **The reply, most important first:**
   1. The gist: the two or three questions or choices the approver must decide (texts not on the card, deviations, effects on other cards).
   2. Given / When / Then in plain words, grouped by acceptance criterion.
   3. How the spec checks it (one or two sentences) and what it **consciously does not check** (e.g. what only staging can show: real devices, uploads, external services).
@@ -42,4 +42,5 @@ In the card's thread, or as the card's first post in the delivery channel (see `
 
 - First reaction from an approver → **In Spec Review**.
 - Changes asked → change the spec, new red output, post again in the thread → Ready for Spec Review.
-- Clear approval from a person with the approver role → **Ready for Development**, and say in the thread that `implement` can start when someone asks. An approval does not start the implementation by itself unless the approver says so in the same message ("approved, go ahead").
+- Clear approval from a person with the approver role → **Ready for Development**, and say in the thread that `implement` can start when someone asks. An approval does not start the implementation by itself unless the approver says so in the same message ("approved, go ahead"), or `docs/factory.md` sets "Standing go: implement" to after the spec approval (then `implement` starts within its guardrails).
+- **Technical card without spec review:** if `docs/factory.md` allows it and the approver waived the review for this card ("technical, no spec review needed"), write spec and implementation in one run without stopping after red, under the guards in `story-first` ("Guarding against self-graded tests"). An approval of "the spec" before one exists is not this: ask (see "Take words strictly" in `factory-basics`).

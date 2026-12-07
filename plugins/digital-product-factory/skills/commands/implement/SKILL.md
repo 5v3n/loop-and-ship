@@ -10,7 +10,8 @@ Command: runs only when a person asks for it. Load `factory-basics`, `story-map-
 ## Start
 
 1. Read the card, its issue and the spec thread: what exactly was approved, and were there additions?
-2. The spec must be approved (Ready for Development). Read the current status, then set **In Development**.
+2. The spec must be approved (Ready for Development). Read the current status, then set **In Development**. With "Standing go: implement" set to after the spec approval in `docs/factory.md`, start right after the approval, within the WIP limit and while no more cards than "Unaccepted cards on staging, max" wait for acceptance; name the standing go in the thread.
+   Do not touch a list of cards on staging (e.g. for a staging band): `release` keeps it, so parallel pull requests do not conflict.
 3. If `docs/factory.md` names an implementation agent, start it with card number, spec commit and thread link; otherwise work in this session.
 
 ## Base

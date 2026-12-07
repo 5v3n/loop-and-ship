@@ -13,12 +13,13 @@ There are two gos, one for each part. A go for the merge is not a go for product
 
 1. Check before merging: the go came from the right person (or `docs/factory.md` sets "Merge to staging: on green CI"), CI is green, no conflicts, new environment variables are filled on staging (ask if unsure; you cannot read values).
    **Guardrails for the standing go** (without them, ask for a go as usual):
-   - At most one card on staging that is not yet accepted. If one is waiting, this card waits too: staging is the way to production, and an unaccepted card would block or ride along with the next release.
+   - No more unaccepted cards on staging than "Unaccepted cards on staging, max" in `docs/factory.md` (default 1). If the limit is reached, this card waits too: staging is the way to production, and an unaccepted card would block or ride along with the next release.
    - No new environment variables and no migration that deletes or reshapes data. Those need a person's go.
    - Name the standing go in the merge message and in the thread.
 2. Merge with the merge style from `docs/factory.md`; name who gave the go in the merge message.
 3. Wait for the staging deploy (hosting skill: deploy is live on the merge commit).
 4. Issue → **Ready for Review** now that the change is live on staging, not earlier. In the thread, gist first: what is on staging now, the staging URL, what to check.
+5. If `docs/factory.md` names a list of cards on staging, add this card there (only `release`, or the control room, keeps that list).
 
 ## Acceptance on staging
 
@@ -37,6 +38,16 @@ There are two gos, one for each part. A go for the merge is not a go for product
 5. **Tag** in the format from `docs/factory.md`, if the project tags releases. If the session cannot push tags, give the person the exact command and verify it afterwards.
 
 Several accepted cards may sit on staging and go live together; name all of them in the thread. When in doubt, release card by card.
+
+## Release train (option)
+
+If `docs/factory.md` sets a release train, `main` collects accepted cards and goes live together:
+
+1. Release only when **every** card on `main` is accepted. A card still under test blocks the train, or the release goes out from the last commit before it (a release pull request from a branch at that commit).
+2. Run the **release extras** from `docs/factory.md` on `main` first (e.g. empty the list of cards on staging), by pull request on green CI.
+3. If the product keeps a `CHANGELOG.md`: add the section in the same pull request (`## X.Y.Z (date)`, one bullet per card with a bold lead and the card number, then migrations and pull requests, then the source).
+4. Open the release pull request `main` → `production` listing the cards, then fast-forward `production` to that `main` commit; the pull request closes as merged by itself.
+5. After the deploy is live: all cards Done, map green. Prepare the GitHub release for the person: `awk '/^## X.Y.Z/{f=1} /^## <previous>/{f=0} f' CHANGELOG.md > notes.md`, then `gh release create vX.Y.Z --target <sha> --title vX.Y.Z --notes-file notes.md`. `--target` takes a branch or the **full 40-character** commit hash; a short hash is refused with "tag_name is not a valid tag".
 
 ## Never
 
