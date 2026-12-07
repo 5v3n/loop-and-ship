@@ -41,8 +41,8 @@ Works on any plan, also as a member of a Team or Enterprise organization (unless
    📷 B1: the Customize page with the Add menu open
 2. Choose **Add marketplace** (German: **Marketplace hinzufügen**). Under **URL**, enter `5v3n/digital-product-factory` (a GitHub `owner/repo` or a Git repository URL). Leave **Sync automatically** (German: **Automatisch synchronisieren**) on, so new versions arrive by themselves. Click **Sync** (German: **Synchronisieren**).
    📷 B2: the "Add marketplace" dialog filled in (taken 2026-12-07 with `5v3n/humanizer`)
-3. The plugin **digital-product-factory** now appears under **Your plugins**; install or enable it if claude.ai asks.
-   📷 B3: the plugin under Your plugins
+3. Syncing adds the **marketplace**, not yet the plugin. Open the marketplace and add the plugin **digital-product-factory** with **+**. Only then does it appear under **Your plugins**.
+   📷 B3: the plugin with the + button (tested 2026-12-07: without this step, the skills are missing in every chat)
 
 ## Part C: Check that it works and connect your tools
 
@@ -55,8 +55,9 @@ Works on any plan, also as a member of a Team or Enterprise organization (unless
    - the **team chat** (e.g. Slack or Teams): pick the right workspace,
    - **GitHub**, so Claude can read the product's repository.
    📷 C2: the connector list with the four connected
-4. Try it. In a new chat, write: "Where does card 12 stand?" (use a real card number). Claude should answer with the card's status and the next step. If it says it does not know the factory, go back to step 2.
+4. Try it. In a new chat, write: "Load factory-basics and tell me which version the factory has." Claude should load the skill from the plugin and name the version (e.g. 0.10.0). If it reports "Unknown skill" or reads the skill from a repository instead, the plugin is not active: go back to step 2 (and part B, step 3).
    📷 C3: a sample answer
+5. With a product set up (`docs/factory.md`), ask: "Where does card 12 stand?" (use a real card number). Claude should answer with the card's status and the next step.
 
 ## If something does not work
 

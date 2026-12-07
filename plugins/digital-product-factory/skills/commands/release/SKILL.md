@@ -47,7 +47,7 @@ If `docs/factory.md` sets a release train, `main` collects accepted cards and go
 2. Run the **release extras** from `docs/factory.md` on `main` first (e.g. empty the list of cards on staging), by pull request on green CI.
 3. If the product keeps a `CHANGELOG.md`: add the section in the same pull request (`## X.Y.Z (date)`, one bullet per card with a bold lead and the card number, then migrations and pull requests, then the source).
 4. Open the release pull request `main` → `production` listing the cards, then fast-forward `production` to that `main` commit; the pull request closes as merged by itself.
-5. After the deploy is live: all cards Done, map green. Prepare the GitHub release for the person: `awk '/^## X.Y.Z/{f=1} /^## <previous>/{f=0} f' CHANGELOG.md > notes.md`, then `gh release create vX.Y.Z --target <sha> --title vX.Y.Z --notes-file notes.md`. `--target` takes a branch or the **full 40-character** commit hash; a short hash is refused with "tag_name is not a valid tag".
+5. After the deploy is live: all cards Done, map green. Prepare the GitHub release for the person: `awk '/^## X.Y.Z/{f=1} /^## <previous>/{f=0} f' CHANGELOG.md > notes.md`, then `gh release create vX.Y.Z --target <sha> --title vX.Y.Z --notes-file notes.md`. `--target` takes a branch or the **full 40-character** commit hash; a short hash is refused with "tag_name is not a valid tag". Whether a release or tag already exists, ask GitHub (`gh api repos/<owner>/<repo>/releases`, `git ls-remote --tags origin`), not `git tag` in a shallow clone: it may not know new tags.
 
 ## Never
 
