@@ -79,7 +79,7 @@ Two cards can be built in parallel by two agents if each works in its own `git w
 
 ## Guarding against self-graded tests
 
-What keeps the tests honest, in this order:
+The risk: whoever writes both test and code grades their own work, and "green" proves nothing. What keeps the tests honest, most important first (1 to 3 are required, 4 is extra):
 1. **A person approves the spec before it turns green** (exception: technical cards, see below).
 2. **Spec commit before implementation commit:** the approved spec is not changed while making it green; a needed change goes back for approval.
 3. **Counter-check:** break the implementation on purpose and see the spec fail (below).
