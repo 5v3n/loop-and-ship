@@ -7,6 +7,7 @@ All notable changes to the `digital-product-factory` plugin. Versions match `plu
 - **Order of work comes from the map** (`story-map-status`): slices from top to bottom, within a slice along the backbone from left to right, within a column from the top (first a thin cut through the whole journey); `docs/factory.md` may set another order; an order agreed in a thread or meeting is moved onto the map in the same step; never take the order from the tracker. Reason: the Linear connector can neither read nor set the manual board order (requested from Linear).
 - `ask-factory`: "what comes next" answered from the map order.
 - `docs/factory.md` template: setting "Order of work".
+- README TODO: order by impact/effort or WSJF as an alternative order of work.
 - README: install with the skills CLI, `npx skills add 5v3n/digital-product-factory`, for Claude Code and other agents; checked that it finds all 13 skills.
 - Install walkthrough for people who do not use a terminal: text draft in `docs/install-walkthrough.md`, screenshots to come.
 
