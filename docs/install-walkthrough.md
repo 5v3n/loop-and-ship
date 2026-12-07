@@ -16,18 +16,18 @@ You need a claude.ai account and, while the repository is private, access to `5v
 
 1. Open claude.ai and go to **Organization settings → Plugins & skills**.
    📷 A1: the settings menu with Plugins & skills highlighted
-2. Click the **Marketplaces** tab.
-   📷 A2: the tab bar (Inventory, Marketplaces, Requests)
-3. Click **Add**, then **Sync from GitHub**.
-   📷 A3: the Add menu open
-4. If claude.ai asks to connect GitHub, allow it. The Claude GitHub App must be allowed to read the repository `5v3n/digital-product-factory`. If the repository does not show up, this is almost always the reason.
+2. Click the **Marketplaces** tab, then **+ Add marketplace** (German: **Marketplace hinzufügen**) in the top right.
+   📷 A2: the Marketplaces page with the button
+3. Open **Select repository** (German: **Repository auswählen**). The list shows only **private** repositories the Claude GitHub App may read; public ones never appear here (see "If something does not work").
+   📷 A3: the repository list open (taken 2026-12-07)
+4. If the repository is missing: under **Repository missing?** choose **Install the Claude GitHub App** and grant it access to the repository on GitHub, then come back.
    📷 A4: the GitHub permission page, with the repository selected
-5. Enter `5v3n/digital-product-factory` and confirm.
-   📷 A5: the input field filled in
+5. Pick `5v3n/digital-product-factory`, leave automatic sync on, choose the default access and click **Create** (German: **Erstellen**).
+   📷 A5: the dialog filled in
 6. Wait until the first sync is done. The plugin **digital-product-factory** now appears in the **Inventory** tab.
    📷 A6: Inventory with the plugin listed
-7. Set who gets it: choose the availability for the plugin, e.g. installed by default for everyone.
-   📷 A7: the availability setting
+7. To change later who gets it: the **Default access** column on the Marketplaces page (German: **Standardzugriff**, e.g. **Verfügbar** or **Standardmäßig hinzugefügt**).
+   📷 A7: the Default access column
 8. Optional but recommended: open the marketplace in **Marketplaces**, open its menu and turn on **Sync automatically**. New versions then reach everyone without you.
    📷 A8: the menu with Sync automatically on
 
