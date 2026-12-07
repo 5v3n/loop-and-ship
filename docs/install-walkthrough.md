@@ -8,7 +8,7 @@ Who does what:
 |---|---|---|
 | Owner of a Claude Team or Enterprise organization | Part A once for everyone | about 10 minutes |
 | Member of that organization | Part C | about 5 minutes |
-| On Claude Pro or Max (no organization) | Part B, then Part C | about 10 minutes |
+| On Claude Pro or Max, or a member who wants it before the organization has it | Part B, then Part C | about 10 minutes |
 
 You need a claude.ai account and, while the repository is private, access to `5v3n/digital-product-factory` on GitHub. Ask Sven for access if you do not have it.
 
@@ -16,33 +16,33 @@ You need a claude.ai account and, while the repository is private, access to `5v
 
 1. Open claude.ai and go to **Organization settings → Plugins & skills**.
    📷 A1: the settings menu with Plugins & skills highlighted
-2. Click the **Marketplaces** tab.
-   📷 A2: the tab bar (Inventory, Marketplaces, Requests)
-3. Click **Add**, then **Sync from GitHub**.
-   📷 A3: the Add menu open
-4. If claude.ai asks to connect GitHub, allow it. The Claude GitHub App must be allowed to read the repository `5v3n/digital-product-factory`. If the repository does not show up, this is almost always the reason.
+2. Click the **Marketplaces** tab, then **+ Add marketplace** (German: **Marketplace hinzufügen**) in the top right.
+   📷 A2: the Marketplaces page with the button
+3. Open **Select repository** (German: **Repository auswählen**). The list shows only **private** repositories the Claude GitHub App may read; public ones never appear here (see "If something does not work").
+   📷 A3: the repository list open (taken 2026-12-07)
+4. If the repository is missing: under **Repository missing?** choose **Install the Claude GitHub App** and grant it access to the repository on GitHub, then come back.
    📷 A4: the GitHub permission page, with the repository selected
-5. Enter `5v3n/digital-product-factory` and confirm.
-   📷 A5: the input field filled in
+5. Pick `5v3n/digital-product-factory`, leave automatic sync on, choose the default access and click **Create** (German: **Erstellen**).
+   📷 A5: the dialog filled in
 6. Wait until the first sync is done. The plugin **digital-product-factory** now appears in the **Inventory** tab.
    📷 A6: Inventory with the plugin listed
-7. Set who gets it: choose the availability for the plugin, e.g. installed by default for everyone.
-   📷 A7: the availability setting
+7. To change later who gets it: the **Default access** column on the Marketplaces page (German: **Standardzugriff**, e.g. **Verfügbar** or **Standardmäßig hinzugefügt**).
+   📷 A7: the Default access column
 8. Optional but recommended: open the marketplace in **Marketplaces**, open its menu and turn on **Sync automatically**. New versions then reach everyone without you.
    📷 A8: the menu with Sync automatically on
 
 Done. Tell the team they can go on with Part C.
 
-## Part B: On Pro or Max, add the factory for yourself
+## Part B: Add the factory for yourself
 
-Without an organization, everyone adds the factory once for their own account.
+Works on any plan, also as a member of a Team or Enterprise organization (unless the organization turned it off), and needs no admin rights. For your own account, a **public** repository is fine; a private one needs your GitHub connection.
 
-1. Open claude.ai and go to your own plugin settings (**Customize → Plugins**, to be checked).
-   📷 B1: where the plugin settings are
-2. Add a marketplace from GitHub and enter `5v3n/digital-product-factory`.
-   📷 B2: the dialog filled in
-3. Install the plugin **digital-product-factory** from it.
-   📷 B3: the plugin with the install button
+1. Open claude.ai, go to **Customize** and click **Add** (German: **Hinzufügen**) in the top right.
+   📷 B1: the Customize page with the Add menu open
+2. Choose **Add marketplace** (German: **Marketplace hinzufügen**). Under **URL**, enter `5v3n/digital-product-factory` (a GitHub `owner/repo` or a Git repository URL). Leave **Sync automatically** (German: **Automatisch synchronisieren**) on, so new versions arrive by themselves. Click **Sync** (German: **Synchronisieren**).
+   📷 B2: the "Add marketplace" dialog filled in (taken 2026-12-07 with `5v3n/humanizer`)
+3. The plugin **digital-product-factory** now appears under **Your plugins**; install or enable it if claude.ai asks.
+   📷 B3: the plugin under Your plugins
 
 ## Part C: Check that it works and connect your tools
 
@@ -62,7 +62,19 @@ Without an organization, everyone adds the factory once for their own account.
 
 | You see | Most likely | What helps |
 |---|---|---|
-| The repository is not found in step A5 | The Claude GitHub App may not read it | In GitHub, allow the app access to the repository, then try again |
+| The repository is not found in step A5 | The repository is public: organization sync only lists private or internal repositories (adding it for your own account in Part B works) | Use a private marketplace repository that lists the public one as a `github` source (see below), or a private copy |
+| The repository is still not found, or "The Claude GitHub App is not installed on" it | The Claude GitHub App may not read it (often: only selected repositories, and a new fork is not among them) | Under **Repository missing?** choose **Install the Claude GitHub App** and grant access to the repository, then try again |
+| The repository is found, but no plugin appears | No `.claude-plugin/marketplace.json`, an unsupported plugin source, or a plugin with a top-level `bin/` folder | Check the marketplace file; plugin sources must be `./…`, `github`, `url` or `git-subdir`; move executables to `scripts/` |
 | The plugin is missing in a chat | The chat was open before the install | Start a new chat |
 | "Board access denied" or no cards | The connector is linked to the wrong team or workspace | Disconnect and connect again, pick the right team |
 | Claude cannot find the product's settings | The product has no `docs/factory.md` yet | Someone runs `setup-factory` once for the product |
+
+### A public skill repository (e.g. a fork) in the organization
+
+Organization sync only accepts private or internal marketplace repositories, but the plugins it lists may come from public repositories. So keep one private marketplace repository for the organization and list public plugins in its `.claude-plugin/marketplace.json` by source, without copying them:
+
+```json
+{ "name": "humanizer", "source": { "source": "github", "repo": "5v3n/humanizer" } }
+```
+
+Private plugins sit in that repository as folders (`"source": "./plugins/<name>"`) or in other private repositories of the same owner.
