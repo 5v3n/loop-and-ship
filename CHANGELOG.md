@@ -5,7 +5,7 @@ All notable changes to the `digital-product-factory` plugin. Versions match `plu
 ## 0.8.1 (2026-12-07)
 
 - README: install with the skills CLI, `npx skills add 5v3n/digital-product-factory`, for Claude Code and other agents; checked that it finds all 13 skills.
-- README TODO: install walkthrough with screenshots for people who do not use a terminal.
+- Install walkthrough for people who do not use a terminal: text draft in `docs/install-walkthrough.md`, screenshots to come.
 
 ## 0.8.0 (2026-12-06)
 
