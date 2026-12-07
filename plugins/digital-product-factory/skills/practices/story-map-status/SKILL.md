@@ -14,6 +14,15 @@ The story map is where the team thinks; the tracker is where the numbers come fr
 - In tracker descriptions, write full repo URLs instead of `#7`; trackers linked to several repos resolve short references to the wrong one.
 - Card titles use only typeable characters: no `#`, no typographic quotes, no emoji.
 
+## Order of work: the map decides
+
+The position on the map is the priority: slices from top to bottom, and within a slice along the backbone from left to right, so the first slice becomes a thin cut through the whole journey (walking skeleton) before anything goes deeper.
+
+- **Next card:** among the cards in the status in question (e.g. Ready for Delivery), take the topmost slice that still has such cards; in it, the leftmost column; in that column, the card placed highest. Example: in the MVP slice, the cards under the first task come before those under the second.
+- If `docs/factory.md` sets a different order (e.g. by height across the slice), that wins. If the map leaves it open (two cards side by side in one column, a card spanning columns), ask; do not guess.
+- **Order agreed in a thread or meeting** ("12 before 15", "this one next") is reflected on the map in the same step: move the card, then say in the thread that it moved. Without that move the agreement is lost for the next chat.
+- **Never take the order from the tracker.** Tracker connectors usually return issues sorted by creation or update time, not by the position on the board (Linear: see Tool notes). If someone sorts the tracker by hand as well, the map still wins when the two differ.
+
 ## Two-way sync
 
 People change cards in both places. Before touching a card, compare band/milestone and status on both sides. If they differ, the side changed last wins: update the other one and say so in one sentence. Read the current tracker status **before every status change**; a human may have moved the card already.
@@ -40,7 +49,7 @@ Every phase has a waiting status ("Ready for …") and an active one ("In …").
 | Done | – | live and checked | green |
 | Canceled | – | consciously dropped, reason on the card | grey |
 
-- **Definition of ready:** story and acceptance criterion on the card, open questions answered or consciously parked, band and column set. No acceptance criterion, no spec.
+- **Definition of ready:** story and acceptance criterion on the card, open questions answered or consciously parked, band and column set, **priority settled in refinement**: the card sits at its agreed place in the order of work (see above). No acceptance criterion, no spec.
 - **Set the status exactly when it happens.** Start signals from a human ("looking at it", "on the PR") switch to the "In …" status right away. A forgotten switch distorts the numbers.
 - A status that lasted zero seconds is still set, not skipped; watch how often it happens.
 - Start agents only after the status (and the card color) is set.
@@ -66,7 +75,8 @@ Flow efficiency = time in active statuses ÷ total time.
 - "Board access denied" almost always means the connector was authorized for the wrong team; check with `user_who_am_i`. A new login disconnects the previous one.
 
 **Linear (connector):**
-- Cannot create or rename statuses, cannot set manual sort order. Ask a human.
+- Cannot create or rename statuses. Ask a human.
+- Can neither read nor set the manual order of issues on the board: `list_issues` sorts only by creation or update time and offers no `sortOrder` field, and a saved view passed to it keeps the default list order. Take the order from the map (see "Order of work"). Requested from Linear on 2026-12-07.
 - Use `addLabels` / `removeLabels` rather than replacing the label set.
 
 ## Never

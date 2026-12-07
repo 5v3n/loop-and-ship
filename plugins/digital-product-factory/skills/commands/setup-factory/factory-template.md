@@ -4,9 +4,12 @@ Configuration for the `digital-product-factory` skills in this repo. Written by 
 
 ## People
 
+Accountabilities, not job titles: who holds each one is the team's working agreement. One person, several people or the whole team; for a shared one, say how it decides.
+
 | Role | Who |
 |---|---|
 | Starts each step | <name(s)> |
+| Product owner accountability (priority, impact) | <a person / the team together / a person with the team>; decides by <e.g. the person after hearing the team, agreement in the refinement thread> |
 | Approves specs | <name(s)> |
 | Accepts on staging | <name(s)> (customer-facing text: <name(s)>) |
 | Gives the go to merge and release | <name> |
@@ -28,6 +31,7 @@ Address line in posts: `(<name(s)>)`. Agent messages start with `[Claude via <na
 | Columns (steps) | <column names>; non-functional column: <name> |
 | Card title | `NN - Short title` |
 | Card number | <taken from the tracker issue / counted on card NN> |
+| Order of work | <slices top to bottom, within a slice columns left to right, within a column from the top (default) / other> |
 | Colors | live `#8fd14f`, in progress `#ff8c00`, open `#c4c4c4`, open question pink |
 | Layout notes | <band y-ranges, card size, anything the agent must know to place cards> |
 
