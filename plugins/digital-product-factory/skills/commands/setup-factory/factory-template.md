@@ -4,10 +4,12 @@ Configuration for the `digital-product-factory` skills in this repo. Written by 
 
 ## People
 
+Accountabilities, not job titles: who holds each one is the team's working agreement. One person, several people or the whole team; for a shared one, say how it decides.
+
 | Role | Who |
 |---|---|
 | Starts each step | <name(s)> |
-| Product owner accountability (priority, impact) | <name / the team together> |
+| Product owner accountability (priority, impact) | <a person / the team together / a person with the team>; decides by <e.g. the person after hearing the team, agreement in the refinement thread> |
 | Approves specs | <name(s)> |
 | Accepts on staging | <name(s)> (customer-facing text: <name(s)>) |
 | Gives the go to merge and release | <name> |

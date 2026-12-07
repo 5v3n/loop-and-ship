@@ -9,7 +9,7 @@ All notable changes to the `digital-product-factory` plugin. Versions match `plu
 - Definition of ready: priority settled in refinement (the card sits at its agreed place in the order of work); `to-card` places the card by its priority and asks if it was left open.
 - `docs/factory.md` template: setting "Order of work".
 - README TODO: order by impact/effort or WSJF within a slice, scored in refinement (effort: who builds it; impact: product owner, or the team together if it shares that accountability).
-- `docs/factory.md` template: who holds the product owner accountability (a person or the team together).
+- **Accountabilities, not job titles** (`factory-basics`, template, README): the People table records who holds each accountability as the team's working agreement (Kanban style); a person, several people or the whole team, also shared with a person who has the title; for a shared one, how it decides. New row: product owner accountability (priority, impact).
 - README: install with the skills CLI, `npx skills add 5v3n/digital-product-factory`, for Claude Code and other agents; checked that it finds all 13 skills.
 - Install walkthrough for people who do not use a terminal: text draft in `docs/install-walkthrough.md`, screenshots to come.
 
