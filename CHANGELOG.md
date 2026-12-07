@@ -2,6 +2,13 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.9.1 (2026-12-07)
+
+- **One place for posts and threads** (`factory-basics`, "Talk in the chat"): a short post per card (sender, `NN - Card title: <step>`, who is asked, one line, links), the details as the first reply in its thread (questions numbered, each with a proposal). Commands only name their step and what goes into the thread.
+- `to-card`: refinement questions go into the thread, no longer into the post itself; before, step 5 contradicted the thread rule.
+- `story-map-status`: In Refinement also when the card is discussed with the people asked in a chat, not only in a meeting.
+- Source: PhoDoodle3000 (PD3K), first refinement round with three cards at once: the posts for cards 46 and 6 carried all questions in the channel.
+
 ## 0.9.0 (2026-12-07)
 
 - **Order of work comes from the map** (`story-map-status`): slices from top to bottom, within a slice along the backbone from left to right, within a column from the top (first a thin cut through the whole journey); `docs/factory.md` may set another order; an order agreed in a thread or meeting is moved onto the map in the same step; never take the order from the tracker. Reason: the Linear connector can neither read nor set the manual board order (requested from Linear).

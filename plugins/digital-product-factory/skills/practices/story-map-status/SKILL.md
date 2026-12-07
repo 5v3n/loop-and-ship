@@ -35,7 +35,7 @@ Every phase has a waiting status ("Ready for …") and an active one ("In …").
 |---|---|---|---|
 | Backlog | – | idea captured | grey |
 | Ready for Refinement | waiting | picked for clarification, or refinement question posted without answer | grey |
-| In Refinement | active | first answer in the thread, or the topic is discussed in a meeting | grey |
+| In Refinement | active | first answer in the thread, or the card is discussed with the people asked (in a meeting or a chat) | grey |
 | Ready for Delivery | waiting | definition of ready met | grey |
 | In Specification | active | spec work starts: **commitment point** | orange |
 | Ready for Spec Review | waiting | spec posted for approval | orange |
