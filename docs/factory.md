@@ -39,7 +39,7 @@ Address line in posts: `(Sven)`. Agent messages start with `[Claude via Sven]`.
 | Card number | taken from the GitHub issue number (issues and pull requests share one counter, so numbers have gaps) |
 | Order of work | slices top to bottom, within a slice columns left to right, within a column from the top (default) |
 | Colors | live `#8fd14f`, in progress `#ff8c00`, open `#c4c4c4`, open question pink |
-| Layout notes | Frame-relative coordinates, frame 3184 x 1808. Column x (card left edge, cards 320 wide): Install 336, Setup 688, Refine 1040, Spec 1392, Build 1744, Release 2096, Ask 2448, Foundations 2800. Bands (faint blue lanes, label top-left): Public launch y 240-720, Team adoption y 752-1232, Later y 1264-1744. Cards 320 x 88, first card at band top + 96 (the band label sits above), then every 108 (20 apart); four cards per column fit. Taller column: make the lane and frame taller and move the lanes below |
+| Layout notes | Frame-relative coordinates, frame 3184 x 1976. Column x (card left edge, cards 320 wide): Install 336, Setup 688, Refine 1040, Spec 1392, Build 1744, Release 2096, Ask 2448, Foundations 2800. Bands (faint blue lanes, label top-left): Public launch y 240-888 (five cards), Team adoption y 920-1400, Later y 1432-1912. Cards 320 x 88, first card at band top + 96 (the band label sits above), then every 108 (20 apart); a band of height 480 holds four cards per column. More cards: make the band and the frame taller and move the bands below |
 
 ## Tracker
 
