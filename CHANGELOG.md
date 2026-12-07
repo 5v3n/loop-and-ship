@@ -2,6 +2,20 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.10.0 (2026-12-07)
+
+Lessons from the day PhoDoodle3000 took its walking skeleton from refinement to live (cards 6, 8, 9, 10, 11, 51, 52; releases v0.1.0 and v0.2.0).
+
+- **Standing gos with a WIP limit** (`factory-basics`, `to-spec`, `implement`, template): "Standing go: spec when ready" and "Standing go: implement after spec approval" next to "Merge to staging: on green CI"; every standing go is bound by a WIP limit (cost, and the acceptors' capacity). Only `docs/factory.md` counts: a standing go recorded only in memory does not apply.
+- **Spec approved in advance** (`to-spec`): for purely technical cards, spec and implementation in one run.
+- **Agent, chat or control room** (`factory-basics`, new section 6, template "Agents or chats"): one agent per card and role, never the spec agent for the implementation, no own channel posts; measured cost per agent run. For one person: standing card chats up to the WIP limit plus a control-room chat that alone changes shared settings.
+- **Release train** (`release`, template "Release", "Release extras"): `main` collects accepted cards, release pull request `main` → `production`, then fast-forward; product steps before the release; `CHANGELOG.md` and `vX.Y.Z` like this repo, with the `awk` and `gh release create` commands; `--target` needs the full commit hash.
+- **Talk in the chat** (`factory-basics`): the card post is only `NN - Card title`, each thread reply names its step; card numbers always with their topic; questions a plain yes answers; little noise, side topics collected and gone through together; connectors cannot edit posts; Claude in team chat may need its own credit.
+- **Order and slices** (`story-map-status`): order by impact ÷ effort within a slice, rank in the description instead of moving cards; a card waiting for an inbox card goes behind buildable ones; WIP limit in refinement with the next card moving in; a finished walking skeleton becomes its own band and milestone; Linear's `save_issue` response can be stale.
+- **Settings go to `docs/factory.md`** (`team-memory`): a decision that changes how the factory runs is written there in the same step; at PhoDoodle3000 the merge-to-staging standing go lived only in memory for a day while `docs/factory.md` said the opposite.
+- README: TODO "WIP limit instead of a go after the spec" done; impact ÷ effort tried.
+- Source: PhoDoodle3000 (PD3K), 2026-12-07, Sven Kräuter with Claude.
+
 ## 0.9.1 (2026-12-07)
 
 - **One place for posts and threads** (`factory-basics`, "Talk in the chat"): a short post per card (sender, `NN - Card title: <step>`, who is asked, one line, links), the details as the first reply in its thread (questions numbered, each with a proposal). Commands only name their step and what goes into the thread.

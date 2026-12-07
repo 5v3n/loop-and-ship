@@ -21,7 +21,14 @@ The position on the map is the priority: slices from top to bottom, and within a
 - **Next card:** among the cards in the status in question (e.g. Ready for Delivery), take the topmost slice that still has such cards; in it, the leftmost column; in that column, the card placed highest. Example: in the MVP slice, the cards under the first task come before those under the second.
 - If `docs/factory.md` sets a different order (e.g. by height across the slice), that wins. If the map leaves it open (two cards side by side in one column, a card spanning columns), ask; do not guess.
 - **Order agreed in a thread or meeting** ("12 before 15", "this one next") is reflected on the map in the same step: move the card, then say in the thread that it moved. Without that move the agreement is lost for the next chat.
+- **Order by impact and effort** (option in `docs/factory.md`, tried at PhoDoodle3000): within the slice, rank = impact (1 to 5, from whoever holds the product owner accountability) ÷ effort (1, 2, 3, 5, proposed by whoever builds it). A card never ranks before a card it needs; ties go to the card that unlocks more. Rank and scores go into the first line of the card description and the issue, effort also as the tracker estimate; cards are not moved on the map for it (moving within a slice only works in height, and a rank in the description survives every re-layout).
+- **A card waiting for an inbox card** (e.g. password reset needs sending mail, which is parked) stays in its slice, goes behind every card that can be built now, and names what it waits for.
+- **WIP limit in refinement** (setting): at most that many cards are picked for clarification at once; when one reaches Ready for Delivery, the next by order moves in, without a separate go.
 - **Never take the order from the tracker.** Tracker connectors usually return issues sorted by creation or update time, not by the position on the board (Linear: see Tool notes). If someone sorts the tracker by hand as well, the map still wins when the two differ.
+
+## A finished slice becomes its own band
+
+When the walking skeleton (or any intermediate cut) is live, it can get its own band on top, e.g. "Slice 0 · Walking skeleton, live since <date>, <version>", with a milestone of the same name in the tracker. Its live cards move up into it; the open cards of the original slice stay in the band below. Shift the lower bands and the frame in one batched update, and send width and height for every moved card.
 
 ## Two-way sync
 
@@ -76,6 +83,7 @@ Flow efficiency = time in active statuses ÷ total time.
 
 **Linear (connector):**
 - Cannot create or rename statuses. Ask a human.
+- The response of `save_issue` sometimes shows the state before the change. When it matters (status, milestone), check with `get_issue`.
 - Can neither read nor set the manual order of issues on the board: `list_issues` sorts only by creation or update time and offers no `sortOrder` field, and a saved view passed to it keeps the default list order. Take the order from the map (see "Order of work"). Requested from Linear on 2026-12-07.
 - Use `addLabels` / `removeLabels` rather than replacing the label set.
 

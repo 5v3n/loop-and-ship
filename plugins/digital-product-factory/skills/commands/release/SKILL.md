@@ -38,6 +38,16 @@ There are two gos, one for each part. A go for the merge is not a go for product
 
 Several accepted cards may sit on staging and go live together; name all of them in the thread. When in doubt, release card by card.
 
+## Release train (option)
+
+If `docs/factory.md` sets a release train, `main` collects accepted cards and goes live together:
+
+1. Release only when **every** card on `main` is accepted. A card still under test blocks the train, or the release goes out from the last commit before it (a release pull request from a branch at that commit).
+2. Run the **release extras** from `docs/factory.md` on `main` first (e.g. empty the list of cards on staging), by pull request on green CI.
+3. If the product keeps a `CHANGELOG.md`: add the section in the same pull request (`## X.Y.Z (date)`, one bullet per card with a bold lead and the card number, then migrations and pull requests, then the source).
+4. Open the release pull request `main` → `production` listing the cards, then fast-forward `production` to that `main` commit; the pull request closes as merged by itself.
+5. After the deploy is live: all cards Done, map green. Prepare the GitHub release for the person: `awk '/^## X.Y.Z/{f=1} /^## <previous>/{f=0} f' CHANGELOG.md > notes.md`, then `gh release create vX.Y.Z --target <sha> --title vX.Y.Z --notes-file notes.md`. `--target` takes a branch or the **full 40-character** commit hash; a short hash is refused with "tag_name is not a valid tag".
+
 ## Never
 
 Merge or release without the go from the role that gives it; treat a pointer, an emoji or someone else's yes as that go; force-push; trigger a deploy or change hosting settings without an okay.

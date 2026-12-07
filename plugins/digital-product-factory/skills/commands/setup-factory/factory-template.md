@@ -12,10 +12,14 @@ Accountabilities, not job titles: who holds each one is the team's working agree
 | Product owner accountability (priority, impact) | <a person / the team together / a person with the team>; decides by <e.g. the person after hearing the team, agreement in the refinement thread> |
 | Approves specs | <name(s)> |
 | Accepts on staging | <name(s)> (customer-facing text: <name(s)>) |
-| Gives the go to merge and release | <name> |
+| Gives the go to merge and release | <name> (standing gos below take precedence for their step) |
 | Merges and releases after the go | <the agent / name> |
 | Merge to staging | <on green CI / after the go> |
-| WIP limit in delivery | <number of cards, or none yet> |
+| Standing go: spec | <when a card reaches Ready for Delivery / after a go> |
+| Standing go: implement | <after the spec approval / after a go> |
+| WIP limit in refinement | <number of cards, or none> |
+| WIP limit in delivery | <number of cards, parallel agents or card chats, or none yet> |
+| Agents or chats | <background agents (names) / standing card chats and a control-room chat / one chat> |
 | Sets release tags | <the agent / name> |
 
 Address line in posts: `(<name(s)>)`. Agent messages start with `[Claude via <name>]`.
@@ -31,7 +35,7 @@ Address line in posts: `(<name(s)>)`. Agent messages start with `[Claude via <na
 | Columns (steps) | <column names>; non-functional column: <name> |
 | Card title | `NN - Short title` |
 | Card number | <taken from the tracker issue / counted on card NN> |
-| Order of work | <slices top to bottom, within a slice columns left to right, within a column from the top (default) / other> |
+| Order of work | <slices top to bottom, within a slice columns left to right, within a column from the top (default) / within a slice by impact ÷ effort, rank in the description / other> |
 | Colors | live `#8fd14f`, in progress `#ff8c00`, open `#c4c4c4`, open question pink |
 | Layout notes | <band y-ranges, card size, anything the agent must know to place cards> |
 
@@ -67,7 +71,9 @@ Statuses in order (waiting / active): Backlog, Ready for Refinement, In Refineme
 | Merge style | <merge commit / squash / rebase> |
 | Staging | branch `main`, <URL>, service <id> |
 | Production | branch `production` (fast-forward only), <URL>, service <id> |
-| Tags | `card-NN` / `karte-NN` on the released commit |
+| Release | <card by card: fast-forward per card / release train: `main` collects accepted cards, release pull request `main` → `production`> |
+| Release extras | <product steps before or after a release, e.g. empty the staging card list> |
+| Tags | <`card-NN` on the released commit / `vX.Y.Z` with `CHANGELOG.md` and a GitHub release> |
 | Agents | <e.g. .claude/agents/spec.md, .claude/agents/implement.md> |
 
 ## Team memory

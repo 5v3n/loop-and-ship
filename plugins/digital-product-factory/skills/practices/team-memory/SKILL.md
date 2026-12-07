@@ -25,6 +25,8 @@ Read them by name at the start of a chat when the topic suggests it, and say whi
 
 **Where:** finding or new state → `context.md` (change the matching section instead of appending; update the "last updated" line); decision → `decisions.md`; open point → `open-questions.md`.
 
+**Settings go to `docs/factory.md`, not only to memory.** A decision that changes how the factory runs (a standing go, a WIP limit, who accepts, the release style) is written into `docs/factory.md` in the same step (by pull request), and the memory entry points there. Commands read `docs/factory.md`, not the memory: a decision left only in memory is silently ignored, and the two contradict each other.
+
 **Who:** the chat itself. Fresh background agents usually lack access to the memory files; a fork has it but carries the whole conversation and is expensive. Write at a natural pause, bundle everything into one sync (one lock, each file read fresh once, changed locally, uploaded, lock released), and tell the person in one sentence that you are writing.
 
 **Cost-effective:** never paste a large file into a tool call. Read it, change it locally with a script (each replacement must match exactly once), upload the local file. Reading costs the whole file, so size is the lever: keep each file under about 10 KB. Resolved questions, superseded decisions and outdated states leave the file at the next sync and go to a monthly archive file (e.g. `archive-2026-12.md`), never back into a large file.

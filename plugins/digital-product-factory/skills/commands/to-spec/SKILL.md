@@ -13,6 +13,7 @@ The spec is the definition of done. The human approves **what** is checked, not 
 
 1. Read the card and its issue: story, acceptance criteria, what is consciously out of scope, origin. **No acceptance criterion, no spec:** stop and say what is missing.
 2. Card must be at Ready for Delivery (definition of ready met). Read the current status first; then set **In Specification** and color the card as in progress. This is the commitment point.
+   With "Standing go: spec when ready" in `docs/factory.md`, this step starts when the card reaches Ready for Delivery, without a separate go: within the WIP limit, the next card by order of work, named in the thread.
 3. If `docs/factory.md` names a spec agent, start it now with the card number and let it do the steps below; otherwise do them in this session. An agent costs a fresh context: for a tiny card, do it here.
 
 ## Write the spec (red)
@@ -42,4 +43,5 @@ In the card's thread, or as the card's first post in the delivery channel (see `
 
 - First reaction from an approver → **In Spec Review**.
 - Changes asked → change the spec, new red output, post again in the thread → Ready for Spec Review.
-- Clear approval from a person with the approver role → **Ready for Development**, and say in the thread that `implement` can start when someone asks. An approval does not start the implementation by itself unless the approver says so in the same message ("approved, go ahead").
+- Clear approval from a person with the approver role → **Ready for Development**, and say in the thread that `implement` can start when someone asks. An approval does not start the implementation by itself unless the approver says so in the same message ("approved, go ahead"), or `docs/factory.md` sets "Standing go: implement after spec approval" (then `implement` starts within its guardrails).
+- **Spec approved in advance:** for a purely technical card the approver may approve the spec together with the acceptance criterion ("spec approved too, it's technical"). Then write spec and implementation in one run without stopping after red; the pull request carries the red output as usual.
