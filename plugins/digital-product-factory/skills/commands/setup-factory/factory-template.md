@@ -16,6 +16,7 @@ Accountabilities, not job titles: who holds each one is the team's working agree
 | Merges and releases after the go | <the agent / name> |
 | Merge to staging | <on green CI / after the go> |
 | WIP limit in delivery | <number of cards, or none yet> |
+| WIP limit in refinement | <number of cards, or none yet> |
 | Sets release tags | <the agent / name> |
 
 Address line in posts: `(<name(s)>)`. Agent messages start with `[Claude via <name>]`.

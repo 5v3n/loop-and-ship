@@ -21,6 +21,8 @@ The position on the map is the priority: slices from top to bottom, and within a
 - **Next card:** among the cards in the status in question (e.g. Ready for Delivery), take the topmost slice that still has such cards; in it, the leftmost column; in that column, the card placed highest. Example: in the MVP slice, the cards under the first task come before those under the second.
 - If `docs/factory.md` sets a different order (e.g. by height across the slice), that wins. If the map leaves it open (two cards side by side in one column, a card spanning columns), ask; do not guess.
 - **Order agreed in a thread or meeting** ("12 before 15", "this one next") is reflected on the map in the same step: move the card, then say in the thread that it moved. Without that move the agreement is lost for the next chat.
+- **Pull into refinement:** with a WIP limit in refinement, a card that leaves refinement (ready for delivery, parked, moved to the inbox, put last) frees a place; the next card in the order of work gets its refinement post. Say it in the thread of the card that left.
+- **Waiting on a card outside the slice** (e.g. one parked in the inbox): the card stays in its slice but comes after the cards that can be built now; the card says what it waits for.
 - **Never take the order from the tracker.** Tracker connectors usually return issues sorted by creation or update time, not by the position on the board (Linear: see Tool notes). If someone sorts the tracker by hand as well, the map still wins when the two differ.
 
 ## Two-way sync

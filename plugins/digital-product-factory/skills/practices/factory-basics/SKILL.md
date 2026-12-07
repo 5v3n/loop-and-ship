@@ -49,6 +49,9 @@ This section is the one place for how posts and threads look. Commands only name
 - **The details are the first reply in its thread:** sender, opener, the most important first. Questions are numbered, each with a proposal where one is obvious; the last line asks to reply in the thread.
 - **Thread replies** continue after the sender with the opener from `docs/factory.md` (e.g. `_The gist:_`), then two to four plain sentences: what changed for users, not how it is built. End with one concrete question with a question mark when something is needed.
 - Links instead of pasted content: card, issue, pull request, staging URL.
+- **Card numbers with their topic:** whenever a post, a thread reply or the chat names a card, give its number and a short topic, e.g. `10 (set rating)`, never the number alone.
+- **Questions a yes can answer:** one question per point. Do not end a proposal with "..., or B?": a bare "yes" to an either-or question is ambiguous; ask again instead of picking one reading.
+- Chat connectors usually can send but neither edit nor delete posts: get a post right before sending. If it has to change, the person deletes it and the agent posts it again.
 - Only typeable characters in titles. No secrets, passwords or customer data in chat, ever.
 - Write in the language set in `docs/factory.md`.
 - Before posting to a channel the settings do not name, check its description; if it says this kind of message belongs elsewhere, ask.
@@ -60,7 +63,8 @@ For a person to run the factory from chat, their session needs:
 - this plugin enabled (an organization marketplace with default access does this for everyone),
 - access to the product repo (GitHub app access for that repo),
 - the connectors for story map, tracker and chat, authorized for the right team or workspace,
-- `docs/factory.md` in the repo.
+- `docs/factory.md` in the repo,
+- for Claude inside the chat tool itself (e.g. Claude in Slack): usage for it in the organization; without it, a session stops right after the connector consent.
 
 If something is missing, name it in one line and continue with what works.
 

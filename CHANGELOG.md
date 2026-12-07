@@ -2,6 +2,15 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.10.0 (2026-12-07)
+
+More lessons from the first refinement round with several cards at once. Source: PhoDoodle3000 (PD3K).
+
+- `factory-basics`: name cards with number and short topic, never the number alone; ask questions a yes can answer (no "..., or B?" after a proposal; an ambiguous yes is asked again); chat connectors can send but not edit or delete posts; Claude inside the chat tool needs its own usage in the organization.
+- `story-map-status`: with a WIP limit in refinement, the next card in the order of work moves up when one leaves; a card waiting on a card outside its slice stays in the slice but comes after the cards that can be built now.
+- `setup-factory` and template: setting "WIP limit in refinement".
+- README TODO "Order by impact/effort or WSJF": what the PD3K trial settled so far.
+
 ## 0.9.1 (2026-12-07)
 
 - **One place for posts and threads** (`factory-basics`, "Talk in the chat"): a short post per card (sender, `NN - Card title: <step>`, who is asked, one line, links), the details as the first reply in its thread (questions numbered, each with a proposal). Commands only name their step and what goes into the thread.

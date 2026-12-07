@@ -21,7 +21,7 @@ Every other factory skill reads `docs/factory.md` in the product repo for names,
 
 Ask in small batches, at most four questions at a time, with your best guess as the first option. Never ask for secrets.
 
-1. **Product and people:** product name; who starts steps, approves specs, accepts on staging, gives the go to merge and release; whether the agent may merge and release after that go; whether the merge to staging needs a go or happens on green CI; a WIP limit for delivery, if any; who sets tags.
+1. **Product and people:** product name; who starts steps, approves specs, accepts on staging, gives the go to merge and release; whether the agent may merge and release after that go; whether the merge to staging needs a go or happens on green CI; a WIP limit for refinement and for delivery, if any; who sets tags.
 2. **Story map:** board URL, frame, bands and what they mean (they become tracker milestones), the non-functional column, how card numbers are assigned.
 3. **Tracker:** tool, team and project, labels for non-functional, open question and bug.
 4. **Chat:** channels for refinement, for specs/review/release, for team decisions; the name in the `[Claude via <name>]` prefix; the opener for thread replies.
