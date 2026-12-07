@@ -79,6 +79,14 @@ Two cards can be built in parallel by two agents if each works in its own `git w
 
 ## Guarding against self-graded tests
 
+What keeps the tests honest, in this order:
+1. **A person approves the spec before it turns green** (exception: technical cards, see below).
+2. **Spec commit before implementation commit:** the approved spec is not changed while making it green; a needed change goes back for approval.
+3. **Counter-check:** break the implementation on purpose and see the spec fail (below).
+4. **Separate agents** for spec and implementation where available: extra safety, not a replacement for 1 to 3.
+
+**Technical cards without spec review** (setting in `docs/factory.md`): for a card with no visible change for users, the approver may waive the spec review ("technical, no spec review needed"). Spec and implementation then run in one go; guards 2 and 3 become mandatory, and the pull request shows the red output and the counter-check. This is not an approval of a spec that does not exist yet.
+
 - When two separate agents or sessions are available, use one to write specs (RED) and another to implement (GREEN).
 - Specs must assert what the card says should happen, not what the current code happens to do.
 - Check spec strength: break the implementation on purpose in two or three targeted places (or use mutation testing) and confirm a spec fails each time.

@@ -30,7 +30,7 @@ A chat's cost grows with the number of round trips: every request re-reads the w
 
 ## 3. A person starts each step
 
-Commands (`setup-factory`, `to-card`, `to-spec`, `implement`, `release`) run only when a person asks for them, in any words ("make this a card", "go for the spec", "ship it"). A finished step never starts the next one by itself, unless `docs/factory.md` sets a **standing go** for that step (e.g. "Merge to staging: on green CI", "Spec: when ready", "Implement: after spec approval"). A standing go has guardrails in the command that uses it, and it is named in the thread like any other go ("merged to staging on green CI, standing go in docs/factory.md").
+Commands (`setup-factory`, `to-card`, `to-spec`, `implement`, `release`) run only when a person asks for them, in any words ("make this a card", "go for the spec", "ship it"). A finished step never starts the next one by itself, unless `docs/factory.md` sets a **standing go** for that step (e.g. "Merge to staging: on green CI", "Standing go: spec", "Standing go: implement"). A standing go has guardrails in the command that uses it, and it is named in the thread like any other go ("merged to staging on green CI, standing go in docs/factory.md").
 
 - **Every standing go has a WIP limit.** It may only start work while the WIP limit in `docs/factory.md` allows (cards in delivery, parallel agents or card chats). Reason: cost, and the people who accept must not be flooded.
 - **Only `docs/factory.md` counts.** A standing go recorded only in team memory or in a chat does not apply until it is in `docs/factory.md`; carry it over in the same step (see `team-memory`). If the two disagree, ask.
@@ -46,11 +46,12 @@ Commands (`setup-factory`, `to-card`, `to-spec`, `implement`, `release`) run onl
 
 ## 4. Talk in the chat
 
-- **Sender:** every message posted on a person's behalf starts with `[Claude via <name>]`, so nobody thinks the person wrote it. This includes every thread reply: sender first, then the opener.
 This section is the one place for how posts and threads look. Commands only name their step and what goes into the thread; they do not repeat these rules.
 
+- **Sender:** every message posted on a person's behalf starts with `[Claude via <name>]`, so nobody thinks the person wrote it. This includes every thread reply: sender first, then the opener.
 - **One short post per card** in the channel from `docs/factory.md`: sender, then bold `NN - Card title` (no step: the post carries the whole card from refinement to live; each thread reply names its step), then who is asked in brackets; one line on what the card is about; links to card and issue; nothing else. Everything else (refinement questions, spec, approval, implementation, staging, release) goes into the **thread of that post**.
-- **The details are the first reply in its thread:** sender, opener, the most important first. Questions are numbered, each with a proposal where one is obvious; the last line asks to reply in the thread.
+- **Each thread reply names its step** in bold right after sender and opener, e.g. `*Refinement*`, `*Spec for approval*`, `*On staging*`, `*Live*`.
+- **The details are the first reply in its thread:** sender, opener, step, the most important first. Questions are numbered, each with a proposal where one is obvious; the last line asks to reply in the thread.
 - **Thread replies** continue after the sender with the opener from `docs/factory.md` (e.g. `_The gist:_`), then two to four plain sentences: what changed for users, not how it is built. End with one concrete question with a question mark when something is needed.
 - **Card numbers always with their topic**, in posts, threads and the chat: "8 (results without delta)", not "8". Nobody keeps all numbers in mind.
 - **Little noise.** Short answers; side topics (e.g. improvements to the factory itself) are collected quietly and gone through together, not turned into a pull request or post each.
@@ -77,8 +78,8 @@ If something is missing, name it in one line and continue with what works.
 
 Who does the work is set in `docs/factory.md` ("Agents or chats"). Three ways that have worked:
 
-- **Background agents** (team setup): refinement and acceptance stay in the chat, spec and implementation run in agents (e.g. `.claude/agents/`), so the chat is free while they work. **One agent per card and role:** reuse it only for follow-up on the same card, then drop it; never let the spec agent implement the same card (the tests would grade themselves). An agent never opens its own channel post; it answers in the card's thread. Measured (PhoDoodle3000, 2026-12-07): about 130,000 to 185,000 tokens per spec or implementation; two parallel agents ran into the plan's usage limit.
-- **Card chats and a control room** (one-person setup): the person keeps up to WIP-limit **standing card chats** open; each takes the next card by rank and does spec and implementation, with the spec approved right in that chat. Replace a card chat with a fresh one after about three cards, or once it has summarized its history: every request re-reads the whole chat. One **control-room chat** does refinement, the map and the tracker from Ready for Review on, merges, acceptance and release; only it changes `docs/factory.md` and files every card touches (e.g. a list of cards on staging). Chats share state through the tracker, the repo and team memory, not through each other.
+- **Background agents** (team setup): refinement and acceptance stay in the chat, spec and implementation run in agents (e.g. `.claude/agents/`), so the chat is free while they work. **One agent per card and role:** reuse it only for follow-up on the same card, then drop it; prefer a different agent for the implementation than for the spec (see "Guarding against self-graded tests" in `story-first`). An agent never opens its own channel post; it answers in the card's thread. Measured (PhoDoodle3000, 2026-12-07): about 130,000 to 185,000 tokens per spec or implementation; two parallel agents ran into the plan's usage limit.
+- **Card chats and a control room** (one-person setup): the person keeps up to WIP-limit **standing card chats** open; each takes the next card by rank and does spec and implementation, with the spec approved right in that chat before it turns green; the guards in `story-first` ("Guarding against self-graded tests") hold there all the more. Replace a card chat with a fresh one after about three cards, or once it has summarized its history: every request re-reads the whole chat. One **control-room chat** does refinement, the map and the tracker from Ready for Review on, merges, acceptance and release; only it changes `docs/factory.md` and files every card touches (e.g. a list of cards on staging). Chats share state through the tracker, the repo and team memory, not through each other.
 - **One chat for everything:** fine for a single small card; it blocks refinement while it builds.
 
 ## Never

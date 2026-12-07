@@ -17,6 +17,8 @@ Accountabilities, not job titles: who holds each one is the team's working agree
 | Merge to staging | <on green CI / after the go> |
 | Standing go: spec | <when a card reaches Ready for Delivery / after a go> |
 | Standing go: implement | <after the spec approval / after a go> |
+| Technical cards without spec review | <allowed, approver waives it per card / no> |
+| Unaccepted cards on staging, max | <1 (default) / number> |
 | WIP limit in refinement | <number of cards, or none> |
 | WIP limit in delivery | <number of cards, parallel agents or card chats, or none yet> |
 | Agents or chats | <background agents (names) / standing card chats and a control-room chat / one chat> |

@@ -13,12 +13,13 @@ There are two gos, one for each part. A go for the merge is not a go for product
 
 1. Check before merging: the go came from the right person (or `docs/factory.md` sets "Merge to staging: on green CI"), CI is green, no conflicts, new environment variables are filled on staging (ask if unsure; you cannot read values).
    **Guardrails for the standing go** (without them, ask for a go as usual):
-   - At most one card on staging that is not yet accepted. If one is waiting, this card waits too: staging is the way to production, and an unaccepted card would block or ride along with the next release.
+   - No more unaccepted cards on staging than "Unaccepted cards on staging, max" in `docs/factory.md` (default 1). If the limit is reached, this card waits too: staging is the way to production, and an unaccepted card would block or ride along with the next release.
    - No new environment variables and no migration that deletes or reshapes data. Those need a person's go.
    - Name the standing go in the merge message and in the thread.
 2. Merge with the merge style from `docs/factory.md`; name who gave the go in the merge message.
 3. Wait for the staging deploy (hosting skill: deploy is live on the merge commit).
 4. Issue → **Ready for Review** now that the change is live on staging, not earlier. In the thread, gist first: what is on staging now, the staging URL, what to check.
+5. If `docs/factory.md` names a list of cards on staging, add this card there (only `release`, or the control room, keeps that list).
 
 ## Acceptance on staging
 
