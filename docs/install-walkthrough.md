@@ -62,7 +62,19 @@ Without an organization, everyone adds the factory once for their own account.
 
 | You see | Most likely | What helps |
 |---|---|---|
-| The repository is not found in step A5 | The Claude GitHub App may not read it | In GitHub, allow the app access to the repository, then try again |
+| The repository is not found in step A5 | The repository is public: organization sync only lists private or internal repositories | Use a private marketplace repository that lists the public one as a `github` source (see below), or a private copy |
+| The repository is still not found, or "The Claude GitHub App is not installed on" it | The Claude GitHub App may not read it (often: only selected repositories, and a new fork is not among them) | Under **Repository missing?** choose **Install the Claude GitHub App** and grant access to the repository, then try again |
+| The repository is found, but no plugin appears | No `.claude-plugin/marketplace.json`, an unsupported plugin source, or a plugin with a top-level `bin/` folder | Check the marketplace file; plugin sources must be `./…`, `github`, `url` or `git-subdir`; move executables to `scripts/` |
 | The plugin is missing in a chat | The chat was open before the install | Start a new chat |
 | "Board access denied" or no cards | The connector is linked to the wrong team or workspace | Disconnect and connect again, pick the right team |
 | Claude cannot find the product's settings | The product has no `docs/factory.md` yet | Someone runs `setup-factory` once for the product |
+
+### A public skill repository (e.g. a fork) in the organization
+
+Organization sync only accepts private or internal marketplace repositories, but the plugins it lists may come from public repositories. So keep one private marketplace repository for the organization and list public plugins in its `.claude-plugin/marketplace.json` by source, without copying them:
+
+```json
+{ "name": "humanizer", "source": { "source": "github", "repo": "5v3n/humanizer" } }
+```
+
+Private plugins sit in that repository as folders (`"source": "./plugins/<name>"`) or in other private repositories of the same owner.
