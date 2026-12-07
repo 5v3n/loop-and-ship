@@ -2,6 +2,12 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.10.1 (2026-12-07)
+
+- `release`: whether a release or tag exists is asked from GitHub, not from `git tag` in a shallow clone (a new chat took the published v0.10.0 for unreleased).
+- Install walkthrough, from a test on a personal Pro account: syncing adds only the marketplace, the plugin still has to be added with **+** (part B, step 3); check with "Load factory-basics and tell me which version the factory has" (part C, step 4); "Unknown skill" or reading the skill from a repository means the plugin is not active.
+- Source: setting up a DPF project on a personal account, Sven Kräuter with Claude.
+
 ## 0.10.0 (2026-12-07)
 
 Lessons from the day PhoDoodle3000 took its walking skeleton from refinement to live (cards 6, 8, 9, 10, 11, 51, 52; releases v0.1.0 and v0.2.0).
