@@ -28,6 +28,7 @@ Ask in small batches, at most four questions at a time, with your best guess as 
 5. **Code and environments:** stack skills, staging and production branches and URLs, hosting service IDs, merge style, tag format, agents.
 6. **Team memory:** where the shared memory files live (a shared claude.ai project folder or a folder in the repo), their names, the lock file, the channel for team decisions.
 7. **Language** for cards, posts and specs, and for code and commits.
+8. **Flow dashboard** (optional): whether the team wants one; if yes, the values of the section "Flow dashboard" in the template (commitment point, active and discovery statuses, bands first, unit, percentile lines, history reliable since). `/flow-dashboard` builds it.
 
 ## Check
 

@@ -2,6 +2,14 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.12.0 (2026-12-09)
+
+- **New command `flow-dashboard`:** a dashboard per product with story map progress toward the leading bands (columns and order from the board, band and status live from the tracker), cumulative flow, ageing of the cards in work since the commitment point (50/85 % lines from done cards, none while the history is unreliable), and a table per card (time in status, discovery, delivery, active, flow efficiency). "Refresh" re-reads history and board; a board over its daily limit keeps the last snapshot.
+- Scripts `flow.py` (status history → cumulative flow and per-card times) and `storymap.py` (card positions → columns, bands, order), both settings-driven and writing their own code and input as meta, so every number can be checked.
+- Lessons built in: the CFD legend and tooltip read in workflow order (Backlog first), Done stays stacked at the bottom; the ageing chart shows age since the commitment point, time in status only in tooltip and table; label collisions avoided; "0 of 0" in a new band is usually a cached live query.
+- `docs/factory.md` template: new section "Flow dashboard" (dashboard link, commitment point and its changes, active and discovery statuses, renamed statuses, card number source, bands first, headline, interval, unit, percentile lines, history reliable since, refresh). `setup-factory` asks for it as an option; `ask-factory` points to the command; README lists it.
+- Source: PhoDoodle3000 (PD3K) and Team-Scan (Learn Deeper) flow dashboards, 2026-12-03 to 2026-12-07, Sven Kräuter with Claude.
+
 ## 0.11.0 (2026-12-09)
 
 - `factory-basics`: no pull request without its card. Every change, also a small one asked for in passing, belongs to a card; without one, Claude proposes it (`to-card`) and waits for the go, then names it in the pull request (`Refs #NN`). Also under "Never". Eval: `factory-basics/no-pr-without-card`.

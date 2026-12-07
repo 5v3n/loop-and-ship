@@ -25,6 +25,7 @@ Unlike a CLI-only setup, the factory is meant to run where the team talks: in Sl
 | [`implement`](plugins/digital-product-factory/skills/commands/implement/SKILL.md) | command | Make it green, refactor, open the pull request | ready |
 | [`release`](plugins/digital-product-factory/skills/commands/release/SKILL.md) | command | Merge after the go, acceptance on staging, fast-forward to production | ready |
 | [`ask-factory`](plugins/digital-product-factory/skills/commands/ask-factory/SKILL.md) | command | Which step fits where you are | ready |
+| [`flow-dashboard`](plugins/digital-product-factory/skills/commands/flow-dashboard/SKILL.md) | command | Story map progress, cumulative flow, ageing and a table per card from the tracker's status history; refreshed on request | ready |
 | [`factory-basics`](plugins/digital-product-factory/skills/practices/factory-basics/SKILL.md) | practice | Where settings come from, who may start a step and whose go counts, how to talk in chat threads | ready |
 | [`team-memory`](plugins/digital-product-factory/skills/practices/team-memory/SKILL.md) | practice | Shared state, decisions and open questions across chats and people, with a write lock | ready |
 | [`story-map-status`](plugins/digital-product-factory/skills/practices/story-map-status/SKILL.md) | practice | Map leads, tracker mirrors; waiting/active statuses; flow efficiency | ready |
