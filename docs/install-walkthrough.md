@@ -8,7 +8,7 @@ Who does what:
 |---|---|---|
 | Owner of a Claude Team or Enterprise organization | Part A once for everyone | about 10 minutes |
 | Member of that organization | Part C | about 5 minutes |
-| On Claude Pro or Max (no organization) | Part B, then Part C | about 10 minutes |
+| On Claude Pro or Max, or a member who wants it before the organization has it | Part B, then Part C | about 10 minutes |
 
 You need a claude.ai account and, while the repository is private, access to `5v3n/digital-product-factory` on GitHub. Ask Sven for access if you do not have it.
 
@@ -33,16 +33,16 @@ You need a claude.ai account and, while the repository is private, access to `5v
 
 Done. Tell the team they can go on with Part C.
 
-## Part B: On Pro or Max, add the factory for yourself
+## Part B: Add the factory for yourself
 
-Without an organization, everyone adds the factory once for their own account.
+Works on any plan, also as a member of a Team or Enterprise organization (unless the organization turned it off), and needs no admin rights. For your own account, a **public** repository is fine; a private one needs your GitHub connection.
 
-1. Open claude.ai and go to your own plugin settings (**Customize → Plugins**, to be checked).
-   📷 B1: where the plugin settings are
-2. Add a marketplace from GitHub and enter `5v3n/digital-product-factory`.
-   📷 B2: the dialog filled in
-3. Install the plugin **digital-product-factory** from it.
-   📷 B3: the plugin with the install button
+1. Open claude.ai, go to **Customize** and click **Add** (German: **Hinzufügen**) in the top right.
+   📷 B1: the Customize page with the Add menu open
+2. Choose **Add marketplace** (German: **Marketplace hinzufügen**). Under **URL**, enter `5v3n/digital-product-factory` (a GitHub `owner/repo` or a Git repository URL). Leave **Sync automatically** (German: **Automatisch synchronisieren**) on, so new versions arrive by themselves. Click **Sync** (German: **Synchronisieren**).
+   📷 B2: the "Add marketplace" dialog filled in (taken 2026-12-07 with `5v3n/humanizer`)
+3. The plugin **digital-product-factory** now appears under **Your plugins**; install or enable it if claude.ai asks.
+   📷 B3: the plugin under Your plugins
 
 ## Part C: Check that it works and connect your tools
 
@@ -62,7 +62,7 @@ Without an organization, everyone adds the factory once for their own account.
 
 | You see | Most likely | What helps |
 |---|---|---|
-| The repository is not found in step A5 | The repository is public: organization sync only lists private or internal repositories | Use a private marketplace repository that lists the public one as a `github` source (see below), or a private copy |
+| The repository is not found in step A5 | The repository is public: organization sync only lists private or internal repositories (adding it for your own account in Part B works) | Use a private marketplace repository that lists the public one as a `github` source (see below), or a private copy |
 | The repository is still not found, or "The Claude GitHub App is not installed on" it | The Claude GitHub App may not read it (often: only selected repositories, and a new fork is not among them) | Under **Repository missing?** choose **Install the Claude GitHub App** and grant access to the repository, then try again |
 | The repository is found, but no plugin appears | No `.claude-plugin/marketplace.json`, an unsupported plugin source, or a plugin with a top-level `bin/` folder | Check the marketplace file; plugin sources must be `./…`, `github`, `url` or `git-subdir`; move executables to `scripts/` |
 | The plugin is missing in a chat | The chat was open before the install | Start a new chat |
