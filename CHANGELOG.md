@@ -2,6 +2,10 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.8.1 (2026-12-07)
+
+- README: install with the skills CLI, `npx skills add 5v3n/digital-product-factory`, for Claude Code and other agents; checked that it finds all 13 skills.
+
 ## 0.8.0 (2026-12-06)
 
 Lessons from the first feature built end to end with the factory (refinement to live in one chat, without agents).
