@@ -1,0 +1,100 @@
+# Digital product factory: Digital Product Factory (DPF)
+
+Configuration for the `digital-product-factory` skills in this repo: the factory manages itself. Written by `/setup-factory` on 2026-12-07; edit by hand or run it again. No secrets in this file.
+
+## People
+
+Accountabilities, not job titles: who holds each one is the team's working agreement. One-person setup: Sven holds every accountability.
+
+| Role | Who |
+|---|---|
+| Starts each step | Sven Kräuter |
+| Product owner accountability (priority, impact) | Sven Kräuter; decides alone after hearing the agent in refinement |
+| Approves specs | Sven Kräuter |
+| Accepts | Sven Kräuter, on the pull request (diff and scenario run); there is no staging |
+| Gives the go to merge and release | Sven Kräuter |
+| Merges and releases after the go | Merge: Sven, or the agent after his explicit go. Release: Sven (the agent prepares the command, see Code and environments) |
+| Merge to staging | n/a (no staging); merge to `main` only after the go |
+| Standing go: spec | none: after a go |
+| Standing go: implement | none: after a go |
+| Technical cards without spec review | allowed, Sven waives it per card (e.g. pure wording, README, CHANGELOG) |
+| Unaccepted cards on staging, max | n/a (no staging) |
+| WIP limit in refinement | none |
+| WIP limit in delivery | 1 card chat |
+| Agents or chats | one control-room chat (claude.ai project "DPF - Digital Product Factory") and at most one standing card chat |
+| Sets release tags | Sven Kräuter (agents may not create tags or releases, see README "Releases") |
+
+Address line in posts: `(Sven)`. Agent messages start with `[Claude via Sven]`.
+
+## Story map
+
+| | |
+|---|---|
+| Tool | Miro |
+| Board | TODO: new board, created after Sven's go |
+| Frame | TODO |
+| Bands (slices) | Public launch = milestone "Public launch" (everything before the repo goes public: license, install walkthrough, zip download, skills.sh badge); Team adoption = milestone "Team adoption"; Later = milestone "Later" |
+| Columns (steps) | Install, Setup, Refine, Spec, Build, Release, Ask; non-functional column: Foundations (license, agent-neutral wording, cost) |
+| Card title | `NN - Short title` |
+| Card number | taken from the GitHub issue number (issues and pull requests share one counter, so numbers have gaps) |
+| Order of work | slices top to bottom, within a slice columns left to right, within a column from the top (default) |
+| Colors | live `#8fd14f`, in progress `#ff8c00`, open `#c4c4c4`, open question pink |
+| Layout notes | TODO: band y-ranges and card size, once the board exists |
+
+## Tracker
+
+| | |
+|---|---|
+| Tool | GitHub Issues in this repo |
+| Team / project | `5v3n/digital-product-factory`; slices as milestones |
+| Issue key in commits | `Refs #NN` in commits, `Closes #NN` in the pull request description |
+| Labels | non-functional: "non-functional"; open question: "question"; bug: "bug" |
+| Statuses | as labels `status: <Status>`, exactly one per open issue; the agent swaps them via the REST API |
+
+Statuses in order (waiting / active): Backlog, Ready for Refinement, In Refinement, Ready for Delivery, In Specification, Ready for Spec Review, In Spec Review, Ready for Development, In Development, Ready for Review, In Review, Ready for Release, In Release, Done, Canceled.
+GitHub Issues has no status field, and the status field of GitHub Projects needs GraphQL, which Claude sessions may not use. Hence labels. Done and Canceled also close the issue (`state_reason`: completed / not_planned). Flow metrics come from the label events of each issue (`GET /repos/{owner}/{repo}/issues/{n}/events`).
+
+## Chat
+
+| | |
+|---|---|
+| Tool | GitHub issue comments (no Slack or Teams for this product); talk with Sven in the control-room chat |
+| Channels | refinement, specs, review, release: the card's issue; team decisions: the control-room chat |
+| Thread rule | the issue is the card's one post; everything else goes into its comments |
+| Thread reply opener | `_The gist:_` |
+
+## Code and environments
+
+| | |
+|---|---|
+| Repo | `5v3n/digital-product-factory` |
+| Stack skills | none: skills are Markdown. Specs are acceptance scenarios (see Project rules) |
+| Branch per card | `feature/NN-short-name` (or `docs/`, `fix/`) from `main` |
+| Merge style | merge commit |
+| Staging | none |
+| Production | `main`: the marketplace installs from it |
+| Release | release train: `main` collects merged cards; Sven creates the GitHub release when it is worth one |
+| Release extras | the agent prepares the notes with the `awk` line from the README and `gh release create vX.Y.Z --target <full 40-character merge sha> --title vX.Y.Z --notes-file notes.md`, then checks the result |
+| Tags | `vX.Y.Z`, with `CHANGELOG.md` and a GitHub release |
+| Agents | none; card chats instead |
+
+## Team memory
+
+| | |
+|---|---|
+| Location | `docs/memory/` on the branch `memory` of this repo (git replaces the lock, see `team-memory`) |
+| Files | `context.md`, `decisions.md`, `open-questions.md` |
+| Lock file | none: git; on a rejected push fetch, re-apply, push again, never force |
+| Decisions channel | the control-room chat (one-person setup) |
+
+## Language
+
+Issues, comments, cards and scenarios in English. Code, skills, docs and commit messages in English. Sven and the agent talk in German in the chat.
+
+## Project rules
+
+- **Never directly on `main`:** branch, pull request, Sven merges (or the agent after his explicit go).
+- **Every skill change** raises the version in `plugins/digital-product-factory/.claude-plugin/plugin.json` (patch for wording, minor for new behaviour, major for breaking renames) and adds a section to `CHANGELOG.md` in the same pull request.
+- **Spec = acceptance scenario.** For a skill card the failing spec is a scenario file `docs/scenarios/NN-short-name.md`: the situation, the prompt a person types, the behaviour expected from the skill, and how to check it (e.g. in a fresh chat with the plugin). It is committed and approved before the skill text changes (spec commit before implementation commit, see `story-first`). Red = the current skills do not show the expected behaviour.
+- **Lessons from products** (e.g. PhoDoodle3000, Team-Scan) come as a pull request with `Source: <product>` in the CHANGELOG. Before the merge, check them critically: contradictions with central rules, product-specific values that belong in a product's `docs/factory.md`, and the same names everywhere.
+- **Rules for posts and threads** live only in `factory-basics`, section "Talk in the chat". Commands only name their step.
