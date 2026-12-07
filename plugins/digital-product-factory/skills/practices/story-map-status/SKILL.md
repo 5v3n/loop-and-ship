@@ -49,7 +49,7 @@ Every phase has a waiting status ("Ready for …") and an active one ("In …").
 | Done | – | live and checked | green |
 | Canceled | – | consciously dropped, reason on the card | grey |
 
-- **Definition of ready:** story and acceptance criterion on the card, open questions answered or consciously parked, band and column set. No acceptance criterion, no spec.
+- **Definition of ready:** story and acceptance criterion on the card, open questions answered or consciously parked, band and column set, **priority settled in refinement**: the card sits at its agreed place in the order of work (see above). No acceptance criterion, no spec.
 - **Set the status exactly when it happens.** Start signals from a human ("looking at it", "on the PR") switch to the "In …" status right away. A forgotten switch distorts the numbers.
 - A status that lasted zero seconds is still set, not skipped; watch how often it happens.
 - Start agents only after the status (and the card color) is set.
