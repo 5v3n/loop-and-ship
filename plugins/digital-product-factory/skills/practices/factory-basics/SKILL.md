@@ -43,7 +43,10 @@ Commands (`setup-factory`, `to-card`, `to-spec`, `implement`, `release`) run onl
 ## 4. Talk in the chat
 
 - **Sender:** every message posted on a person's behalf starts with `[Claude via <name>]`, so nobody thinks the person wrote it. This includes every thread reply: sender first, then the opener.
-- **One short post per card** in the channel from `docs/factory.md`: sender, then bold `NN - Card title: <step>`, then who is asked in brackets. Everything else (spec, approval, implementation, staging, release) goes into the **thread of that post**.
+This section is the one place for how posts and threads look. Commands only name their step and what goes into the thread; they do not repeat these rules.
+
+- **One short post per card** in the channel from `docs/factory.md`: sender, then bold `NN - Card title: <step>`, then who is asked in brackets; one line on what the card is about; links to card and issue; nothing else. Everything else (refinement questions, spec, approval, implementation, staging, release) goes into the **thread of that post**.
+- **The details are the first reply in its thread:** sender, opener, the most important first. Questions are numbered, each with a proposal where one is obvious; the last line asks to reply in the thread.
 - **Thread replies** continue after the sender with the opener from `docs/factory.md` (e.g. `_The gist:_`), then two to four plain sentences: what changed for users, not how it is built. End with one concrete question with a question mark when something is needed.
 - Links instead of pasted content: card, issue, pull request, staging URL.
 - Only typeable characters in titles. No secrets, passwords or customer data in chat, ever.

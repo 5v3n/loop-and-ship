@@ -18,7 +18,7 @@ Refinement means: idea, discussion, decision. This command turns its result into
    - Backlog: captured, nothing more yet.
    - Ready for Refinement: open questions, or picked for clarification.
    - Ready for Delivery: definition of ready met (story, acceptance criterion, questions answered or consciously parked, band and column set, priority settled).
-5. **Open questions** go to the refinement channel, following the thread rule in `factory-basics`: one short post per card (sender, bold `NN - Card title: Refinement`, who is asked in brackets, one line on what the card is about, links to card and issue), and the details as the first reply in its thread (sender, opener, the questions numbered, each with a proposal where one is obvious, last line asking to reply in the thread). If the card already has a post, answer in its thread instead. The post alone does not change the status. The first answer in the thread, or a discussion of the card with the person (in a meeting or a chat), does: In Refinement.
+5. **Open questions** go to the refinement channel as the card's post with the step `Refinement`, laid out as in "Talk in the chat" in `factory-basics`: the questions go into the first reply in its thread. The status follows `story-map-status`: the post alone does not change it.
 6. **Report** in the source thread (or the chat): card number, links to card and issue, status, and what is still open. If the refinement happened in a single-player chat (e.g. a claude.ai chat that only one person sees), the team cannot see it: also post the card's short post in the delivery channel (`NN - Card title: Refinement done`) with the result in its thread. Spec, implementation and release later go into that same thread.
 
 ## After a meeting on the map

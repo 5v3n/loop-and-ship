@@ -4,7 +4,10 @@ All notable changes to the `digital-product-factory` plugin. Versions match `plu
 
 ## 0.9.1 (2026-12-07)
 
-- `to-card`: refinement posts follow the thread rule from `factory-basics`: a short post per card with a one-line overview and the links, the numbered questions as the first reply in its thread. Before, step 5 put the questions into the post itself and contradicted the thread rule. A discussion of the card with the person (meeting or chat) also moves it to In Refinement. Source: PhoDoodle3000 (PD3K), first refinement round with three cards at once.
+- **One place for posts and threads** (`factory-basics`, "Talk in the chat"): a short post per card (sender, `NN - Card title: <step>`, who is asked, one line, links), the details as the first reply in its thread (questions numbered, each with a proposal). Commands only name their step and what goes into the thread.
+- `to-card`: refinement questions go into the thread, no longer into the post itself; before, step 5 contradicted the thread rule.
+- `story-map-status`: In Refinement also when the card is discussed with the people asked in a chat, not only in a meeting.
+- Source: PhoDoodle3000 (PD3K), first refinement round with three cards at once: the posts for cards 46 and 6 carried all questions in the channel.
 
 ## 0.9.0 (2026-12-07)
 
