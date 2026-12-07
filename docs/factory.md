@@ -11,7 +11,7 @@ Accountabilities, not job titles: who holds each one is the team's working agree
 | Starts each step | Sven Kräuter |
 | Product owner accountability (priority, impact) | Sven Kräuter; decides alone after hearing the agent in refinement |
 | Approves specs | Sven Kräuter |
-| Accepts | Sven Kräuter, on the pull request (diff and scenario run); there is no staging |
+| Accepts | Sven Kräuter, on the pull request (diff and eval results); there is no staging |
 | Gives the go to merge and release | Sven Kräuter |
 | Merges and releases after the go | Merge: Sven, or the agent after his explicit go. Release: Sven (the agent prepares the command, see Code and environments) |
 | Merge to staging | n/a (no staging); merge to `main` only after the go |
@@ -68,7 +68,7 @@ GitHub Issues has no status field, and the status field of GitHub Projects needs
 | | |
 |---|---|
 | Repo | `5v3n/digital-product-factory` |
-| Stack skills | none: skills are Markdown. Specs are acceptance scenarios (see Project rules) |
+| Stack skills | `skill-creator` for evals: skills are Markdown, their specs are evals (see Project rules) |
 | Branch per card | `feature/NN-short-name` (or `docs/`, `fix/`) from `main` |
 | Merge style | merge commit |
 | Staging | none |
@@ -95,6 +95,7 @@ Issues, comments, cards and scenarios in English. Code, skills, docs and commit 
 
 - **Never directly on `main`:** branch, pull request, Sven merges (or the agent after his explicit go).
 - **Every skill change** raises the version in `plugins/digital-product-factory/.claude-plugin/plugin.json` (patch for wording, minor for new behaviour, major for breaking renames) and adds a section to `CHANGELOG.md` in the same pull request.
-- **Spec = acceptance scenario.** For a skill card the failing spec is a scenario file `docs/scenarios/NN-short-name.md`: the situation, the prompt a person types, the behaviour expected from the skill, and how to check it (e.g. in a fresh chat with the plugin). It is committed and approved before the skill text changes (spec commit before implementation commit, see `story-first`). Red = the current skills do not show the expected behaviour.
+- **Spec = eval.** For a skill card the failing spec is one or more eval cases in the skill's own folder, `plugins/digital-product-factory/skills/<kind>/<skill>/evals/<case-name>/` (`prompt.md`, `case.yaml`, `graders/`), in the layout `skill-creator` writes and `claude plugin eval` runs. Red = the skill text on `main` fails the graders; green = the branch's skill text passes them. The eval commit comes before the skill change and is approved first (see `story-first`).
+- **Evals are the staging.** `main` is what users install, so nothing is merged before the card's evals are green on the branch and Sven has accepted the pull request. The pull request reports the eval results (pass rate with and without the change). Until the stable channel exists, this is the only gate.
 - **Lessons from products** (e.g. PhoDoodle3000, Team-Scan) come as a pull request with `Source: <product>` in the CHANGELOG. Before the merge, check them critically: contradictions with central rules, product-specific values that belong in a product's `docs/factory.md`, and the same names everywhere.
 - **Rules for posts and threads** live only in `factory-basics`, section "Talk in the chat". Commands only name their step.
