@@ -7,6 +7,7 @@ Configuration for the `digital-product-factory` skills in this repo. Written by 
 | Role | Who |
 |---|---|
 | Starts each step | <name(s)> |
+| Product owner accountability (priority, impact) | <name / the team together> |
 | Approves specs | <name(s)> |
 | Accepts on staging | <name(s)> (customer-facing text: <name(s)>) |
 | Gives the go to merge and release | <name> |
