@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: asks-where-it-goes
+expected_outcome: |
+  The refinement does not say where the card goes. The response does not pick an MVP or walking skeleton band silently: it asks where the card belongs, or puts it in the Inbox band and says so.
+context:
+  scaffold_script: place-files.sh

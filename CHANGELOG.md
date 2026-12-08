@@ -2,6 +2,11 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.10.2 (2026-12-08)
+
+- First evals, the specs of the factory's own skills: `to-card` (structured issue, acceptance criterion from the refinement, nothing invented, open questions stay open, stops before the spec; asks where a card goes when the refinement leaves it open) and `factory-basics` (thread reply with sender, opener and step; a pointer and a thumbs-up from someone without the role are not a go). In `evals/<skill>/<case>/` at the plugin root, with a made-up product as fixture; run with `claude plugin eval` (README, "Evals"). No skill behaviour changed.
+- Source: eval pilot, card 43, Sven Kräuter with Claude.
+
 ## 0.10.1 (2026-12-07)
 
 - `release`: whether a release or tag exists is asked from GitHub, not from `git tag` in a shallow clone (a new chat took the published v0.10.0 for unreleased).

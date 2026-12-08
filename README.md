@@ -61,6 +61,16 @@ Whoever asks Claude to run a step, in chat or anywhere else, needs a session wit
 
 The factory tracks itself (see [`docs/factory.md`](docs/factory.md)): open work lives in [GitHub Issues](https://github.com/5v3n/digital-product-factory/issues), ordered on the [story map](https://miro.com/app/board/uXjVEFBXO_k=/). New ideas become an issue and a card with `/to-card`.
 
+## Evals
+
+The skills' specs are evals in [`plugins/digital-product-factory/evals/`](plugins/digital-product-factory/evals), one folder per skill and case. Run them with a signed-in Claude Code (v2.1.269 or later) from the repo root, on `main`:
+
+```bash
+claude plugin eval ./plugins/digital-product-factory --scaffold --allow-tools Write --runs 2
+```
+
+Each case runs with and without the plugin and reports the difference. `--scaffold` places each case's input files (scripts written in this repo); every run is a real, billed model call (`--max-cost-usd` sets a ceiling). Reports land in `evals/results/`, which git ignores.
+
 ## Releases
 
 Every change to a skill raises the version in `plugins/digital-product-factory/.claude-plugin/plugin.json` (semantic versioning: patch for wording, minor for new or changed behaviour, major for breaking renames) and adds a section to [CHANGELOG.md](CHANGELOG.md) in the same pull request. Pull requests go to `main`, which collects the work and reaches nobody. Users install from `production`, the default branch: claude.ai (personal and organization sync) and Claude Code both read the default branch, and claude.ai takes every commit there whatever the version (tested 2026-12-07). To release, a maintainer fast-forwards `production` to the commit on `main` (`git push origin <sha>:production`) and creates the GitHub Release `vX.Y.Z` on it, with that whole section as its notes, heading included, as Markdown (e.g. `awk '/^## X.Y.Z/{f=1} /^## <previous>/{f=0} f' CHANGELOG.md > notes.md`); this also creates the tag. Agents in sandboxed sessions usually may neither push tags nor create tags or releases through the GitHub API (both refused with 403 on 2026-12-06): they prepare the exact command, e.g. `gh release create vX.Y.Z --target <merge-sha> --title vX.Y.Z --notes-file notes.md`, and check the result afterwards.
