@@ -49,10 +49,21 @@ Address line in posts: `(Sven)`. Agent messages start with `[Claude via Sven]`.
 | Team / project | `5v3n/digital-product-factory`; slices as milestones |
 | Issue key in commits | `Refs #NN` in commits and pull requests. `Closes #NN` only fires on the default branch (`production`), so the released issues are closed at release |
 | Labels | non-functional: "non-functional"; open question: "question"; bug: "bug" |
-| Statuses | as labels `status: <Status>`, exactly one per open issue; the agent swaps them via the REST API |
+| Statuses | as labels `status: <Status>`, exactly one per open issue (they lead); GitHub's own issue status mirrors them coarsely (table below). The agent sets both via the REST API |
 
 Statuses in order (waiting / active): Backlog, Ready for Refinement, In Refinement, Ready for Delivery, In Specification, Ready for Spec Review, In Spec Review, Ready for Development, In Development, Ready for Review, In Review, Ready for Release, In Release, Done, Canceled.
-GitHub Issues has no status field, and the status field of GitHub Projects needs GraphQL, which Claude sessions may not use. Hence labels. Done and Canceled also close the issue (`state_reason`: completed / not_planned). Flow metrics come from the label events of each issue (`GET /repos/{owner}/{repo}/issues/{n}/events`).
+GitHub's own issue statuses (public preview since 2026-11-23) know only Backlog, Todo, In progress, In review, Done, Not planned and Duplicate, too coarse for waiting and active. Hence the labels lead, and the agent mirrors each label change into GitHub's status in the same step (`PATCH /repos/{owner}/{repo}/issues/{n}` with `status`, header `X-GitHub-Api-Version: 2026-03-10`; list: `GET /repos/{owner}/{repo}/planning-statuses`):
+
+| Label `status: …` | GitHub status |
+|---|---|
+| Backlog, Ready for Refinement, In Refinement | Backlog |
+| Ready for Delivery | Todo |
+| In Specification, Ready for Spec Review, In Spec Review, Ready for Development, In Development | In progress |
+| Ready for Review, In Review, Ready for Release, In Release | In review |
+| Done | Done (closes the issue, `state_reason` completed) |
+| Canceled | Not planned (closes the issue, `state_reason` not_planned) |
+
+GitHub sets a status by itself in a few cases (new issues get Backlog; assigning someone while a linked pull request is ready for review moves an issue to In review); after such a change the label still decides. Flow metrics come from the label events of each issue (`GET /repos/{owner}/{repo}/issues/{n}/events`).
 
 ## Chat
 
