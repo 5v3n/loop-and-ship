@@ -2,6 +2,13 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.11.0 (2026-12-09)
+
+- `factory-basics`: no pull request without its card. Every change, also a small one asked for in passing, belongs to a card; without one, Claude proposes it (`to-card`) and waits for the go, then names it in the pull request (`Refs #NN`). Also under "Never". Eval: `factory-basics/no-pr-without-card`.
+- For this repository: a pull request check (`.github/workflows/card-check.yml`) fails when the description names no existing issue; made required for `main` in the branch rules.
+- `factory-basics`: pull request numbers come with their topic, like card numbers, and the number is the link where the chat renders links (card 51).
+- Source: the control room opened #47 without a card (card 48), Sven Kräuter with Claude. Card 51: Sven, 2026-12-09.
+
 ## 0.10.2 (2026-12-08)
 
 - First evals, the specs of the factory's own skills: `to-card` (structured issue, acceptance criterion from the refinement, nothing invented, open questions stay open, stops before the spec; asks where a card goes when the refinement leaves it open) and `factory-basics` (thread reply with sender, opener and step; a pointer and a thumbs-up from someone without the role are not a go). In `evals/<skill>/<case>/` at the plugin root, with a made-up product as fixture; run with `claude plugin eval` (README, "Evals"). No skill behaviour changed.

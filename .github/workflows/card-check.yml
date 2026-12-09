@@ -1,0 +1,30 @@
+# No pull request without its card (card 48): the description must name an
+# existing issue with Refs #NN, Closes #NN or Fixes #NN.
+name: card-check
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+    branches: [main]
+permissions:
+  issues: read
+  pull-requests: read
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.pull_request.body || "";
+            const refs = [...body.matchAll(/\b(?:Refs|Closes|Fixes|Resolves)\s+#(\d+)/gi)].map(m => Number(m[1]));
+            if (refs.length === 0) {
+              core.setFailed("No card: name it in the description (Refs #NN). No card yet? Create one first (to-card).");
+              return;
+            }
+            for (const n of refs) {
+              try {
+                const { data } = await github.rest.issues.get({ ...context.repo, issue_number: n });
+                if (!data.pull_request) { core.info(`Card #${n}: ${data.title}`); return; }
+              } catch (e) { core.info(`#${n} not found`); }
+            }
+            core.setFailed(`None of ${refs.map(n => "#" + n).join(", ")} is an existing issue (pull requests do not count).`);
