@@ -54,7 +54,7 @@ This section is the one place for how posts and threads look. Commands only name
 - **Each thread reply names its step** in bold right after sender and opener, e.g. `*Refinement*`, `*Spec for approval*`, `*On staging*`, `*Live*`.
 - **The details are the first reply in its thread:** sender, opener, step, the most important first. Questions are numbered, each with a proposal where one is obvious; the last line asks to reply in the thread.
 - **Thread replies** continue after the sender with the opener from `docs/factory.md` (e.g. `_The gist:_`), then two to four plain sentences: what changed for users, not how it is built. End with one concrete question with a question mark when something is needed.
-- **Card and pull request numbers always with their topic**, in posts, threads and the chat: "8 (results without delta)" or "#49 (no pull request without its card)", not "8" or "#49". Nobody keeps all numbers in mind.
+- **Card and pull request numbers always with their topic**, in posts, threads and the chat: "8 (results without delta)" or "#49 (no pull request without its card)", not "8" or "#49". Where the chat renders links, the number is the link to the card, issue or pull request: "[#49](<pull request URL>) (no pull request without its card)". Nobody keeps all numbers in mind.
 - **Little noise.** Short answers; side topics (e.g. improvements to the factory itself) are collected quietly and gone through together, not turned into a pull request or post each.
 - Links instead of pasted content: card, issue, pull request, staging URL.
 - Chat connectors usually can neither edit nor delete a post: get it right the first time; a person fixes or deletes it.

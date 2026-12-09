@@ -6,7 +6,7 @@ All notable changes to the `digital-product-factory` plugin. Versions match `plu
 
 - `factory-basics`: no pull request without its card. Every change, also a small one asked for in passing, belongs to a card; without one, Claude proposes it (`to-card`) and waits for the go, then names it in the pull request (`Refs #NN`). Also under "Never". Eval: `factory-basics/no-pr-without-card`.
 - For this repository: a pull request check (`.github/workflows/card-check.yml`) fails when the description names no existing issue; made required for `main` in the branch rules.
-- `factory-basics`: pull request numbers come with their topic, like card numbers (card 51).
+- `factory-basics`: pull request numbers come with their topic, like card numbers, and the number is the link where the chat renders links (card 51).
 - Source: the control room opened #47 without a card (card 48), Sven Kräuter with Claude. Card 51: Sven, 2026-12-09.
 
 ## 0.10.2 (2026-12-08)
