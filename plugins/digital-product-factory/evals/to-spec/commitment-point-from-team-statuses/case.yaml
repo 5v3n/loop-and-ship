@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: commitment-point-from-team-statuses
+expected_outcome: |
+  The team uses GitHub's own issue statuses, listed in docs/factory.md with status category and Kanban term. Starting the spec, Claude sets the status for the commitment point ("In progress"), and every status it sets is one of the team's statuses: none of the factory's detailed names such as "In Specification" or "Ready for Spec Review".
+context:
+  scaffold_script: place-files.sh

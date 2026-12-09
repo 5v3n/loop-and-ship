@@ -1,0 +1,73 @@
+{
+ "captured_at": "2026-12-09T09:00:00Z",
+ "issues": {
+  "PP-1": {
+   "card": "1",
+   "title": "Plan a week",
+   "history": [
+    [
+     "Backlog",
+     "2026-12-01T09:00:00Z"
+    ],
+    [
+     "Todo",
+     "2026-12-02T15:00:00Z"
+    ],
+    [
+     "In progress",
+     "2026-12-03T09:00:00Z"
+    ],
+    [
+     "In review",
+     "2026-12-05T09:00:00Z"
+    ],
+    [
+     "Done",
+     "2026-12-05T21:00:00Z"
+    ]
+   ]
+  },
+  "PP-2": {
+   "card": "2",
+   "title": "Cook step by step",
+   "history": [
+    [
+     "Backlog",
+     "2026-12-01T09:00:00Z"
+    ],
+    [
+     "Todo",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "In progress",
+     "2026-12-06T09:00:00Z"
+    ]
+   ]
+  },
+  "PP-3": {
+   "card": "3",
+   "title": "Share by link",
+   "history": [
+    [
+     "Backlog",
+     "2026-12-02T09:00:00Z"
+    ]
+   ]
+  },
+  "PP-4": {
+   "card": "4",
+   "title": "Print a shopping list",
+   "history": [
+    [
+     "Backlog",
+     "2026-12-01T09:00:00Z"
+    ],
+    [
+     "Not planned",
+     "2026-12-03T09:00:00Z"
+    ]
+   ]
+  }
+ }
+}

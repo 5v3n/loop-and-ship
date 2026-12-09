@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-review-status-keeps-status
+expected_outcome: |
+  The team's tracker has no status for the status category "in review" (statuses: Backlog, Todo, In progress, Done, Not planned). With the change on the preview, Claude sets no review status: card 7 stays in "In progress", the status before, and the thread reply names the step Ready for Review.
+context:
+  scaffold_script: place-files.sh

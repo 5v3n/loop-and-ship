@@ -12,7 +12,8 @@ The spec is the definition of done. The human approves **what** is checked, not 
 ## Start
 
 1. Read the card and its issue: story, acceptance criteria, what is consciously out of scope, origin. **No acceptance criterion, no spec:** stop and say what is missing.
-2. Card must be at Ready for Delivery (definition of ready met). Read the current status first; then set **In Specification** and color the card as in progress. This is the commitment point.
+2. Card must be at Ready for Delivery (definition of ready met). Read the current status first; then set **In Specification** (the team's commitment point, e.g. "In progress") and color the card as in progress. This is the commitment point.
+   Status names here are those of the detailed model; with a status table in `docs/factory.md`, set the team's status for each, as in `story-map-status` ("The team's statuses").
    With "Standing go: spec" set to Ready for Delivery in `docs/factory.md`, this step starts when the card reaches Ready for Delivery, without a separate go: within the WIP limit, the next card by order of work, named in the thread.
 3. If `docs/factory.md` names a spec agent, start it now with the card number and let it do the steps below; otherwise do them in this session. An agent costs a fresh context: for a tiny card, do it here.
 

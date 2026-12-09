@@ -6,13 +6,16 @@
 #               "title": "...", "history": [["<status>", "<started at, ISO>"], ...]}}}
 #               Issues with only one entry may be written from their creation time
 #               (e.g. cards still in Backlog), so not every issue needs its own history call.
-# flow-config.json  settings from the product's docs/factory.md, section "Flow dashboard":
+# flow-config.json  settings from the product's docs/factory.md: the status table under "Tracker"
+#               (status category, Kanban term, queue / activity) and the section "Flow dashboard":
 #               {"timezone": "Europe/Berlin", "statuses": [...in order...], "renamed": {"old": "new"},
 #                "discovery": [...], "active_discovery": [...], "commitment": [...], "active_delivery": [...],
 #                "interval_minutes": 15, "unit": "minutes" | "days",
 #                "first": "Backlog", "done": "Done", "dropped": ["Canceled"]}
 #               first, done and dropped default to the factory's names; set them when the team names
 #               its first status, its done status or its exits differently.
+#               "active_delivery": null (or left out) when no status is marked activity: flow efficiency
+#               is then not available (null), never guessed.
 #
 # Writes cfd.json (cards per status every interval) and cards.json (one row per card that left the
 # backlog), each as {rows, meta}; meta carries this script's code and its input, so every reader of the
@@ -29,7 +32,7 @@ RENAMED = config.get("renamed", {})
 DISCOVERY = set(config.get("discovery", []))
 ACTIVE_DISCOVERY = set(config.get("active_discovery", []))
 COMMITMENT = set(config["commitment"])          # first status of delivery, and every later one
-ACTIVE_DELIVERY = set(config["active_delivery"])
+ACTIVE_DELIVERY = set(config["active_delivery"]) if config.get("active_delivery") else None   # None: no activity marks
 FIRST = config.get("first", STATUSES[0])
 DONE = config.get("done", "Done")
 DROPPED = set(config.get("dropped", ["Canceled"]))
@@ -86,7 +89,7 @@ for key, issue in issues.items():
     discovery = round(sum(span(a, b) for n, a, b in parts if n in DISCOVERY), 1)
     discovery_active = round(sum(span(a, b) for n, a, b in parts if n in ACTIVE_DISCOVERY), 1)
     delivery = span(committed, end) if committed else None
-    delivery_active = round(sum(span(a, b) for n, a, b in parts if n in ACTIVE_DELIVERY and committed and a >= committed), 1)
+    delivery_active = None if ACTIVE_DELIVERY is None else round(sum(span(a, b) for n, a, b in parts if n in ACTIVE_DELIVERY and committed and a >= committed), 1)
     cards.append({
         "card": issue["card"], "issue": key, "title": issue["title"], "status": status,
         "done": done is not None,
@@ -97,13 +100,14 @@ for key, issue in issues.items():
         "discovery_active": discovery_active or None,
         "delivery": delivery,                     # open cards: age since the commitment point
         "delivery_active": delivery_active if committed else None,
-        "flow_efficiency": round(delivery_active / delivery, 3) if delivery else None,
+        "flow_efficiency": round(delivery_active / delivery, 3) if delivery and delivery_active is not None else None,
         "done_at": local(done) if done else None,
     })
 cards.sort(key=lambda c: int("".join(ch for ch in str(c["card"]) if ch.isdigit()) or 0))
 
 meta = [{"label": "flow.py", "value": Path(__file__).read_text(), "type": "code", "lang": "python"},
         {"label": "Settings", "value": json.dumps(config, ensure_ascii=False), "type": "code", "lang": "json"},
+        *([{"label": "Flow efficiency", "value": "not available: no status is marked activity in docs/factory.md"}] if ACTIVE_DELIVERY is None else []),
         {"label": "Input", "value": f"{Path(sys.argv[2]).name}: tracker status history, captured {source['captured_at']}"}]
 Path("cfd.json").write_text(json.dumps({"rows": cfd, "meta": meta}, ensure_ascii=False))
 Path("cards.json").write_text(json.dumps({"rows": cards, "meta": meta}, ensure_ascii=False, indent=1))
