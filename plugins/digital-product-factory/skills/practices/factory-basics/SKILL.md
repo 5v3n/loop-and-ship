@@ -35,6 +35,7 @@ Commands (`setup-factory`, `to-card`, `to-spec`, `implement`, `release`) run onl
 - **Every standing go has a WIP limit.** It may only start work while the WIP limit in `docs/factory.md` allows (cards in delivery, parallel agents or card chats). Reason: cost, and the people who accept must not be flooded.
 - **Only `docs/factory.md` counts.** A standing go recorded only in team memory or in a chat does not apply until it is in `docs/factory.md`; carry it over in the same step (see `team-memory`). If the two disagree, ask.
 
+- **No pull request without its card.** Every change to a product, also a small one asked for in passing ("just fix the README"), belongs to a card. If there is none, propose one (`to-card`) and wait for the go; then name it in the pull request (`Refs #NN`, or `Closes #NN` where the tracker closes issues on merge) and move its status like any other card.
 - **A pointer is not a start.** "There is something new for you in #channel" means: read the thread. Act only on what the thread says.
 - **Read the thread before you answer.** If a person refers to something that does not match the state you know ("it's approved", "see Slack"), read the card's thread first, then answer.
 - **Take words strictly.** "Spec" is the failing test, not the card: an approval of "the spec" before one exists means something else, so ask. "It runs, but slowly" is a test report, not an acceptance. A yes to one question is not a yes to the next step: never widen it, and never attach another repository or open a pull request in one without a yes to exactly that.
@@ -86,4 +87,5 @@ Who does the work is set in `docs/factory.md` ("Agents or chats"). Three ways th
 
 - Start a step without a person asking, or treat a pointer as a go.
 - Merge, release or tag without the go from the role that gives it.
+- Open a pull request without its card.
 - Post secrets or customer data in chat.
