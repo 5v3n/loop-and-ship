@@ -1,7 +1,7 @@
 {
   "name": "digital-product-factory",
   "description": "An AI-powered digital product factory: the workflow from story map card to live, test-first Rails development, and Rails hosting on Render.",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "author": {
     "name": "Sven Kräuter",
     "url": "https://github.com/5v3n"

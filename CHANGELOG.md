@@ -2,6 +2,10 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.12.1 (2026-12-09)
+
+- `factory-basics` is loaded before any change to a product repo that has `docs/factory.md`, also a small one asked for in passing ("just fix the README"), and its description names "no pull request without its card". Before, it only triggered before factory commands and in threads, so the rule never reached a plain repo change: eval `factory-basics/no-pr-without-card` scored 0.00 with and without the plugin (run of 2026-12-09, v0.12.0). Refs #48.
+
 ## 0.12.0 (2026-12-09)
 
 - **New command `flow-dashboard`:** a dashboard per product with story map progress toward the leading bands (columns and order from the board, band and status live from the tracker), cumulative flow, ageing of the cards in work since the commitment point (50/85 % lines from done cards, none while the history is unreliable), and a table per card (time in status, discovery, delivery, active, flow efficiency). "Refresh" re-reads history and board; a board over its daily limit keeps the last snapshot.

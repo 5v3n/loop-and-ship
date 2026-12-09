@@ -1,6 +1,6 @@
 ---
 name: factory-basics
-description: "Ground rules every digital-product-factory command follows: where the product settings come from (docs/factory.md, with fallbacks when no repo is attached), who may start a step and whose go counts, and how to talk in team chat (Slack, Teams): one post per card, everything in its thread. Load before any factory command, and whenever reading or answering a factory thread."
+description: "Ground rules every digital-product-factory command follows: where the product settings come from (docs/factory.md, with fallbacks when no repo is attached), who may start a step and whose go counts, no pull request without its card, and how to talk in team chat (Slack, Teams): one post per card, everything in its thread. Load before any factory command, whenever reading or answering a factory thread, and before any change to a product repo that has docs/factory.md, even a small one asked for in passing (e.g. 'just fix the README'), before a branch, commit or pull request is prepared."
 ---
 
 # Factory basics
