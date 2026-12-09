@@ -112,6 +112,13 @@ Flow efficiency = time in active statuses ÷ total time ("touch time ÷ time in 
 - Can neither read nor set the manual order of issues on the board: `list_issues` sorts only by creation or update time and offers no `sortOrder` field, and a saved view passed to it keeps the default list order. Take the order from the map (see "Order of work"). Requested from Linear on 2026-12-07.
 - Use `addLabels` / `removeLabels` rather than replacing the label set.
 
+**GitHub Issues (REST API):**
+- GitHub's own issue statuses (Backlog, Todo, In progress, In review, Done, Not planned, Duplicate; public preview since 2026-11-23) are a team's statuses like any other: list them with `GET /repos/{owner}/{repo}/planning-statuses`, set one with `PATCH /repos/{owner}/{repo}/issues/{n}` and `status=<name>`, both with the header `X-GitHub-Api-Version: 2026-03-10`. No labels needed.
+- Done and Not planned close the issue: send `state=closed` with `state_reason` completed or not_planned in the same call; GitHub then sets the status itself. New issues start in Backlog.
+- GitHub sets a status by itself in a few cases (e.g. assigning someone while a linked pull request is ready for review moves the issue to In review); read the status before every change.
+- GitHub Projects' status field needs GraphQL, which Claude sessions may not use; the issue status above works with REST.
+- Statuses as labels (`status: <name>`) only for a team that wants the detailed model on GitHub: then the labels lead and the issue status mirrors them coarsely, as the team's `docs/factory.md` says.
+
 ## Never
 
 - Change a card without mirroring the tracker in the same step.
