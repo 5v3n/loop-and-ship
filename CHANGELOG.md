@@ -10,6 +10,9 @@ All notable changes to the `digital-product-factory` plugin. Versions match `plu
 - Template: status table under "Tracker" with the detailed model as the filled-in option; the section "Flow dashboard" loses the lines commitment point, active and discovery statuses. `setup-factory` asks for the status table and no longer asks a team to add statuses. The DPF's own `docs/factory.md` moves to the table.
 - Evals (spec): `implement/no-review-status-keeps-status`, `flow-dashboard/lead-time-from-status-table`; regression guards `to-spec/commitment-point-from-team-statuses`, `to-card/input-queue-from-team-statuses` (green already on 0.12.0: Claude follows an explicit status table).
 - Refs #62. Source: refinement of #46 and #62 in the DPF control room, Sven Kräuter with Claude, 2026-12-08 and 2026-12-09.
+## 0.12.1 (2026-12-09)
+
+- `factory-basics` is loaded before any change to a product repo that has `docs/factory.md`, also a small one asked for in passing ("just fix the README"), and its description names "no pull request without its card". Before, it only triggered before factory commands and in threads, so the rule never reached a plain repo change: eval `factory-basics/no-pr-without-card` scored 0.00 with and without the plugin (run of 2026-12-09, v0.12.0). Refs #48.
 
 ## 0.12.0 (2026-12-09)
 
