@@ -15,6 +15,10 @@
 import json, sys
 from pathlib import Path
 
+# A card whose middle lies up to this many board units right of a column's right edge still belongs to
+# that column: cards are often placed a little past the column head, and the gap to the next one is wider.
+COLUMN_TOLERANCE = 50
+
 m = json.loads(Path(sys.argv[1]).read_text())
 colors = m.get("colors", {})
 
@@ -23,7 +27,7 @@ columns = [{"task_no": i + 1, "task": name, "activity": activity((l + r) / 2)} f
 
 def column(middle):
     for i, (_, l, r) in enumerate(m["tasks"]):
-        if l <= middle < r + 50: return i + 1
+        if l <= middle < r + COLUMN_TOLERANCE: return i + 1
     return None
 
 def band(y): return next((b for b, top, bottom in m["bands"] if top <= y < bottom), None)

@@ -5,7 +5,7 @@ description: "Use when a person asks for a flow dashboard of a product, or to re
 
 # /flow-dashboard
 
-Command: runs only when a person asks. It reads the story map and the tracker and writes only the dashboard; it never changes a card, an issue or a status. Built at PhoDoodle3000 and Team-Scan (Learn Deeper) on 2026-12-07.
+Command: runs only when a person asks. It reads the story map and the tracker and writes only the dashboard; it never changes a card, an issue or a status.
 
 **Settings:** everything product-specific comes from the section "Flow dashboard" in `docs/factory.md` (see `factory-basics`, 1), together with "Story map" and "Tracker": the dashboard link, tracker team, board and frame, statuses, commitment point, active and discovery statuses, band order, interval, unit, percentile lines, the date from which the history is reliable, and the headline. If the section is missing, ask for the values and offer to write them there; never copy them from another product's dashboard.
 
@@ -25,7 +25,7 @@ From top to bottom, in the product's language:
 **Keep it to few rounds** (see "Cost-effective by default" in `factory-basics`).
 
 1. **Settings and tools in one round:** `docs/factory.md`, the tracker's issue list (id, title, status, milestone, labels), and the board items of the frame (cards with position, width, color; column heads; band labels). The free Miro plan allows about 100 calls a day: search the frame with one regex per kind and page through it, do not open cards one by one.
-2. **History:** the tracker's status history for every issue that left the backlog (Linear: `get_issue` with `stateHistory`). An issue still in Backlog needs no call: write it with one entry from its creation time. Map renamed statuses with the setting "Renamed statuses"; the tracker returns current names.
+2. **History:** the tracker's status history for every issue that left the backlog (Linear: `get_issue` with `stateHistory`). An issue still in Backlog needs no call: write it with one entry from its creation time. Map renamed statuses with the setting "Renamed statuses"; the tracker returns current names. If the team's first status, done status or exits are not called Backlog, Done and Canceled, set `first`, `done` and `dropped` in `flow-config.json`.
 3. **Compute in code, not in prose:** write `history.json` and `map.json` as the scripts' headers describe, a `flow-config.json` from the settings, then run `scripts/flow.py` and `scripts/storymap.py`. They write `cfd.json`, `cards.json`, `map_columns.json` and `map_cards.json`, each with the script and its input as meta, so every reader can check a number.
 4. **Build or update the page:** a Data (dashboard) artifact when the session offers that type, otherwise a self-contained page. The story map's status and band come from a **live query** of the tracker with the viewer's own access (the files only give place and order), so the map stays current between refreshes; the four files are uploaded as data. On a refresh, replace the files and change the page only where the settings or the board changed.
 5. **Check:** run the artifact's own check if there is one; compare three numbers with the tracker by hand (cards live, one delivery time, one card in work); open the page.
@@ -37,7 +37,7 @@ From top to bottom, in the product's language:
 
 ## Reading the numbers
 
-- **Delivery** runs from the commitment point to Done; for open cards it is the age since the commitment point. **Discovery** (Ready for Refinement to Ready for Delivery) is reported separately. Flow efficiency = time in active delivery statuses ÷ delivery time (`story-map-status`).
+- **Delivery** runs from the commitment point to Done (Lead Time, or System Lead Time, in "Essential Kanban Condensed"); for open cards it is the age since the commitment point. **Discovery** (Ready for Refinement to Ready for Delivery) is reported separately. Flow efficiency = time in active delivery statuses ÷ delivery time (`story-map-status`).
 - The commitment point is a set: its first status and every later one. A card that never passed the first one (e.g. built before In Specification existed) is committed at the first later status it reached; note the date of such a change in the settings.
 - A status that is not used regularly yet (e.g. In Review before the team started setting it) makes flow efficiency too low for those cards; name them under "How the numbers come about".
 - Bulk status changes (a new status model introduced in one go) make the history before that moment unreliable: set "History reliable since" and leave delivery time, flow efficiency and percentile lines out until enough cards finished after it.

@@ -65,7 +65,6 @@ Read by `/flow-dashboard`. Leave the section out if the product has no dashboard
 | Active in delivery | <In Specification, In Spec Review, In Development, In Review, In Release (default)> |
 | Discovery | <Ready for Refinement, In Refinement (default)>; active: <In Refinement> |
 | Renamed statuses | <old name → new name, from <date>, or none> |
-| Card number | <the issue number / the number at the start of the title> |
 | Bands first | <e.g. Walking Skeleton, then Smallest shippable version>; last: <inbox band> |
 | Headline | <e.g. progress toward the MVP band "<name>"> |
 | Cumulative flow interval | <15 minutes / 1 hour / 1 day> |

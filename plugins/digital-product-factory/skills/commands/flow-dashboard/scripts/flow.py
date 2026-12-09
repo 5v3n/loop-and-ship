@@ -9,7 +9,10 @@
 # flow-config.json  settings from the product's docs/factory.md, section "Flow dashboard":
 #               {"timezone": "Europe/Berlin", "statuses": [...in order...], "renamed": {"old": "new"},
 #                "discovery": [...], "active_discovery": [...], "commitment": [...], "active_delivery": [...],
-#                "interval_minutes": 15, "unit": "minutes" | "days"}
+#                "interval_minutes": 15, "unit": "minutes" | "days",
+#                "first": "Backlog", "done": "Done", "dropped": ["Canceled"]}
+#               first, done and dropped default to the factory's names; set them when the team names
+#               its first status, its done status or its exits differently.
 #
 # Writes cfd.json (cards per status every interval) and cards.json (one row per card that left the
 # backlog), each as {rows, meta}; meta carries this script's code and its input, so every reader of the
@@ -27,7 +30,11 @@ DISCOVERY = set(config.get("discovery", []))
 ACTIVE_DISCOVERY = set(config.get("active_discovery", []))
 COMMITMENT = set(config["commitment"])          # first status of delivery, and every later one
 ACTIVE_DELIVERY = set(config["active_delivery"])
+FIRST = config.get("first", STATUSES[0])
+DONE = config.get("done", "Done")
+DROPPED = set(config.get("dropped", ["Canceled"]))
 STEP = dt.timedelta(minutes=config.get("interval_minutes", 15))
+STEP_MINUTES = int(STEP.total_seconds() // 60)
 UNIT = 1440 if config.get("unit") == "days" else 1
 
 def t(s): return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
@@ -38,7 +45,7 @@ now = t(source["captured_at"])
 issues = {}
 for key, issue in source["issues"].items():
     history = [(RENAMED.get(name, name), t(at)) for name, at in issue["history"]]
-    if history[-1][0] == "Canceled":
+    if history[-1][0] in DROPPED:
         continue                                  # dropped cards count nowhere
     issues[key] = {**issue, "history": history}
 
@@ -49,8 +56,12 @@ def status_at(history, moment):
     return current
 
 # Cumulative flow
-start = min(i["history"][0][1] for i in issues.values()).replace(second=0, microsecond=0)
-start -= dt.timedelta(minutes=start.minute % (STEP.seconds // 60))
+start = min(i["history"][0][1] for i in issues.values()).astimezone(ZONE).replace(second=0, microsecond=0)
+if STEP_MINUTES >= 1440:                         # daily or longer: start at local midnight
+    start = start.replace(hour=0, minute=0)
+else:                                            # shorter: start on a multiple of the interval
+    minutes = start.hour * 60 + start.minute
+    start -= dt.timedelta(minutes=minutes % STEP_MINUTES)
 cfd, moment = [], start
 while moment <= now + STEP:
     row = {"time": local(moment), **{s: 0 for s in STATUSES}}
@@ -66,10 +77,10 @@ for key, issue in issues.items():
     history = issue["history"]
     parts = [(n, a, history[i + 1][1] if i + 1 < len(history) else now) for i, (n, a) in enumerate(history)]
     status, since = history[-1]
-    if status == "Backlog":
+    if status == FIRST:
         continue
-    first = next(a for n, a, _ in parts if n != "Backlog")
-    done = next((a for n, a, _ in parts if n == "Done"), None)
+    first = next(a for n, a, _ in parts if n != FIRST)
+    done = next((a for n, a, _ in parts if n == DONE), None)
     committed = next((a for n, a, _ in parts if n in COMMITMENT), None)
     end = done or now
     discovery = round(sum(span(a, b) for n, a, b in parts if n in DISCOVERY), 1)

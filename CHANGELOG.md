@@ -8,7 +8,8 @@ All notable changes to the `digital-product-factory` plugin. Versions match `plu
 - Scripts `flow.py` (status history → cumulative flow and per-card times) and `storymap.py` (card positions → columns, bands, order), both settings-driven and writing their own code and input as meta, so every number can be checked.
 - Lessons built in: the CFD legend and tooltip read in workflow order (Backlog first), Done stays stacked at the bottom; the ageing chart shows age since the commitment point, time in status only in tooltip and table; label collisions avoided; "0 of 0" in a new band is usually a cached live query.
 - `docs/factory.md` template: new section "Flow dashboard" (dashboard link, commitment point and its changes, active and discovery statuses, renamed statuses, card number source, bands first, headline, interval, unit, percentile lines, history reliable since, refresh). `setup-factory` asks for it as an option; `ask-factory` points to the command; README lists it.
-- Source: PhoDoodle3000 (PD3K) and Team-Scan (Learn Deeper) flow dashboards, 2026-12-03 to 2026-12-07, Sven Kräuter with Claude.
+- Review before the merge (card 41): the cumulative flow works with a daily interval (it crashed with `ZeroDivisionError`) and starts at local midnight; first, done and dropped statuses are settings instead of fixed names; the template no longer repeats "Card number"; no product names in the skill; delivery is named as Lead Time in Kanban terms. Evals: `flow-dashboard/daily-history`, `flow-dashboard/asks-for-settings`.
+- Source: PhoDoodle3000 (PD3K) and Team-Scan (Learn Deeper) flow dashboards, 2026-12-03 to 2026-12-07, Sven Kräuter with Claude; review and evals in the DPF control room, 2026-12-09.
 
 ## 0.11.0 (2026-12-09)
 
