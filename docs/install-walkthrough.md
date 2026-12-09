@@ -37,17 +37,17 @@ Done. Tell the team they can go on with Part C.
 
 Works on any plan, also as a member of a Team or Enterprise organization (unless the organization turned it off), and needs no admin rights. For your own account, a **public** repository is fine; a private one needs your GitHub connection.
 
-1. Open claude.ai, go to **Customize** and click **Add** (German: **Hinzufügen**) in the top right.
-   📷 B1: the Customize page with the Add menu open
-2. Choose **Add marketplace** (German: **Marketplace hinzufügen**). Under **URL**, enter `5v3n/digital-product-factory` (a GitHub `owner/repo` or a Git repository URL). Leave **Sync automatically** (German: **Automatisch synchronisieren**) on, so new versions arrive by themselves. Click **Sync** (German: **Synchronisieren**).
-   📷 B2: the "Add marketplace" dialog filled in (taken 2026-12-07 with `5v3n/humanizer`)
-3. Syncing adds the **marketplace**, not yet the plugin. Open the marketplace and add the plugin **digital-product-factory** with **+**. Only then does it appear under **Your plugins**.
-   📷 B3: the plugin with the + button (tested 2026-12-07: without this step, the skills are missing in every chat)
+1. Open claude.ai (web or desktop app), click **Plugins** in the sidebar and **Add** (German: **Hinzufügen**) in the top right, then **Add marketplace** (German: **Marketplace hinzufügen**).
+   📷 B1: the Plugins page with the Add menu open (taken 2026-12-09)
+2. Choose **Add from a repository** (the other choice, **Browse Anthropic sources**, lists only curated marketplaces). In the **URL** field, type `5v3n/digital-product-factory` (a GitHub `owner/repo` or a Git repository URL; the list below the field only shows repositories you can already reach) and pick **Use "5v3n/digital-product-factory"**. Leave **Sync automatically** (German: **Automatisch synchronisieren**) on, so new versions arrive by themselves. Click **Sync** (German: **Synchronisieren**).
+   📷 B2: the "Add marketplace" dialog filled in (taken 2026-12-09)
+3. Syncing adds the **marketplace**, not yet the plugin. Back on the **Plugins** page, the section **From your marketplaces** lists **digital-product-factory**: add it with **+**. Claude confirms that it is added and ready to use; only then is it active in new chats.
+   📷 B3: the plugin with the + button, then the check mark (tested 2026-12-07 and 2026-12-09: without this step, the skills are missing in every chat)
 
 ## Part C: Check that it works and connect your tools
 
 1. **Start a new chat.** Plugins only take effect in a new chat, not in one that was already open.
-2. Check that the plugin is there: **Customize → Plugins** lists **digital-product-factory**.
+2. Check that the plugin is there: the **Plugins** page lists **digital-product-factory** under **Your plugins**.
    📷 C1: the plugin in the list
 3. Connect the tools your product uses, each once, under connectors (**Settings → Connectors**, to be checked):
    - the **story map** (e.g. Miro): when asked for the team, pick the team the board belongs to,

@@ -69,7 +69,20 @@ Every change to a skill raises the version in `plugins/digital-product-factory/.
 
 - **Claude Code:** `/plugin marketplace add 5v3n/digital-product-factory`, then `/plugin install digital-product-factory@digital-product-factory`.
 - **claude.ai, Team or Enterprise:** an owner adds this repo once as an organization marketplace (Organization settings → Plugins & skills → sync from GitHub); default access decides who gets it.
-- **claude.ai, Pro or Max:** each person adds the marketplace once in their own plugin settings.
+- **claude.ai, Pro or Max (or any account outside an organization that has it):** each person adds it once, see below.
 - **Any agent with the [skills CLI](https://skills.sh/docs/cli)** (Claude Code, Codex, Cursor, Copilot and many more): `npx skills add 5v3n/digital-product-factory`. It finds all 13 skills and asks which to install and for which agents; `--list` only shows them, `--skill <name>` picks single ones, `-a claude-code` picks the agent, `-g` installs for your user instead of the project. While the repo is private, the CLI uses your Git login (credential helper, GitHub CLI or SSH).
+
+### claude.ai on your own account (web or desktop app)
+
+You need a Claude account and, while this repository is private, read access to it on GitHub (ask Sven, then accept the invitation on GitHub).
+
+1. Open **Plugins** in the sidebar and click **Add** (top right), then **Add marketplace**.
+2. Choose **Add from a repository**. In the **URL** field type `5v3n/digital-product-factory` and pick **Use "5v3n/digital-product-factory"**. Leave **Sync automatically** on and click **Sync**. If Claude asks for GitHub, connect your GitHub account.
+3. Syncing adds the *marketplace* only. Back on the **Plugins** page, under **From your marketplaces**, click **+** next to **digital-product-factory**. Claude confirms that it is added and ready to use.
+4. Open a **new chat** and write: "Load factory-basics and tell me which version the factory has." Claude should load the skill from the plugin and name the version. "Unknown skill" means the plugin is not active: back to step 3.
+5. Connect your tools once under **Settings → Connectors**: the story map (e.g. Miro, pick the team the board belongs to), the tracker (e.g. Linear or GitHub Issues), the team chat (e.g. Slack, pick the right workspace) and GitHub, so Claude can read your product's repository.
+6. Start: "Set up the factory for my product" writes the product's `docs/factory.md` (people, story map, tracker, chat). For a product that already has one: "Where does card 12 stand?"
+
+The longer version, also for organizations and with troubleshooting: [docs/install-walkthrough.md](docs/install-walkthrough.md) (screenshots to come).
 
 Plugins take effect in a new chat. Skills are called with the plugin prefix, e.g. `digital-product-factory:rails-render-hosting`; skills installed with the skills CLI are called by their plain name, e.g. `rails-render-hosting`.
