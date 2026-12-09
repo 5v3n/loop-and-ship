@@ -1,7 +1,5 @@
-# digital-product-factory
+# DPF - Digital Product Factory: activate *Multiplayer AI* for your product team
 What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet the ai powered digital product factory
-
-**TODO**: [![skills.sh](https://skills.sh/b/5v3n/digital-product-factory)](https://skills.sh/5v3n/digital-product-factory)
 
 **Multiplayer by design.** Claude chats belong to one person, even on team plans: nobody else writes in your chat. Product work is a team sport. The factory moves the work into the team's own chat (Slack, Teams), where several people talk in one thread, ask Claude in plain words, and approve, accept and ship. Accountabilities the team agrees on decide whose go counts: a person, several people or the whole team, Kanban style rather than prescribed roles. Not human in the loop, but **team in the loop**: single-player AI becomes multiplayer AI. The state lives where everyone can see it: story map, tracker, repo and thread, not inside one person's chat. And because each chat writes what it found into a small **team memory** that every other chat reads, chats of different people hand work to each other, live in the thread and asynchronously through the memory.
 
