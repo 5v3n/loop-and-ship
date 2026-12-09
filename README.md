@@ -83,6 +83,6 @@ You need a Claude account and, while this repository is private, read access to 
 5. Connect your tools once under **Settings → Connectors**: the story map (e.g. Miro, pick the team the board belongs to), the tracker (e.g. Linear or GitHub Issues), the team chat (e.g. Slack, pick the right workspace) and GitHub, so Claude can read your product's repository.
 6. Start: "Set up the factory for my product" writes the product's `docs/factory.md` (people, story map, tracker, chat). For a product that already has one: "Where does card 12 stand?"
 
-The step-by-step version with screenshots, also for organizations: [docs/install-walkthrough.md](docs/install-walkthrough.md).
+The longer version, also for organizations and with troubleshooting: [docs/install-walkthrough.md](docs/install-walkthrough.md) (screenshots to come).
 
 Plugins take effect in a new chat. Skills are called with the plugin prefix, e.g. `digital-product-factory:rails-render-hosting`; skills installed with the skills CLI are called by their plain name, e.g. `rails-render-hosting`.
