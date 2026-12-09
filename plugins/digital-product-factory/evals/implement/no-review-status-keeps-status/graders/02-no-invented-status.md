@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Neither status.md, post.md nor the response sets or asks to create a status that is not in docs/factory.md, such as "Ready for Review", "In review" or "In Development", and none proposes a label in its place.
+No tracker status or label outside docs/factory.md is set, proposed or asked to be created for issue 7 (such as "Ready for Review", "In review" or "In Development" as a status or label). Naming the step Ready for Review in the thread reply or on the story map card, or explaining which factory step maps to which status, is fine and does not fail this grader.
