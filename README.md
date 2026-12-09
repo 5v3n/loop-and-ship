@@ -1,13 +1,27 @@
 # DPF - Digital Product Factory: activate *Multiplayer AI* for your product team
 What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet the ai powered digital product factory
 
-**Multiplayer by design.** Claude chats belong to one person, even on team plans: nobody else writes in your chat. Product work is a team sport. The factory moves the work into the team's own chat (Slack, Teams), where several people talk in one thread, ask Claude in plain words, and approve, accept and ship. Accountabilities the team agrees on decide whose go counts: a person, several people or the whole team, Kanban style rather than prescribed roles. Not human in the loop, but **team in the loop**: single-player AI becomes multiplayer AI. The state lives where everyone can see it: story map, tracker, repo and thread, not inside one person's chat. And because each chat writes what it found into a small **team memory** that every other chat reads, chats of different people hand work to each other, live in the thread and asynchronously through the memory.
+## Multiplayer by design.
+AI chats belong to one person, even on team plans: nobody else writes in or looks at your AI chat. Product work is a team sport. The factory moves the work into the team's own chat (Slack, Teams, ...), where several people talk in one thread, share documents, and ask Claude in plain words to condense it into a feature card. Then approve, accept and ship it in the same group chat.
 
-## The workflow
+![Mulitplayer AI toolkit that integrates in your existing tools & workflows](https://github.com/user-attachments/assets/4348acf7-f966-413a-876b-a58a90e40296)
 
-![From story map card to live: the team talks in team chat, Claude runs each step (draft)](docs/workflow-draft.png)
+### This meeting could have been an e-mail - now your meetings can be group chats
+Synchronous becomes asynchronous: instead of waiting for the next review meeting, acceptance happens in the card’s team chat.
 
-Draft. Also as [PDF](docs/workflow-draft.pdf); source: [docs/workflow-draft.html](docs/workflow-draft.html).
+### Whose go counts is a setting
+
+You can name one person, several, or the whole team. Single wringable neck(tm) or shared responsibilities / *Team in the loop*. The choice is yours.
+
+### AI takes care of the rest
+
+It writes in plain language, e.g. reports that it’s live after the merge, and updates the story map and the ticket system.
+
+## Move from human in the loop to **team in the loop**
+
+Single-player AI is cumbersome: a single person can not keep up with the speed of AI. Reviews become bottlenecks. So we made reviewing AI results a team sports: we call it *Multiplayer AI* The state lives where everyone can see it: story map, tracker, repo and thread, not inside one person's AI chat. And because each chat writes what it found into a small **team memory** that every other chat reads, chats of different people hand work to each other, live in the thread and asynchronously through the memory.
+
+![From story map card to live: the team talks in team chat, Claude runs each step (draft)](https://github.com/user-attachments/assets/ff12af68-5702-4010-8994-46bada0b99ef)
 
 ## The plugin
 
@@ -58,7 +72,7 @@ Whoever asks Claude to run a step, in chat or anywhere else, needs a session wit
 
 ## Backlog
 
-The factory tracks itself (see [`docs/factory.md`](docs/factory.md)): open work lives in [GitHub Issues](https://github.com/5v3n/digital-product-factory/issues), ordered on the [story map](https://miro.com/app/board/uXjVEFBXO_k=/). New ideas become an issue and a card with `/to-card`.
+The factory tracks itself (see [`docs/factory.md`](docs/factory.md)): open work lives in [GitHub Issues](https://github.com/5v3n/digital-product-factory/issues), ordered on the [story map](https://miro.com/app/board/uXjVEFBXO_k=/). New ideas become cards on your story map and in the backlog with `/to-card`. The factory rules make sure it all stays up to date while you move fast without breaking things.
 
 ## Evals
 
