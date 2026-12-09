@@ -34,17 +34,17 @@ Agent messages start with `[Claude via <name>]`.
 | Tool | GitHub Issues in `example/pancake-planner` |
 | Labels | open question: "question" |
 
-Statuses: GitHub's own issue statuses, as they are. In order, with their marks:
+Statuses: GitHub's own issue statuses, as they are. In order, with their status category and Kanban term:
 
-| Status | Mark |
-|---|---|
-| Backlog | first status |
-| Todo | input queue |
-| In progress | commitment point |
-| In review | Ready for Review |
-| Done | delivery point |
-| Not planned | discard / abort |
-| Duplicate | – |
+| Status | Status category | Kanban term |
+|---|---|---|
+| Backlog | captured | first status |
+| Todo | ready for delivery | input queue |
+| In progress | in delivery | commitment point |
+| In review | in review | Ready for Review |
+| Done | done | delivery point |
+| Not planned | canceled | discard / abort |
+| Duplicate | canceled | – |
 
 ## Chat
 
