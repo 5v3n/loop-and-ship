@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: daily-history
+expected_outcome: |
+  The settings ask for a daily interval. Claude computes the dashboard data with the command's flow.py from history.json and the settings in docs/factory.md: one cumulative flow row per day, card 1 done with a delivery time of 2.5 days and flow efficiency 0.8, card 2 in work for 3 days since the commitment point, the canceled card nowhere.
+context:
+  scaffold_script: place-files.sh

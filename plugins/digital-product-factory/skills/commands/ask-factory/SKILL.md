@@ -28,5 +28,6 @@ A short table: card, status, waiting for whom. Waiting statuses first, oldest fi
 | Card ready for delivery, someone wants to start | `to-spec` |
 | Spec approved, someone wants it built | `implement` |
 | Pull request ready, go to merge given; or accepted on staging, go to release given | `release` |
+| Wants to see progress and flow over time, or refresh the dashboard | `flow-dashboard` |
 
 Then say in one line what the person would write to start it, in their own words (e.g. "go for the spec of card 12").
