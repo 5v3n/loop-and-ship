@@ -13,7 +13,7 @@ Command: runs only when a person asks. It reads the story map and the tracker an
 
 From top to bottom, in the product's language:
 
-1. **Headline sentence and tiles:** cards live, delivery time median, flow efficiency median, cards begun and not done. Leave delivery time and flow efficiency out when the settings say the history is not reliable yet, and say why in one line.
+1. **Headline sentence and tiles:** cards live, delivery time median, flow efficiency median, cards begun and not done. Delivery time (Lead Time) and flow efficiency are always shown: they are what the dashboard is for. While the settings say the history is not reliable yet, or few cards are done, mark both as not meaningful yet and say why in one line next to them.
 2. **Story map progress:** one sentence per leading band (e.g. "Walking skeleton: 9 of 9 live. In the MVP 4 of 12 live, 2 in work, 3 ready."), a bar live / in work / ready / open, and the map itself: columns and order from the board, band (milestone) and status live from the tracker. Bands in the order the settings give, then the rest, the inbox last. A band with no cards yet shows "0 of 0", so check the live data before trusting it.
 3. **Cumulative flow:** cards per status per interval. Done is stacked at the bottom, Backlog at the top; the **legend and the tooltip read in workflow order** (Backlog first, Done last), not in stacking order.
 4. **Ageing** (Vacanti, Zheglov): only cards in work, one dot per card in the column of its current status, age since the commitment point. Dashed lines for 50 and 85 % of the delivery times of done cards, a dot above 85 % in the critical color; no lines when the history is not reliable. Time in the current status goes into the tooltip and the table, not on the axis. Log axis when ages span minutes to days. Labels must not overlap (the check fails otherwise): try positions above and below each dot, skip the label if none is free.
@@ -40,7 +40,7 @@ From top to bottom, in the product's language:
 - **Delivery** runs from the commitment point to Done (Lead Time, or System Lead Time, in "Essential Kanban Condensed"); for open cards it is the age since the commitment point. **Discovery** (Ready for Refinement to Ready for Delivery) is reported separately. Flow efficiency = time in active delivery statuses ÷ delivery time (`story-map-status`).
 - The commitment point is a set: its first status and every later one. A card that never passed the first one (e.g. built before In Specification existed) is committed at the first later status it reached; note the date of such a change in the settings.
 - A status that is not used regularly yet (e.g. In Review before the team started setting it) makes flow efficiency too low for those cards; name them under "How the numbers come about".
-- Bulk status changes (a new status model introduced in one go) make the history before that moment unreliable: set "History reliable since" and leave delivery time, flow efficiency and percentile lines out until enough cards finished after it.
+- Bulk status changes (a new status model introduced in one go) make the history before that moment unreliable: set "History reliable since", mark delivery time and flow efficiency as not meaningful yet, and leave only the percentile lines out until enough cards finished after it. The same holds when statuses are set after the work instead of when it starts.
 
 ## Never
 
