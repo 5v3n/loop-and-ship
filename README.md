@@ -1,7 +1,7 @@
-# DPF - Digital Product Factory: activate *Multiplayer AI* for your product team
+# Digital Product Factory: activate *Multiplayer AI* for your product team
 What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet the ai powered digital product factory
 
-## Multiplayer by design.
+## Multiplayer by design
 AI chats belong to one person, even on team plans: nobody else writes in or looks at your AI chat. Product work is a team sport. The factory moves the work into the team's own chat (Slack, Teams, ...), where several people talk in one thread, share documents, and ask Claude in plain words to condense it into a feature card. Then approve, accept and ship it in the same group chat.
 
 ![Mulitplayer AI toolkit that integrates in your existing tools & workflows](https://github.com/user-attachments/assets/4348acf7-f966-413a-876b-a58a90e40296)
@@ -17,7 +17,7 @@ You can name one person, several, or the whole team. Single wringable neck(tm) o
 
 It writes in plain language, e.g. reports that it’s live after the merge, and updates the story map and the ticket system.
 
-## Move from human in the loop to **team in the loop**
+## Team in the loop: we talk in the thread, Claude does every step, our approvals and policies decide
 
 Single-player AI is cumbersome: a single person can not keep up with the speed of AI. Reviews become bottlenecks. So we made reviewing AI results a team sports: we call it *Multiplayer AI* The state lives where everyone can see it: story map, tracker, repo and thread, not inside one person's AI chat. And because each chat writes what it found into a small **team memory** that every other chat reads, chats of different people hand work to each other, live in the thread and asynchronously through the memory.
 
