@@ -76,9 +76,9 @@ Every change to a skill raises the version in `plugins/digital-product-factory/.
 
 You need a Claude account and, while this repository is private, read access to it on GitHub (ask Sven, then accept the invitation on GitHub).
 
-1. Open **Customize** in the sidebar and click **Add** (top right).
-2. Choose **Add marketplace**, enter `5v3n/digital-product-factory` as URL, leave **Sync automatically** on and click **Sync**. If Claude asks for GitHub, connect your GitHub account.
-3. Syncing adds the *marketplace* only. Open it and add the plugin **digital-product-factory** with **+**; only then does it appear under **Your plugins**.
+1. Open **Plugins** in the sidebar and click **Add** (top right), then **Add marketplace**.
+2. Choose **Add from a repository**. In the **URL** field type `5v3n/digital-product-factory` and pick **Use "5v3n/digital-product-factory"**. Leave **Sync automatically** on and click **Sync**. If Claude asks for GitHub, connect your GitHub account.
+3. Syncing adds the *marketplace* only. Back on the **Plugins** page, under **From your marketplaces**, click **+** next to **digital-product-factory**. Claude confirms that it is added and ready to use.
 4. Open a **new chat** and write: "Load factory-basics and tell me which version the factory has." Claude should load the skill from the plugin and name the version. "Unknown skill" means the plugin is not active: back to step 3.
 5. Connect your tools once under **Settings → Connectors**: the story map (e.g. Miro, pick the team the board belongs to), the tracker (e.g. Linear or GitHub Issues), the team chat (e.g. Slack, pick the right workspace) and GitHub, so Claude can read your product's repository.
 6. Start: "Set up the factory for my product" writes the product's `docs/factory.md` (people, story map, tracker, chat). For a product that already has one: "Where does card 12 stand?"
