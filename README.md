@@ -1,6 +1,23 @@
 # Digital Product Factory: activate *Multiplayer AI* for your product team
 What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet the ai powered digital product factory
 
+## Contents
+
+- [Multiplayer by design](#multiplayer-by-design)
+  - [This meeting could have been an e-mail - now your meetings can be group chats](#this-meeting-could-have-been-an-e-mail---now-your-meetings-can-be-group-chats)
+  - [Whose go counts is a setting](#whose-go-counts-is-a-setting)
+  - [AI takes care of the rest](#ai-takes-care-of-the-rest)
+- [Team in the loop: we talk in the thread, Claude does every step, our approvals and policies decide](#team-in-the-loop-we-talk-in-the-thread-claude-does-every-step-our-approvals-and-policies-decide)
+- [The plugin](#the-plugin)
+- [Where it runs](#where-it-runs)
+- [What a session needs](#what-a-session-needs)
+- [Backlog](#backlog)
+- [Evals](#evals)
+- [Releases](#releases)
+- [Install](#install)
+  - [claude.ai on your own account (web or desktop app)](#claudeai-on-your-own-account-web-or-desktop-app)
+  - [Updates](#updates)
+
 ## Multiplayer by design
 AI chats belong to one person, even on team plans: nobody else writes in or looks at your AI chat. Product work is a team sport. The factory moves the work into the team's own chat (Slack, Teams, ...), where several people talk in one thread, share documents, and ask Claude in plain words to condense it into a feature card. Then approve, accept and ship it in the same group chat.
 
