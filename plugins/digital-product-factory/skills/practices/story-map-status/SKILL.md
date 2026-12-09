@@ -34,9 +34,33 @@ When the walking skeleton (or any intermediate cut) is live, it can get its own 
 
 People change cards in both places. Before touching a card, compare band/milestone and status on both sides. If they differ, the side changed last wins: update the other one and say so in one sentence. Read the current tracker status **before every status change**; a human may have moved the card already.
 
-## Status model: waiting and active, alternating
+## The team's statuses
 
-Every phase has a waiting status ("Ready for …") and an active one ("In …"). Trackers usually only know status groups, not this distinction; it exists for the metrics.
+A team keeps the statuses its tracker already has. `docs/factory.md` lists them in order in a status table under "Tracker", each with a **status category** and, where it has one, its **Kanban term** (terms from "Essential Kanban Condensed", Anderson and Carmichael, 2016, unless noted):
+
+| Status category | Kanban term | Required | Set by | GitHub's own statuses, e.g. |
+|---|---|---|---|---|
+| captured | first status | yes | `to-card` | Backlog |
+| in discovery | discovery (upstream), with its own commitment point | optional | refinement | – |
+| ready for delivery | input queue: the last status before the commitment point | yes | `to-card`, definition of ready met | Todo |
+| in delivery | commitment point (this status and every later one until the delivery point) | yes | `to-spec` | In progress |
+| in review | Ready for Review: hand-over to the people who accept (factory term) | yes | `implement` or `release`, once the change can be accepted | In review |
+| done | delivery point | yes | `release` | Done |
+| canceled | discard (before the commitment point) / abort (after it) | yes | a person | Not planned |
+| – | queue or activity, per status | optional, needed for flow efficiency | – | – |
+
+"Status category" is the factory's own; a tracker's own categories (e.g. GitHub's "started") are a different thing.
+
+**Setting a status:** the commands name the statuses of the detailed model below. Map each to the team's status by its category (Backlog → captured; Ready for Refinement, In Refinement → in discovery; Ready for Delivery → ready for delivery; In Specification, Ready for Spec Review, In Spec Review, Ready for Development, In Development → in delivery; Ready for Review, In Review, Ready for Release, In Release → in review; Done → done; Canceled → canceled). Use only the team's statuses, never a name from the detailed model the team does not have, and never a label in its place.
+- Several statuses in one category: take the one whose name or Kanban term matches the step (e.g. "In review" for Ready for Review); if none matches, leave the status as it is.
+- No status for a category (e.g. no review status, or no discovery status): the card stays in the status before; the step is not lost, because **the thread reply names it in bold** (e.g. `*Ready for Review*`, with the staging or preview link), and the card on the map carries it ("Ready for Review since <date>").
+- Several detailed steps on one status (e.g. spec review and development both "In progress"): the status does not change between them; each thread reply names its step.
+
+**No status table in `docs/factory.md`:** the detailed model below applies with its own names, as before.
+
+## Detailed status model: waiting and active, alternating
+
+The detailed option, and the default when `docs/factory.md` has no status table. Every phase has a waiting status ("Ready for …") and an active one ("In …"). Trackers usually only know status groups, not this distinction; it exists for the metrics.
 
 | Status | Kind | Set when | Card color |
 |---|---|---|---|
@@ -64,10 +88,11 @@ Every phase has a waiting status ("Ready for …") and an active one ("In …").
 
 ## Flow efficiency
 
-Flow efficiency = time in active statuses ÷ total time.
+Flow efficiency = time in active statuses ÷ total time ("touch time ÷ time in process" in "Essential Kanban Condensed").
 
-- **Delivery** runs from In Specification to Done. Active: In Specification, In Spec Review, In Development, In Review, In Release.
-- **Discovery** runs from Ready for Refinement to Ready for Delivery and is reported separately.
+- **Delivery** runs from the commitment point to the delivery point: its time is the Lead Time (System Lead Time). Active: the statuses marked activity; in the detailed model In Specification, In Spec Review, In Development, In Review, In Release.
+- **Without queue or activity marks** there is no flow efficiency: report it as not available, never guess which statuses are active. Lead Time and ageing work with any statuses.
+- **Discovery** runs from the first status after captured to the input queue (detailed model: Ready for Refinement to Ready for Delivery) and is reported separately.
 - Source: the status history of the issues in the tracker. A tracker's built-in cycle time often starts earlier (e.g. at In Refinement) and mixes both phases.
 - When an agent reports back, also report its tokens and run time; that is agent cost, not lead time of the card.
 

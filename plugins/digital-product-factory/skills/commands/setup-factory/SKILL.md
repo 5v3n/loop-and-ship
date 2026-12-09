@@ -23,18 +23,18 @@ Ask in small batches, at most four questions at a time, with your best guess as 
 
 1. **Product and people:** product name; who starts steps, approves specs, accepts on staging, gives the go to merge and release; whether the agent may merge and release after that go; whether the merge to staging needs a go or happens on green CI; a WIP limit for delivery, if any; who sets tags.
 2. **Story map:** board URL, frame, bands and what they mean (they become tracker milestones), the non-functional column, how card numbers are assigned.
-3. **Tracker:** tool, team and project, labels for non-functional, open question and bug.
+3. **Tracker:** tool, team and project, labels for non-functional, open question and bug; the team's statuses in order, each with its status category and Kanban term (status table in the template), at least the commitment point and the delivery point.
 4. **Chat:** channels for refinement, for specs/review/release, for team decisions; the name in the `[Claude via <name>]` prefix; the opener for thread replies.
 5. **Code and environments:** stack skills, staging and production branches and URLs, hosting service IDs, merge style, tag format, agents.
 6. **Team memory:** where the shared memory files live (a shared claude.ai project folder or a folder in the repo), their names, the lock file, the channel for team decisions.
 7. **Language** for cards, posts and specs, and for code and commits.
-8. **Flow dashboard** (optional): whether the team wants one; if yes, the values of the section "Flow dashboard" in the template (commitment point, active and discovery statuses, bands first, unit, percentile lines, history reliable since). `/flow-dashboard` builds it.
+8. **Flow dashboard** (optional): whether the team wants one; if yes, the values of the section "Flow dashboard" in the template (bands first, unit, percentile lines, history reliable since; the commitment point and the active statuses come from the status table). `/flow-dashboard` builds it.
 
 ## Check
 
 Use the connectors to confirm what the answers claim, and report gaps instead of guessing:
 - **Story map:** the board opens and the frame exists. A "board access denied" usually means the connector was authorized for the wrong team or workspace.
-- **Tracker:** list the team's statuses and compare them with the status model in `story-map-status`. Connectors usually cannot create statuses: list the missing ones and ask the human to add them in the tracker's settings.
+- **Tracker:** list the team's statuses and compare them with the status table from question 3. Do not ask the team to add statuses: a required category without a status of its own is left out (the card stays in the status before, the thread names the step). Only a team that wants the detailed model creates its statuses in the tracker; connectors usually cannot, so list the missing ones and ask the human.
 - **Chat:** the channels exist and the agent can post there (read only; do not post a test message unless asked).
 - **Hosting:** the services exist and deploy from the stated branches.
 

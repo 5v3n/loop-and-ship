@@ -9,6 +9,8 @@ Command: runs only on a go from the person who has the role "gives the go to mer
 
 There are two gos, one for each part. A go for the merge is not a go for production.
 
+Status names here are those of the detailed model; with a status table in `docs/factory.md`, set the team's status for each, as in `story-map-status` ("The team's statuses"): Done is the delivery point.
+
 ## Part 1: merge to staging (first go, or green CI)
 
 1. Check before merging: the go came from the right person (or `docs/factory.md` sets "Merge to staging: on green CI"), CI is green, no conflicts, new environment variables are filled on staging (ask if unsure; you cannot read values).
@@ -18,7 +20,7 @@ There are two gos, one for each part. A go for the merge is not a go for product
    - Name the standing go in the merge message and in the thread.
 2. Merge with the merge style from `docs/factory.md`; name who gave the go in the merge message.
 3. Wait for the staging deploy (hosting skill: deploy is live on the merge commit).
-4. Issue → **Ready for Review** now that the change is live on staging, not earlier. In the thread, gist first: what is on staging now, the staging URL, what to check.
+4. Issue → **Ready for Review** now that the change is live on staging, not earlier; without a status for it in the team's status table, the issue keeps its status and the thread reply names the step. In the thread, gist first: what is on staging now, the staging URL, what to check.
 5. If `docs/factory.md` names a list of cards on staging, add this card there (only `release`, or the control room, keeps that list).
 
 ## Acceptance on staging

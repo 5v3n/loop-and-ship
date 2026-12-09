@@ -2,6 +2,14 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.13.0 (2026-12-09)
+
+- **Teams keep their tracker's statuses** (`story-map-status`, new section "The team's statuses"): `docs/factory.md` lists them in order in a status table, each with a status category (captured, in discovery, ready for delivery, in delivery, in review, done, canceled) and its Kanban term from "Essential Kanban Condensed" (first status, input queue, commitment point, delivery point, discard / abort; factory term: Ready for Review); queue or activity per status is optional. The commands keep naming the steps of the detailed model and set the team's status for each; no status for a step: the card stays in the status before and the thread reply names the step. Without a status table the detailed model (15 statuses) applies as before.
+- **Flow dashboard:** commitment point, delivery point, exits and active statuses come from the status table; without queue or activity marks flow efficiency is not available instead of guessed (`flow.py`: `active_delivery` optional). Delivery time is named Lead Time.
+- Template: status table under "Tracker" with the detailed model as the filled-in option; the section "Flow dashboard" loses the lines commitment point, active and discovery statuses. `setup-factory` asks for the status table and no longer asks a team to add statuses. The DPF's own `docs/factory.md` moves to the table.
+- Evals (spec): `implement/no-review-status-keeps-status`, `flow-dashboard/lead-time-from-status-table`; regression guards `to-spec/commitment-point-from-team-statuses`, `to-card/input-queue-from-team-statuses` (green already on 0.12.0: Claude follows an explicit status table).
+- Refs #62. Source: refinement of #46 and #62 in the DPF control room, Sven Kräuter with Claude, 2026-12-08 and 2026-12-09.
+
 ## 0.12.0 (2026-12-09)
 
 - **New command `flow-dashboard`:** a dashboard per product with story map progress toward the leading bands (columns and order from the board, band and status live from the tracker), cumulative flow, ageing of the cards in work since the commitment point (50/85 % lines from done cards, none while the history is unreliable), and a table per card (time in status, discovery, delivery, active, flow efficiency). "Refresh" re-reads history and board; a board over its daily limit keeps the last snapshot.

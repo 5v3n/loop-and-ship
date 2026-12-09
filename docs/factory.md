@@ -51,7 +51,26 @@ Address line in posts: `(Sven)`. Agent messages start with `[Claude via Sven]`.
 | Labels | non-functional: "non-functional"; open question: "question"; bug: "bug" |
 | Statuses | as labels `status: <Status>`, exactly one per open issue (they lead); GitHub's own issue status mirrors them coarsely (table below). The agent sets both via the REST API |
 
-Statuses in order (waiting / active): Backlog, Ready for Refinement, In Refinement, Ready for Delivery, In Specification, Ready for Spec Review, In Spec Review, Ready for Development, In Development, Ready for Review, In Review, Ready for Release, In Release, Done, Canceled.
+Statuses in order, as labels (the detailed model; see `story-map-status`, "The team's statuses"):
+
+| Status | Status category | Kanban term | Queue / activity |
+|---|---|---|---|
+| Backlog | captured | first status |  |
+| Ready for Refinement | in discovery |  | queue |
+| In Refinement | in discovery |  | activity |
+| Ready for Delivery | ready for delivery | input queue | queue |
+| In Specification | in delivery | commitment point | activity |
+| Ready for Spec Review | in delivery |  | queue |
+| In Spec Review | in delivery |  | activity |
+| Ready for Development | in delivery |  | queue |
+| In Development | in delivery |  | activity |
+| Ready for Review | in review | Ready for Review | queue |
+| In Review | in review |  | activity |
+| Ready for Release | in review |  | queue |
+| In Release | in review |  | activity |
+| Done | done | delivery point |  |
+| Canceled | canceled | discard / abort |  |
+
 GitHub's own issue statuses (public preview since 2026-11-23) know only Backlog, Todo, In progress, In review, Done, Not planned and Duplicate, too coarse for waiting and active. Hence the labels lead, and the agent mirrors each label change into GitHub's status in the same step (`PATCH /repos/{owner}/{repo}/issues/{n}` with `status`, header `X-GitHub-Api-Version: 2026-03-10`; list: `GET /repos/{owner}/{repo}/planning-statuses`):
 
 | Label `status: …` | GitHub status |

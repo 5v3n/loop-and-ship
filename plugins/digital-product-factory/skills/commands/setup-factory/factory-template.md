@@ -49,10 +49,20 @@ Address line in posts: `(<name(s)>)`. Agent messages start with `[Claude via <na
 | Team / project | <team (KEY)>, project <id> |
 | Issue key in commits | `Linear: <KEY>-NN` |
 | Labels | non-functional: "<label>"; open question: "<label>"; bug: "<label>" |
-| Statuses | see below; all must exist in the tracker |
+| Statuses | the status table below, as the tracker has them |
 
-Statuses in order (waiting / active): Backlog, Ready for Refinement, In Refinement, Ready for Delivery, In Specification, Ready for Spec Review, In Spec Review, Ready for Development, In Development, Ready for Review, In Review, Ready for Release, In Release, Done, Canceled.
-<Note any status the team leaves out or renames.>
+Statuses in order, as the team's tracker has them, each with its status category and Kanban term (see `story-map-status`, "The team's statuses"). Required: captured, ready for delivery (input queue), in delivery (commitment point), in review (Ready for Review), done (delivery point), canceled (discard / abort). Optional: in discovery; queue or activity per status (only then is there flow efficiency). A category without a status of its own is left out.
+
+| Status | Status category | Kanban term | Queue / activity |
+|---|---|---|---|
+| <first status, e.g. Backlog> | captured | first status | <optional> |
+| <e.g. Todo> | ready for delivery | input queue | <optional> |
+| <e.g. In progress> | in delivery | commitment point | <optional> |
+| <e.g. In review> | in review | Ready for Review | <optional> |
+| <e.g. Done> | done | delivery point | |
+| <e.g. Not planned> | canceled | discard / abort | |
+
+Detailed option (the default without this table): Backlog (captured); Ready for Refinement, In Refinement (in discovery; queue, activity); Ready for Delivery (ready for delivery, input queue, queue); In Specification (in delivery, commitment point, activity), Ready for Spec Review (queue), In Spec Review (activity), Ready for Development (queue), In Development (activity); Ready for Review (in review, Ready for Review, queue), In Review (activity), Ready for Release (queue), In Release (activity); Done (done, delivery point); Canceled (canceled, discard / abort).
 
 ## Flow dashboard
 
@@ -61,9 +71,7 @@ Read by `/flow-dashboard`. Leave the section out if the product has no dashboard
 | | |
 |---|---|
 | Dashboard | <artifact link>; seen by <the team / the organization / only the owner> |
-| Commitment point | <In Specification (default)>; changed on <date>: before that <status> |
-| Active in delivery | <In Specification, In Spec Review, In Development, In Review, In Release (default)> |
-| Discovery | <Ready for Refinement, In Refinement (default)>; active: <In Refinement> |
+| Commitment point changes | <date: before that <status>, or none>; the commitment point itself, the active statuses and discovery come from the status table under "Tracker" |
 | Renamed statuses | <old name → new name, from <date>, or none> |
 | Bands first | <e.g. Walking Skeleton, then Smallest shippable version>; last: <inbox band> |
 | Headline | <e.g. progress toward the MVP band "<name>"> |
