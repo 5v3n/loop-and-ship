@@ -47,7 +47,7 @@ Works on any plan, also as a member of a Team or Enterprise organization (unless
 ## Part C: Check that it works and connect your tools
 
 1. **Start a new chat.** Plugins only take effect in a new chat, not in one that was already open.
-2. Check that the plugin is there: **Customize → Plugins** lists **digital-product-factory**.
+2. Check that the plugin is there: the **Plugins** page lists **digital-product-factory** under **Your plugins**.
    📷 C1: the plugin in the list
 3. Connect the tools your product uses, each once, under connectors (**Settings → Connectors**, to be checked):
    - the **story map** (e.g. Miro): when asked for the team, pick the team the board belongs to,
