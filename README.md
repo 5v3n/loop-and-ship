@@ -96,4 +96,16 @@ You need a Claude account and, while this repository is private, read access to 
 
 The longer version, also for organizations and with troubleshooting: [docs/install-walkthrough.md](docs/install-walkthrough.md) (screenshots to come).
 
+### Updates
+
+A release reaches you differently depending on how you installed the factory (checked with v0.12.0 on 2026-12-09):
+
+| Installed via | How a new release arrives |
+|---|---|
+| claude.ai organization (Team, Enterprise) | by itself: the organization syncs when the release is pushed |
+| claude.ai, your own account (web or desktop app) | only after **Plugins → digital-product-factory → ⋯ → Check for updates**; then it is active at once |
+| Claude Code | `/plugin marketplace update`, then `/plugin update digital-product-factory@digital-product-factory` |
+
+Check the version in a new chat: "Load factory-basics and tell me which version the factory has."
+
 Plugins take effect in a new chat. Skills are called with the plugin prefix, e.g. `digital-product-factory:rails-render-hosting`; skills installed with the skills CLI are called by their plain name, e.g. `rails-render-hosting`.

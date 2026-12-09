@@ -59,6 +59,13 @@ Works on any plan, also as a member of a Team or Enterprise organization (unless
    📷 C3: a sample answer
 5. With a product set up (`docs/factory.md`), ask: "Where does card 12 stand?" (use a real card number). Claude should answer with the card's status and the next step.
 
+## Part D: Updates
+
+- **Organization (Part A):** new releases arrive by themselves; the organization syncs when a release is pushed. Owners see each version under **Versions** in the plugin's admin page.
+- **Your own account (Part B):** new releases do **not** arrive by themselves. Open **Plugins**, then **digital-product-factory**, the **⋯** menu and **Check for updates** (German: **Nach Updates prüfen**). The new version is active at once; the version list under **Files** shows it as current. If the page still shows the old one, reload it.
+  📷 D1: the ⋯ menu with Check for updates
+- After an update, check the version in a **new chat** (Part C, step 4).
+
 ## If something does not work
 
 | You see | Most likely | What helps |
