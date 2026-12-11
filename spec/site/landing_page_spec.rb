@@ -14,13 +14,14 @@ RSpec.describe "69 - DPF landing page on GitHub Pages", story: "69" do
       end
     end
 
-    it "shows a card's thread from refinement to live, with the two moments people decide" do
+    it "shows a card's thread from refinement to live, with the three moments people decide" do
       within("[data-testid=example-thread]") do
         gates = all("[data-testid=gate]").map(&:text)
-        expect(gates.size).to eq(2)
-        expect(gates[0]).to include("Spec looks good, go build it.")
-        expect(gates[1]).to include("Clicked through it. Ship it!")
-        expect(page).to have_text("Live since 2:09 pm.")
+        expect(gates.size).to eq(3)
+        expect(gates[0]).to include("Can we turn this thread into a story?")
+        expect(gates[1]).to include("Spec looks good, go build it.")
+        expect(gates[2]).to include("We all approve what we tested, ship it!")
+        expect(page).to have_text("Live since 17:09.")
       end
     end
   end
@@ -28,7 +29,7 @@ RSpec.describe "69 - DPF landing page on GitHub Pages", story: "69" do
   context "when someone wants to know how a card moves" do
     it "lists the five steps from thread to live, in order" do
       steps = all("#how [data-testid=step-name]").map(&:text)
-      expect(steps).to eq(["1 Refine", "2 Spec", "3 Build", "4 Accept", "5 Live"])
+      expect(steps).to eq(["1 Refine", "2 Spec", "3 Build", "4 Staging", "5 Live"])
     end
   end
 

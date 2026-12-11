@@ -15,7 +15,7 @@
   <nav aria-label="Main">
     <a href="#how">How it works</a>
     <a href="#start">Get started</a>
-    <a href="https://github.com/5v3n/digital-product-factory">GitHub</a>
+    <a href="https://github.com/5v3n/digital-product-factory" data-coming-soon="nav-github">GitHub</a>
   </nav>
 </header>
 
@@ -26,9 +26,9 @@
     <p class="lead">AI chats belong to one person, even on team plans. Product work is a team sport. The Digital Product Factory puts Claude into your team's chat: you talk in the thread, Claude does every step, and your approvals decide what gets built and what goes live.</p>
     <div class="actions">
       <a class="button primary" href="#start">Set up the factory</a>
-      <a class="button secondary" href="https://github.com/5v3n/digital-product-factory">Open the repository</a>
+      <a class="button secondary" href="https://github.com/5v3n/digital-product-factory" data-coming-soon="hero-repository">Open the repository</a>
     </div>
-    <p class="note">A plugin for Claude. It works in Slack and Teams threads, on claude.ai and in Claude Code.</p>
+    <p class="note">A plugin for Claude. It works in Slack threads and GitHub issues, on claude.ai and in Claude Code.</p>
   </div>
 
   <figure class="thread-figure">
@@ -38,40 +38,40 @@
         <span class="thread-title">12 - Late joiners see the results</span>
       </div>
       <ol class="messages">
-        <li class="msg">
-          <span class="time">9:12</span>
+        <li class="msg gate" data-testid="gate">
+          <span class="time">13:12</span>
           <span class="avatar person" aria-hidden="true">J</span>
-          <div><b>Jule</b><br>Late joiners keep asking what they missed. Can we turn this thread into a story?</div>
+          <div><b>Jule</b> <span class="badge">takes it on</span><br>Late joiners keep asking what they missed. <span class="quote">Can we turn this thread into a story?</span></div>
         </li>
         <li class="msg claude">
-          <span class="time">9:14</span>
+          <span class="time">13:14</span>
           <span class="avatar claude" aria-hidden="true">C</span>
           <div><b>Claude via Jule</b><br>Card 12 (late joiners see the results) is on the story map and in the tracker.<br><i class="status">Ready for Delivery</i></div>
         </li>
         <li class="msg claude">
-          <span class="time">10:02</span>
+          <span class="time">14:02</span>
           <span class="avatar claude" aria-hidden="true">C</span>
-          <div><b>Claude via Sven</b><br>Spec for approval: two scenarios, both red for now. Do they say what you want?<br><i class="status">In Spec Review</i></div>
+          <div><b>Claude via Sven</b><br>Spec for approval: two scenarios, both red for now. Do they say what you want?<br><i class="status">Ready for Spec Review</i></div>
         </li>
         <li class="msg gate" data-testid="gate">
-          <span class="time">10:20</span>
+          <span class="time">14:20</span>
           <span class="avatar owner" aria-hidden="true">S</span>
           <div><b>Sven</b> <span class="badge">approves the spec</span><br><span class="quote">Spec looks good, go build it.</span></div>
         </li>
         <li class="msg claude">
-          <span class="time">11:47</span>
+          <span class="time">15:47</span>
           <span class="avatar claude" aria-hidden="true">C</span>
           <div><b>Claude via Sven</b><br>On staging: late joiners now land on the results. Does it look right?<br><i class="status">Ready for Review</i></div>
         </li>
         <li class="msg gate" data-testid="gate">
-          <span class="time">14:05</span>
+          <span class="time">17:05</span>
           <span class="avatar person" aria-hidden="true">J</span>
-          <div><b>Jule</b> <span class="badge">gives the go</span><br><span class="quote">Clicked through it. Ship it!</span></div>
+          <div><b>Jule</b> <span class="badge">gives the go</span><br><span class="quote">We all approve what we tested, ship it!</span></div>
         </li>
         <li class="msg claude">
-          <span class="time">14:09</span>
+          <span class="time">17:09</span>
           <span class="avatar claude" aria-hidden="true">C</span>
-          <div><b>Claude via Sven</b><br>Live since 2:09 pm. Map and tracker are up to date.<br><i class="status">Done</i></div>
+          <div><b>Claude via Sven</b><br>Live since 17:09. Map and tracker are up to date.<br><i class="status">Done</i></div>
         </li>
       </ol>
     </div>
@@ -82,31 +82,31 @@
 <section id="how" class="band">
   <div class="wrap section">
     <h2>How a card goes from thread to live</h2>
-    <p class="intro">People decide at two moments: what gets built and what goes live. In between, Claude does the work and keeps the story map, the tracker and the thread up to date.</p>
+    <p class="intro">People decide at three moments: what the team takes on, what gets built and what goes live. In between, Claude does the work, alone where a policy allows it, and keeps the story map, the tracker and the thread up to date.</p>
     <ol class="steps">
       <li>
         <span class="step-name" data-testid="step-name">1 Refine</span>
-        <span class="lane team"><small>Team</small>"Turn this thread into a story."</span>
+        <span class="lane team decides" data-testid="decision"><small>Team decides</small>"Turn this group chat into a story"</span>
         <span class="lane claude"><small>Claude</small><b>/to-card</b><br>Writes the card with an acceptance criterion and puts it on the map and in the tracker.</span>
       </li>
       <li>
         <span class="step-name" data-testid="step-name">2 Spec</span>
-        <span class="lane team decides"><small>Team decides</small>"Spec looks good, go build it."</span>
+        <span class="lane team policy" data-testid="policy"><small>Policy</small>Next card, max 2 from spec to live</span>
         <span class="lane claude"><small>Claude</small><b>/to-spec</b><br>Turns the acceptance criterion into failing tests and posts them for approval.</span>
       </li>
       <li>
         <span class="step-name" data-testid="step-name">3 Build</span>
-        <span class="lane none" aria-hidden="true"></span>
+        <span class="lane team decides" data-testid="decision"><small>Team decides</small>"Spec looks good, go build it"</span>
         <span class="lane claude"><small>Claude</small><b>/implement</b><br>Makes the tests pass and opens the pull request.</span>
       </li>
       <li>
-        <span class="step-name" data-testid="step-name">4 Accept</span>
-        <span class="lane team decides"><small>Team decides</small>"We clicked through it, ship it!"</span>
+        <span class="step-name" data-testid="step-name">4 Staging</span>
+        <span class="lane team policy" data-testid="policy"><small>Policy</small>Green CI, max 3 waiting on staging</span>
         <span class="lane claude"><small>Claude</small><b>/release</b><br>Puts it on staging and asks in the thread.</span>
       </li>
       <li>
         <span class="step-name" data-testid="step-name">5 Live</span>
-        <span class="lane none" aria-hidden="true"></span>
+        <span class="lane team decides" data-testid="decision"><small>Team decides</small>"We all approve what we tested, ship it!"</span>
         <span class="lane claude"><small>Claude</small><b>/release</b><br>Releases, reports in the thread and closes the card.</span>
       </li>
     </ol>
@@ -117,7 +117,7 @@
   <div class="split-text">
     <h2>Whose go counts is a setting</h2>
     <p>You decide who approves specs and who gives the go to release. It's written down in one file in your repository, <code>docs/factory.md</code>, and Claude checks it before it acts. A thumbs-up from anyone else is not a go.</p>
-    <p>A standing go lets Claude carry on alone at a step, for example "merge to staging on green CI", with a limit on how many cards may wait for review.</p>
+    <p>A standing go lets Claude carry on alone at a step, each with a limit: for example "start the spec of the next card", with at most two cards between spec and live, or "merge to staging on green CI", with at most three cards waiting for review.</p>
   </div>
   <ul class="options">
     <li><b>One person.</b> A product owner approves; everyone else can still weigh in.</li>
@@ -143,6 +143,7 @@
         <p class="commands"><code>/plugin marketplace add 5v3n/digital-product-factory</code><br><code>/plugin install digital-product-factory@digital-product-factory</code></p>
       </div>
     </div>
+    <p class="soon">Coming soon: the marketplace opens together with the public repository. <a href="mailto:sven@making.io?subject=Keep%20me%20posted%3A%20Digital%20Product%20Factory&amp;body=Hi%20Sven%2C%20please%20let%20me%20know%20when%20the%20Digital%20Product%20Factory%20opens%20to%20the%20public." data-keep-posted="install">Keep me posted</a></p>
     <div class="then">
       <p>Then, in a new chat:</p>
       <p class="ask">"Set up the factory for my product."</p>
@@ -154,14 +155,24 @@
 <section class="wrap section proof">
   <h2>This page went through the factory too</h2>
   <p>It was refined in its card's thread, designed and approved there, then specified, built and released like every other card.</p>
-  <p><a href="https://github.com/5v3n/digital-product-factory/issues/69">Read card 69 on GitHub</a></p>
+  <p><a href="https://github.com/5v3n/digital-product-factory/issues/69" data-coming-soon="proof-card-69">Read card 69 on GitHub</a></p>
+  <p>Not only pages: Jule built a whole app, Good Vibes to Go, with the factory in one afternoon.</p>
 </section>
 </main>
 
 <footer class="wrap foot">
   <span>Built with the Digital Product Factory. Look drafted with the frontend-design skill, copy checked with Humanizer.</span>
-  <span class="foot-links"><a href="https://github.com/5v3n/digital-product-factory">Repository</a><a href="https://github.com/5v3n/digital-product-factory/blob/production/CHANGELOG.md">Changelog</a><a href="legal.html">Legal notice</a><a href="privacy.html">Privacy</a></span>
+  <span class="foot-links"><a href="https://github.com/5v3n/digital-product-factory" data-coming-soon="footer-repository">Repository</a><a href="https://github.com/5v3n/digital-product-factory/blob/production/CHANGELOG.md" data-coming-soon="footer-changelog">Changelog</a><a href="legal.html">Legal notice</a><a href="privacy.html">Privacy</a></span>
 </footer>
+
+<div class="soon-note" data-testid="coming-soon" role="dialog" aria-modal="false" aria-labelledby="soon-title" hidden>
+  <p class="soon-title" id="soon-title">Coming soon</p>
+  <p>The repository opens to the public soon. Want to know when?</p>
+  <p class="soon-actions"><a class="button primary" href="mailto:sven@making.io?subject=Keep%20me%20posted%3A%20Digital%20Product%20Factory&amp;body=Hi%20Sven%2C%20please%20let%20me%20know%20when%20the%20Digital%20Product%20Factory%20opens%20to%20the%20public." data-keep-posted="note">Keep me posted</a><button type="button" class="button secondary" data-soon-close>Close</button></p>
+</div>
+
+<script src="posthog-1.458.9.js"></script>
+<script src="coming-soon.js"></script>
 
 </body>
 </html>
