@@ -16,7 +16,7 @@ Accountabilities, not job titles: who holds each one is the team's working agree
 | Merges and releases after the go | Merge: Sven, or the agent after his explicit go. Release: Sven (the agent prepares the command, see Code and environments) |
 | Merge to staging | n/a (no staging); merge to `main` only after the go. `main` is not live |
 | Standing go: spec | Ready for Delivery: when the card chat takes the next card by rank, its spec starts without a separate go, within the WIP limit in delivery (decided 2026-12-11, card chat #69). Spec approval, design approval and acceptance stay with Sven |
-| Standing go: implement | none: after a go |
+| Standing go: implement | after the spec approval, within the WIP limit in delivery: an approval of the spec is the go to build (as the README's workflow shows it, "Spec looks good, go build it"); "approved, but hold" stops it (decided 2026-12-11, card chat #69) |
 | Technical cards without spec review | allowed, Sven waives it per card (e.g. pure wording, README, CHANGELOG) |
 | Unaccepted cards on staging, max | n/a (no staging) |
 | WIP limit in refinement | none |
