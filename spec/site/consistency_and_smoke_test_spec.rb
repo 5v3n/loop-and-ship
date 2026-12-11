@@ -22,15 +22,22 @@ RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, 
       expect(page).to have_text("People decide at three moments")
     end
 
-    it "shows each decision in the step after Claude asks for it, with one wording for the go to ship" do
+    it "shows each decision in the step after Claude asks for it, in the words of the README diagram" do
       decisions = all("#how .steps > li").map { |step| step.first("[data-testid=decision]", minimum: 0)&.text }
       expect(decisions.size).to eq(5)
-      expect(decisions[0]).to include("Turn this thread into a story.")
+      expect(decisions[0]).to include("Turn this group chat into a story")
       expect(decisions[1]).to be_nil
-      expect(decisions[2]).to include("Spec looks good, go build it.")
+      expect(decisions[2]).to include("Spec looks good, go build it")
       expect(decisions[3]).to be_nil
-      expect(decisions[4]).to include("Clicked through it. Ship it!")
-      expect(page).not_to have_text("We clicked through it")
+      expect(decisions[4]).to include("We all approve what we tested, ship it!")
+      expect(page).not_to have_text("Clicked through it")
+    end
+
+    it "shows the policies of the README diagram in the steps where Claude carries on alone" do
+      policies = all("#how .steps > li").map { |step| step.first("[data-testid=policy]", minimum: 0)&.text }
+      expect(policies[1]).to include("Next card, max 2 from spec to live")
+      expect(policies[3]).to include("Green CI, max 3 waiting on staging")
+      expect([policies[0], policies[2], policies[4]]).to eq([nil, nil, nil])
     end
   end
 

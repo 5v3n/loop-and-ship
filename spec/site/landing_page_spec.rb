@@ -20,7 +20,7 @@ RSpec.describe "69 - DPF landing page on GitHub Pages", story: "69" do
         expect(gates.size).to eq(3)
         expect(gates[0]).to include("Can we turn this thread into a story?")
         expect(gates[1]).to include("Spec looks good, go build it.")
-        expect(gates[2]).to include("Clicked through it. Ship it!")
+        expect(gates[2]).to include("We all approve what we tested, ship it!")
         expect(page).to have_text("Live since 17:09.")
       end
     end
