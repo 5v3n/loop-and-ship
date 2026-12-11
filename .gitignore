@@ -1,1 +1,3 @@
 plugins/digital-product-factory/evals/results/
+/vendor/bundle/
+/.bundle/
