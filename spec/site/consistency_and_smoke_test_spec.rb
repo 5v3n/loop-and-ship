@@ -1,0 +1,96 @@
+REPO_LINKS = 'a[href^="https://github.com/5v3n/digital-product-factory"]'
+
+RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, PostHog)", story: "75" do
+  before { visit "/" }
+
+  context "when someone reads the example thread" do
+    it "runs in one afternoon, in one time format, with the status the factory sets when the spec is posted" do
+      within("[data-testid=example-thread]") do
+        times = all(".time").map(&:text)
+        expect(times.first).to eq("13:12")
+        expect(times.last).to eq("17:09")
+        expect(times).to all(match(/\A\d{2}:\d{2}\z/))
+        expect(page).to have_text("Ready for Spec Review")
+        expect(page).not_to have_text("In Spec Review")
+      end
+      expect(page).to have_css("figcaption", text: "in one afternoon")
+    end
+  end
+
+  context "when someone wants to know how a card moves" do
+    it "names three moments people decide" do
+      expect(page).to have_text("People decide at three moments")
+    end
+
+    it "shows each decision in the step after Claude asks for it, with one wording for the go to ship" do
+      decisions = all("#how .steps > li").map { |step| step.first("[data-testid=decision]", minimum: 0)&.text }
+      expect(decisions.size).to eq(5)
+      expect(decisions[0]).to include("Turn this thread into a story.")
+      expect(decisions[1]).to be_nil
+      expect(decisions[2]).to include("Spec looks good, go build it.")
+      expect(decisions[3]).to be_nil
+      expect(decisions[4]).to include("Clicked through it. Ship it!")
+      expect(page).not_to have_text("We clicked through it")
+    end
+  end
+
+  context "when someone checks where it works" do
+    it "names only the chats the factory has been tried in" do
+      within("[data-testid=hero]") do
+        expect(page).not_to have_text("Teams")
+        expect(page).to have_text("GitHub issues")
+      end
+    end
+  end
+
+  context "when someone asks who decides" do
+    it "gives the standing go for the next spec as an example, with its limit" do
+      expect(page).to have_text("start the spec of the next card")
+    end
+  end
+
+  context "when someone wants proof" do
+    it "names a second product built with the factory" do
+      within(".proof") { expect(page).to have_text("Jule built a whole app") }
+    end
+  end
+
+  context "while the repository is private (smoke test)" do
+    it "turns every link into the repository into a coming-soon link" do
+      links = all(REPO_LINKS)
+      expect(links).not_to be_empty
+      expect(links.reject { |a| a["data-coming-soon"] }.map(&:text)).to eq([])
+    end
+
+    it "has a coming-soon note with a way to be told when it opens" do
+      note = find("[data-testid=coming-soon]", visible: :all)
+      expect(note.text(:all)).to include("Coming soon")
+      expect(note).to have_link("Keep me posted", href: "mailto:sven@making.io", visible: :all)
+    end
+
+    it "tells people in the install section that the marketplace opens with the repository" do
+      within("#start") do
+        expect(page).to have_text("Coming soon")
+        expect(page).to have_link("Keep me posted", href: "mailto:sven@making.io")
+      end
+    end
+
+    it "counts the clicks with PostHog in the EU, without cookies, from its own folder" do
+      script = File.read(File.join(SITE, "coming-soon.js"))
+      expect(script).to include("https://eu.i.posthog.com")
+      expect(script).to include("cookieless_mode: 'always'")
+      expect(script).to include("coming_soon_click")
+      expect(script).to include("keep_me_posted_click")
+      expect(page).to have_css("script[src='coming-soon.js']", visible: :all)
+    end
+  end
+
+  context "when someone reads the privacy notice" do
+    it "names PostHog, cookieless, and the mail link" do
+      visit "/privacy.html"
+      expect(page).to have_text("PostHog")
+      expect(page).to have_text("cookieless")
+      expect(page).to have_text("Keep me posted")
+    end
+  end
+end
