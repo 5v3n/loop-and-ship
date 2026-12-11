@@ -29,7 +29,7 @@ RSpec.describe "69 - DPF landing page on GitHub Pages", story: "69" do
   context "when someone wants to know how a card moves" do
     it "lists the five steps from thread to live, in order" do
       steps = all("#how [data-testid=step-name]").map(&:text)
-      expect(steps).to eq(["1 Refine", "2 Spec", "3 Build", "4 Accept", "5 Live"])
+      expect(steps).to eq(["1 Refine", "2 Spec", "3 Build", "4 Staging", "5 Live"])
     end
   end
 
