@@ -24,7 +24,7 @@ Refinement means: idea, discussion, decision. This command turns its result into
 
 ## Design (cards users see)
 
-A card with a visible interface (a page, a screen, words users read) gets a design draft in refinement, approved before the spec: the look and the words are settled in discovery, not by rebuilding finished code. A card without one (e.g. a backup, a refactoring) skips this. When in doubt, ask in the thread.
+A card with a visible interface (a page, a screen, words users read) gets a design draft in refinement, approved before the spec: the look and the words are settled in discovery, not by rebuilding finished code. A card without one (e.g. a backup, a refactoring) skips this. When in doubt, ask in the thread. The step applies once `docs/factory.md` has a section "Design"; a product set up without one works as before, and `setup-factory` offers the section on its next run.
 
 1. **Draft** on the design canvas from `docs/factory.md` (section "Design"; default: a Design artifact in claude.ai), with the design skill named there. The canvas keeps versions and comments: every change is a new version.
 2. **Check before posting:** compare the draft with the product's own sources (README, diagrams, existing pages, terms in `docs/factory.md`): same names, same order of steps, same wording for the same thing.
