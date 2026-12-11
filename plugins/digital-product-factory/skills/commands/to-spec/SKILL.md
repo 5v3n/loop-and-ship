@@ -12,6 +12,7 @@ The spec is the definition of done. The human approves **what** is checked, not 
 ## Start
 
 1. Read the card and its issue: story, acceptance criteria, what is consciously out of scope, origin. **No acceptance criterion, no spec:** stop and say what is missing.
+   **A card users see needs an approved design version** (see "Design" in `to-card`). Without one, set no status and start nothing: say in the thread that the design comes first, and ask whoever approves designs (People table; default: whoever approves specs) for the draft and its approval. When unsure whether the card has a visible interface, ask.
 2. Card must be at Ready for Delivery (definition of ready met). Read the current status first; then set **In Specification** (the team's commitment point, e.g. "In progress") and color the card as in progress. This is the commitment point.
    Status names here are those of the detailed model; with a status table in `docs/factory.md`, set the team's status for each, as in `story-map-status` ("The team's statuses").
    With "Standing go: spec" set to Ready for Delivery in `docs/factory.md`, this step starts when the card reaches Ready for Delivery, without a separate go: within the WIP limit, the next card by order of work, named in the thread.
@@ -30,7 +31,7 @@ The spec is the definition of done. The human approves **what** is checked, not 
 In the card's thread with the step `Spec for approval`, addressed to the approver(s) from `docs/factory.md`; if the card has no post yet, start it in the delivery channel first (layout in "Talk in the chat" in `factory-basics`).
 
 - **The reply, most important first:**
-  1. The gist: the two or three questions or choices the approver must decide (texts not on the card, deviations, effects on other cards).
+  1. The gist: the two or three questions or choices the approver must decide (texts not on the card, deviations, effects on other cards). For a card users see, texts come from the approved design version; name the version.
   2. Given / When / Then in plain words, grouped by acceptance criterion.
   3. How the spec checks it (one or two sentences) and what it **consciously does not check** (e.g. what only staging can show: real devices, uploads, external services).
   4. Older specs that had to change along with it, with file and line; new environment variables by name only.

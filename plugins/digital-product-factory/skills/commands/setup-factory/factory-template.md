@@ -10,6 +10,7 @@ Accountabilities, not job titles: who holds each one is the team's working agree
 |---|---|
 | Starts each step | <name(s)> |
 | Product owner accountability (priority, impact) | <a person / the team together / a person with the team>; decides by <e.g. the person after hearing the team, agreement in the refinement thread> |
+| Approves designs | <name(s)> (default: whoever approves specs) |
 | Approves specs | <name(s)> |
 | Accepts on staging | <name(s)> (customer-facing text: <name(s)>) |
 | Gives the go to merge and release | <name> (standing gos below take precedence for their step) |
@@ -25,6 +26,15 @@ Accountabilities, not job titles: who holds each one is the team's working agree
 | Sets release tags | <the agent / name> |
 
 Address line in posts: `(<name(s)>)`. Agent messages start with `[Claude via <name>]`.
+
+## Design
+
+Cards users see get a design draft, approved before the spec (`to-card`, "Design").
+
+| | |
+|---|---|
+| Canvas | <Design artifact in claude.ai (default) / Figma / other tool with versions and comments> |
+| Design skill | <e.g. frontend-design / none> |
 
 ## Story map
 

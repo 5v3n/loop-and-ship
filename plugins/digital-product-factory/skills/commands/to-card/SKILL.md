@@ -1,6 +1,6 @@
 ---
 name: to-card
-description: "Use when a person asks to turn a refinement into a card: from a chat thread, meeting notes or a conversation to a story with an acceptance criterion, on the story map and in the tracker; post open questions for refinement; or pull cards the team added in a meeting into the tracker. Stops before the spec."
+description: "Use when a person asks to turn a refinement into a card: from a chat thread, meeting notes or a conversation to a story with an acceptance criterion, on the story map and in the tracker; post open questions for refinement; get the design draft for a card users see approved; or pull cards the team added in a meeting into the tracker. Stops before the spec."
 ---
 
 # /to-card
@@ -17,10 +17,20 @@ Refinement means: idea, discussion, decision. This command turns its result into
 4. **Issue** in the tracker, mirrored as in `story-map-status`: same title, short description with the link back to the card, band → milestone, labels. Status, by status category (see "The team's statuses" in `story-map-status`; detailed model in brackets):
    - captured (Backlog): nothing more yet.
    - in discovery (Ready for Refinement): open questions, or picked for clarification; a team without a discovery status keeps the card in its first status.
-   - ready for delivery, the input queue (Ready for Delivery): definition of ready met (story, acceptance criterion, questions answered or consciously parked, band and column set, priority settled).
+   - ready for delivery, the input queue (Ready for Delivery): definition of ready met (story, acceptance criterion, questions answered or consciously parked, band and column set, priority settled; for a card users see, an approved design version, see "Design" below).
    On the card and in the issue, write only the team's status name (e.g. "Todo"), never the detailed name next to it.
 5. **Open questions** go to the refinement channel as the card's post, laid out as in "Talk in the chat" in `factory-basics`: the questions go into the first reply in its thread, with the step `Refinement`. The status follows `story-map-status`: the post alone does not change it.
 6. **Report** in the source thread (or the chat): card number, links to card and issue, status, and what is still open. If the refinement happened in a single-player chat (e.g. a claude.ai chat that only one person sees), the team cannot see it: also post the card's short post in the delivery channel with the result in its thread (step `Refinement done`). Spec, implementation and release later go into that same thread.
+
+## Design (cards users see)
+
+A card with a visible interface (a page, a screen, words users read) gets a design draft in refinement, approved before the spec: the look and the words are settled in discovery, not by rebuilding finished code. A card without one (e.g. a backup, a refactoring) skips this. When in doubt, ask in the thread.
+
+1. **Draft** on the design canvas from `docs/factory.md` (section "Design"; default: a Design artifact in claude.ai), with the design skill named there. The canvas keeps versions and comments: every change is a new version.
+2. **Check before posting:** compare the draft with the product's own sources (README, diagrams, existing pages, terms in `docs/factory.md`): same names, same order of steps, same wording for the same thing.
+3. **Post** in the card's thread with the step `Design for approval`, addressed to whoever approves designs (People table; default: whoever approves specs): the link, the version id, the two or three choices to decide, and what the draft **does not show** (e.g. phone width, visitors without access, errors, empty states).
+4. **Approval** from that person → step `Design approved` with the version id. That version is the reference for the spec and the acceptance; the status stays in discovery until the definition of ready is met.
+5. **Changes** after the approval become a new version on the canvas, named in the thread. A change of meaning (not only of look) needs a new approval of that version.
 
 ## After a meeting on the map
 

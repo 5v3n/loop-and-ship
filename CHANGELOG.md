@@ -2,6 +2,14 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.14.0 (unreleased)
+
+- **Design step in refinement** (`to-card`, new section "Design"): a card users see gets a design draft, approved before the spec. The draft lives on a versioned design canvas (default: a Design artifact in claude.ai; `docs/factory.md` may name another tool with versions and comments) and is made with the design skill named there. Before posting `*Design for approval*`, Claude checks the draft against the product's own sources (README, diagrams, terms) and says what it does not show (phone width, visitors without access, errors); `*Design approved*` names the version id, which is the reference for spec and acceptance. Changes after the approval become a new version; a change of meaning needs a new approval.
+- Definition of ready (`story-map-status`, `to-card`): a card users see needs an approved design version. `to-spec` stops on such a card without one and asks for the design first; texts in the spec come from the approved version. `release` compares staging with the approved version. `factory-basics`: "approves designs" is one of the gos.
+- Template and `setup-factory`: People line "Approves designs" (default: whoever approves specs) and a section "Design" (canvas, design skill). The DPF's own `docs/factory.md` gets both.
+- Evals: `to-spec/design-required-for-visible-card` (0 with 0.13.0: spec started for a card users see, no word on design) and the negative control `to-spec/no-design-for-technical-card`.
+- Refs #70. Source: trial on card 69 (DPF landing page) and the review of the live page (card 75), DPF control room and card chat, Sven Kräuter with Claude, 2026-12-11.
+
 ## 0.13.0 (2026-12-09)
 
 - **Teams keep their tracker's statuses** (`story-map-status`, new section "The team's statuses"): `docs/factory.md` lists them in order in a status table, each with a status category (captured, in discovery, ready for delivery, in delivery, in review, done, canceled) and its Kanban term from "Essential Kanban Condensed" (first status, input queue, commitment point, delivery point, discard / abort; factory term: Ready for Review); queue or activity per status is optional. The commands keep naming the steps of the detailed model and set the team's status for each; no status for a step: the card stays in the status before and the thread reply names the step. Without a status table the detailed model (15 statuses) applies as before.
