@@ -24,7 +24,7 @@ Ask in small batches, at most four questions at a time, with your best guess as 
 1. **Product and people:** product name; who starts steps, approves specs, accepts on staging, gives the go to merge and release; whether the agent may merge and release after that go; whether the merge to staging needs a go or happens on green CI; a WIP limit for delivery, if any; who sets tags.
 2. **Story map:** board URL, frame, bands and what they mean (they become tracker milestones), the non-functional column, how card numbers are assigned.
 3. **Tracker:** tool, team and project, labels for non-functional, open question and bug; the team's statuses in order, each with its status category and Kanban term (status table in the template), at least the commitment point and the delivery point.
-4. **Chat:** channels for refinement, for specs/review/release, for team decisions; the name in the `[Claude via <name>]` prefix; the opener for thread replies.
+4. **Chat:** Slack, Teams, or GitHub issue comments (a team that works only on GitHub, e.g. open source: the card's issue is its post, the comments are its thread); channels for refinement, for specs/review/release, for team decisions; the name in the `[Claude via <name>]` prefix; the opener for thread replies. With issue comments, propose instead of leaving TODOs: team decisions in a pinned issue "Team decisions" (GitHub Discussions when the repo has them on), opener `_The gist:_`.
 5. **Code and environments:** stack skills, staging and production branches and URLs, hosting service IDs, merge style, tag format, agents.
 6. **Team memory:** where the shared memory files live (a shared claude.ai project folder or a folder in the repo), their names, the lock file, the channel for team decisions.
 7. **Language** for cards, posts and specs, and for code and commits.
@@ -35,7 +35,7 @@ Ask in small batches, at most four questions at a time, with your best guess as 
 Use the connectors to confirm what the answers claim, and report gaps instead of guessing:
 - **Story map:** the board opens and the frame exists. A "board access denied" usually means the connector was authorized for the wrong team or workspace.
 - **Tracker:** list the team's statuses and compare them with the status table from question 3. Do not ask the team to add statuses: a required category without a status of its own is left out (the card stays in the status before, the thread names the step). Only a team that wants the detailed model creates its statuses in the tracker; connectors usually cannot, so list the missing ones and ask the human.
-- **Chat:** the channels exist and the agent can post there (read only; do not post a test message unless asked).
+- **Chat:** the channels exist and the agent can post there (read only; do not post a test message unless asked). With issue comments: the agent can comment on issues in the repo.
 - **Hosting:** the services exist and deploy from the stated branches.
 
 ## Write

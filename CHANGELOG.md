@@ -2,6 +2,10 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.14.0 (unreleased)
+
+- **Issue comments as the card's thread** (`factory-basics`, "Talk in the chat"): post and thread are the place `docs/factory.md` names, a Slack or Teams thread or, for a team that works only on GitHub (e.g. open source), the card's issue as its one post and its comments as the thread. `setup-factory` and the template offer GitHub issue comments as the chat and propose defaults instead of TODOs: team decisions in a pinned issue "Team decisions" (GitHub Discussions when on), opener `_The gist:_`. Eval: `setup-factory/github-issue-comments-as-chat` (0.5 with 0.13.0: TODOs for team decisions and opener). Refs #77. Source: DPF control room, Sven Kräuter with Claude, 2026-12-11.
+
 ## 0.13.0 (2026-12-09)
 
 - **Teams keep their tracker's statuses** (`story-map-status`, new section "The team's statuses"): `docs/factory.md` lists them in order in a status table, each with a status category (captured, in discovery, ready for delivery, in delivery, in review, done, canceled) and its Kanban term from "Essential Kanban Condensed" (first status, input queue, commitment point, delivery point, discard / abort; factory term: Ready for Review); queue or activity per status is optional. The commands keep naming the steps of the detailed model and set the team's status for each; no status for a step: the card stays in the status before and the thread reply names the step. Without a status table the detailed model (15 statuses) applies as before.
