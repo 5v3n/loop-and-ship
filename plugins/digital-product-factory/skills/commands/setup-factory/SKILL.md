@@ -25,7 +25,7 @@ Ask in small batches, at most four questions at a time, with your best guess as 
 2. **Story map:** board URL, frame, bands and what they mean (they become tracker milestones), the non-functional column, how card numbers are assigned.
 3. **Tracker:** tool, team and project, labels for non-functional, open question and bug; the team's statuses in order, each with its status category and Kanban term (status table in the template), at least the commitment point and the delivery point.
 4. **Chat:** channels for refinement, for specs/review/release, for team decisions; the name in the `[Claude via <name>]` prefix; the opener for thread replies.
-5. **Design:** where design drafts live, with versions and comments (default: a Design artifact in claude.ai; or e.g. Figma), and the design skill for the look (e.g. `frontend-design`), if any.
+5. **Design:** where design drafts live, with versions and comments (default: a Design artifact in claude.ai; or e.g. Figma), and the design skill for the look (e.g. `frontend-design`), if any. A team that wants no design step leaves the section out.
 6. **Code and environments:** stack skills, staging and production branches and URLs, hosting service IDs, merge style, tag format, agents.
 7. **Team memory:** where the shared memory files live (a shared claude.ai project folder or a folder in the repo), their names, the lock file, the channel for team decisions.
 8. **Language** for cards, posts and specs, and for code and commits.
