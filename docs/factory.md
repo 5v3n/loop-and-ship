@@ -15,12 +15,12 @@ Accountabilities, not job titles: who holds each one is the team's working agree
 | Gives the go to merge and release | Sven Kräuter |
 | Merges and releases after the go | Merge: Sven, or the agent after his explicit go. Release: Sven (the agent prepares the command, see Code and environments) |
 | Merge to staging | n/a (no staging); merge to `main` only after the go. `main` is not live |
-| Standing go: spec | none: after a go |
+| Standing go: spec | Ready for Delivery: when the card chat takes the next card by rank, its spec starts without a separate go, within the WIP limit in delivery (decided 2026-12-11, card chat #69). Spec approval, design approval and acceptance stay with Sven |
 | Standing go: implement | none: after a go |
 | Technical cards without spec review | allowed, Sven waives it per card (e.g. pure wording, README, CHANGELOG) |
 | Unaccepted cards on staging, max | n/a (no staging) |
 | WIP limit in refinement | none |
-| WIP limit in delivery | 1 card chat |
+| WIP limit in delivery | at most 2 cards in delivery (In Specification to Done), in any number of card chats; the standing go for the spec starts only below it |
 | Agents or chats | one control-room chat (claude.ai project "DPF - Digital Product Factory") and at most one standing card chat |
 | Sets release tags | Sven Kräuter (agents may not create tags or releases, see README "Releases") |
 
