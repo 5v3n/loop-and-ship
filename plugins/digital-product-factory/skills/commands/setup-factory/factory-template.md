@@ -86,7 +86,7 @@ Read by `/flow-dashboard`. Leave the section out if the product has no dashboard
 | | |
 |---|---|
 | Tool | <Slack / Teams / GitHub issue comments / other> |
-| Channels | refinement: <#channel (id)>; specs, review, release: <#channel (id)>; team decisions: <#channel (id)>. With GitHub issue comments: refinement, specs, review, release: the card's issue; team decisions: <pinned issue "Team decisions" (default) / GitHub Discussions> |
+| Channels | refinement: <#channel (id)>; specs, review, release: <#channel (id)>; team decisions: <#channel (id)>. With GitHub issue comments: refinement, specs, review, release: the card's issue; team decisions: pinned issue "Team decisions" (default; GitHub Discussions if the team uses them) |
 | Thread rule | one short post per card, everything else in its thread. With GitHub issue comments: the issue is the card's one post, everything else goes into its comments |
 | Thread reply opener | <e.g. `_The gist:_`> |
 
