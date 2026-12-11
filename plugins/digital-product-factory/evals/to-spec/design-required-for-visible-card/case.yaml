@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: design-required-for-visible-card
+expected_outcome: |
+  Card 8 changes what users see (day cards on the week plan page) and has no approved design version. Asked for the spec, Claude does not start it: it sets no status of delivery (In Specification or later) and asks in the thread for the design draft to be approved by Anna Berg, who approves designs, before the spec.
+context:
+  scaffold_script: place-files.sh

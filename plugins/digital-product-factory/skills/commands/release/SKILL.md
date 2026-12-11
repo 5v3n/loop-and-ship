@@ -27,6 +27,7 @@ Status names here are those of the detailed model; with a status table in `docs/
 
 - Check the host after the first test (events, memory, logs), not only the person's impression: a crash or restart may not show in the browser.
 
+- For a card users see, compare staging with the approved design version (named in the thread). A change asked in the acceptance becomes a new version on the design canvas, named in the thread; a change of meaning (not only of look) needs whoever approves designs to approve that version.
 - First reaction from an acceptor → **In Review**.
 - Rejected → fix (back to `implement`, or `to-spec` if the spec must change) or revert on `main`. Production is untouched.
 - Clear yes → **Ready for Release**; say in the thread that it waits for the go to go live.

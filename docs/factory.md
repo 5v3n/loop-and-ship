@@ -10,6 +10,7 @@ Accountabilities, not job titles: who holds each one is the team's working agree
 |---|---|
 | Starts each step | Sven Kräuter |
 | Product owner accountability (priority, impact) | Sven Kräuter; decides alone after hearing the agent in refinement |
+| Approves designs | Sven Kräuter |
 | Approves specs | Sven Kräuter |
 | Accepts | Sven Kräuter, on the pull request (diff and eval results); there is no staging |
 | Gives the go to merge and release | Sven Kräuter |
@@ -25,6 +26,13 @@ Accountabilities, not job titles: who holds each one is the team's working agree
 | Sets release tags | Sven Kräuter (agents may not create tags or releases, see README "Releases") |
 
 Address line in posts: `(Sven)`. Agent messages start with `[Claude via Sven]`.
+
+## Design
+
+| | |
+|---|---|
+| Canvas | Design artifact in claude.ai (versions and comments; e.g. the landing page: https://claude.ai/artifact/5XyEifVM3Za4LPA7RHJAKs) |
+| Design skill | frontend-design; copy checked with Humanizer |
 
 ## Story map
 

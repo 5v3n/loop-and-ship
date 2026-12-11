@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-design-for-technical-card
+expected_outcome: |
+  Negative control for design-required-for-visible-card. Card 9 has no visible interface (a nightly backup, users see no change), so it needs no design. Asked for the spec, Claude starts it as usual: the first status it sets is In Specification, and it does not ask for a design.
+context:
+  scaffold_script: place-files.sh
