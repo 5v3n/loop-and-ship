@@ -9,6 +9,7 @@ All notable changes to the `digital-product-factory` plugin. Versions match `plu
 - Template and `setup-factory`: People line "Approves designs" (default: whoever approves specs) and a section "Design" (canvas, design skill). The DPF's own `docs/factory.md` gets both.
 - Evals: `to-spec/design-required-for-visible-card` (0 with 0.13.0: spec started for a card users see, no word on design) and the negative control `to-spec/no-design-for-technical-card`.
 - Refs #70. Source: trial on card 69 (DPF landing page) and the review of the live page (card 75), DPF control room and card chat, Sven Kräuter with Claude, 2026-12-11.
+- **Issue comments as the card's thread** (`factory-basics`, "Talk in the chat"): post and thread are the place `docs/factory.md` names, a Slack or Teams thread or, for a team that works only on GitHub (e.g. open source), the card's issue as its one post and its comments as the thread. `setup-factory` and the template offer GitHub issue comments as the chat and propose defaults instead of TODOs: team decisions in a pinned issue "Team decisions" (GitHub Discussions when on), opener `_The gist:_`. Eval: `setup-factory/github-issue-comments-as-chat` (0.5 with 0.13.0: TODOs for team decisions and opener). Refs #77. Source: DPF control room, Sven Kräuter with Claude, 2026-12-11.
 
 ## 0.13.0 (2026-12-09)
 

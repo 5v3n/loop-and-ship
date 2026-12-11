@@ -49,6 +49,8 @@ Commands (`setup-factory`, `to-card`, `to-spec`, `implement`, `release`) run onl
 
 This section is the one place for how posts and threads look. Commands only name their step and what goes into the thread; they do not repeat these rules.
 
+**Post and thread** mean the place `docs/factory.md` names for them: a post in a Slack or Teams channel with its thread, or, for a team that works only on GitHub (e.g. an open source project), the card's issue as its one post and the issue's comments as its thread. The rules below hold for both; with issue comments there is no channel post to write, the issue is it.
+
 - **Sender:** every message posted on a person's behalf starts with `[Claude via <name>]`, so nobody thinks the person wrote it. This includes every thread reply: sender first, then the opener.
 - **One short post per card** in the channel from `docs/factory.md`: sender, then bold `NN - Card title` (no step: the post carries the whole card from refinement to live; each thread reply names its step), then who is asked in brackets; one line on what the card is about; links to card and issue; nothing else. Everything else (refinement questions, spec, approval, implementation, staging, release) goes into the **thread of that post**.
 - **Each thread reply names its step** in bold right after sender and opener, e.g. `*Refinement*`, `*Spec for approval*`, `*On staging*`, `*Live*`.
