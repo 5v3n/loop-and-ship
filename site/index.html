@@ -86,26 +86,28 @@
     <ol class="steps">
       <li>
         <span class="step-name" data-testid="step-name">1 Refine</span>
-        <span class="said">"Turn this thread into a story."</span>
-        <span class="does"><b>to-card</b><br>Claude writes the card with an acceptance criterion and puts it on the map and in the tracker.</span>
+        <span class="lane team"><small>Team</small>"Turn this thread into a story."</span>
+        <span class="lane claude"><small>Claude</small><b>/to-card</b><br>Writes the card with an acceptance criterion and puts it on the map and in the tracker.</span>
       </li>
       <li>
         <span class="step-name" data-testid="step-name">2 Spec</span>
-        <span class="does"><b>to-spec</b><br>Claude turns the acceptance criterion into failing tests and posts them.</span>
-        <span class="said decides">"Spec looks good, go build it."</span>
+        <span class="lane team decides"><small>Team decides</small>"Spec looks good, go build it."</span>
+        <span class="lane claude"><small>Claude</small><b>/to-spec</b><br>Turns the acceptance criterion into failing tests and posts them for approval.</span>
       </li>
       <li>
         <span class="step-name" data-testid="step-name">3 Build</span>
-        <span class="does"><b>implement</b><br>Claude makes the tests pass and opens the pull request.</span>
+        <span class="lane none" aria-hidden="true"></span>
+        <span class="lane claude"><small>Claude</small><b>/implement</b><br>Makes the tests pass and opens the pull request.</span>
       </li>
       <li>
         <span class="step-name" data-testid="step-name">4 Accept</span>
-        <span class="does"><b>release</b><br>Claude puts it on staging and asks in the thread.</span>
-        <span class="said decides">"We clicked through it, ship it!"</span>
+        <span class="lane team decides"><small>Team decides</small>"We clicked through it, ship it!"</span>
+        <span class="lane claude"><small>Claude</small><b>/release</b><br>Puts it on staging and asks in the thread.</span>
       </li>
       <li>
         <span class="step-name" data-testid="step-name">5 Live</span>
-        <span class="does"><b>release</b><br>Claude releases, reports in the thread and closes the card.</span>
+        <span class="lane none" aria-hidden="true"></span>
+        <span class="lane claude"><small>Claude</small><b>/release</b><br>Releases, reports in the thread and closes the card.</span>
       </li>
     </ol>
   </div>

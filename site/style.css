@@ -136,14 +136,24 @@ h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-stretch: 125%; }
 .intro { margin: 20px 0 0; max-width: 40em; color: var(--ink-soft); }
 .steps {
   list-style: none; margin: 56px 0 0; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 16px;
 }
-.steps li { display: flex; flex-direction: column; gap: 12px; }
+/* Each step spans three rows (name, team, Claude), so the team and Claude boxes line up across steps. */
+.steps li { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 12px; }
 .step-name { font-weight: 800; font-stretch: 125%; font-size: 22px; }
-.said { padding: 14px 16px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
-.said.decides { background: var(--rust-wash); border: 1.5px solid var(--rust); font-weight: 600; }
-.does { padding: 14px 16px; border-radius: 12px; background: var(--blue-wash); font-size: 16px; }
-.does b { font-stretch: 75%; }
+.lane { padding: 14px 16px; border-radius: 12px; }
+.lane small {
+  display: block; margin-bottom: 4px;
+  font-size: 12px; font-weight: 700; font-stretch: 75%; letter-spacing: .06em; text-transform: uppercase;
+}
+.lane.team { background: var(--paper); border: 1px solid var(--line); }
+.lane.team small { color: var(--muted); }
+.lane.team.decides { background: var(--rust-wash); border: 1.5px solid var(--rust); font-weight: 600; }
+.lane.team.decides small { color: var(--rust); }
+.lane.claude { background: var(--blue-wash); font-size: 16px; }
+.lane.claude small { color: var(--blue); }
+.lane.claude b { font-stretch: 75%; }
+.lane.none { padding: 0; }
 
 /* Whose go counts */
 .split { display: flex; flex-wrap: wrap; gap: 48px; }
@@ -191,4 +201,7 @@ h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-stretch: 125%; }
   .hero { padding-top: 24px; padding-bottom: 64px; gap: 40px; }
   .msg { grid-template-columns: 40px 32px minmax(0, 1fr); gap: 10px; padding-right: 14px; }
   .avatar { width: 32px; height: 32px; }
+  .steps { gap: 32px; }
+  .steps li { display: flex; flex-direction: column; grid-row: auto; }
+  .lane.none { display: none; }
 }
