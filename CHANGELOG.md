@@ -2,7 +2,7 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
-## 0.14.0 (unreleased)
+## 0.14.0 (2026-12-11)
 
 - **Design step in refinement** (`to-card`, new section "Design"): a card users see gets a design draft, approved before the spec. The draft lives on a versioned design canvas (default: a Design artifact in claude.ai; `docs/factory.md` may name another tool with versions and comments) and is made with the design skill named there. Before posting `*Design for approval*`, Claude checks the draft against the product's own sources (README, diagrams, terms) and says what it does not show (phone width, visitors without access, errors); `*Design approved*` names the version id, which is the reference for spec and acceptance. Changes after the approval become a new version; a change of meaning needs a new approval.
 - Definition of ready (`story-map-status`, `to-card`): a card users see needs an approved design version. `to-spec` stops on such a card without one and asks for the design first, once `docs/factory.md` has a section "Design" (products set up before keep working as before); texts in the spec come from the approved version. `release` compares staging with the approved version. `factory-basics`: "approves designs" is one of the gos.
