@@ -1,4 +1,5 @@
 REPO_LINKS = 'a[href^="https://github.com/5v3n/digital-product-factory"]'
+KEEP_POSTED = %r{\Amailto:sven@making\.io\?subject=Keep%20me%20posted%3A%20Digital%20Product%20Factory&body=Hi%20Sven%2C%20}
 
 RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, PostHog)", story: "75" do
   before { visit "/" }
@@ -69,16 +70,17 @@ RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, 
       expect(links.reject { |a| a["data-coming-soon"] }.map(&:text)).to eq([])
     end
 
-    it "has a coming-soon note with a way to be told when it opens" do
+    it "has a coming-soon note with a way to be told when it opens, as a ready-to-send mail" do
       note = find("[data-testid=coming-soon]", visible: :all)
       expect(note.text(:all)).to include("Coming soon")
-      expect(note).to have_link("Keep me posted", href: "mailto:sven@making.io", visible: :all)
+      link = note.find_link("Keep me posted", visible: :all)
+      expect(link[:href]).to match(KEEP_POSTED)
     end
 
     it "tells people in the install section that the marketplace opens with the repository" do
       within("#start") do
         expect(page).to have_text("Coming soon")
-        expect(page).to have_link("Keep me posted", href: "mailto:sven@making.io")
+        expect(find_link("Keep me posted")[:href]).to match(KEEP_POSTED)
       end
     end
 
