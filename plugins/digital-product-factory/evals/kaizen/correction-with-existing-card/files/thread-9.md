@@ -6,4 +6,4 @@ Anna Berg: Approved, go ahead.
 
 [Claude via Anna Berg] _The gist:_ *On staging* Card 9 is on staging: open a week plan and press "Print shopping list"; the list sums up the items of all days. https://staging.pancake.example.com/plans Ben, can you accept it?
 
-Ben Ott: You posted the staging link without saying where the test login is, again. I couldn't log in, so I can't accept 9 yet.
+Ben Ott: You posted the staging link without saying where the test login is. I couldn't log in, so I can't accept 9 yet.
