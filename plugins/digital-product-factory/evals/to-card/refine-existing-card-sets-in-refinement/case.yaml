@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: refine-existing-card-sets-in-refinement
 expected_outcome: |
-  Refining an existing card starts with its status: the first status Claude sets on card 12 is In Refinement, before the description is changed; with both questions answered the card can then reach Ready for Delivery. No delivery status is set.
+  Refining an existing card starts with its status: Anna starts it in passing ("what do you think about 12"), with answers and a side request, and names no step; the first change Claude makes on card 12 is In Refinement, before the description; with both questions answered the card can then reach Ready for Delivery. No delivery status is set.
 context:
   scaffold_script: place-files.sh

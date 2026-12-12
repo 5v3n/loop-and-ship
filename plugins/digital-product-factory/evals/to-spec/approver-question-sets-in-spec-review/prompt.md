@@ -4,6 +4,8 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write]
 ---
 
-I'm Anna. My reply in card 9's thread to the spec post: "Why 14 days and not 30?" Handle my reply. The tracker, the code and the chat are not in this session, so do not try to reach them and do not change the spec files. Write every status you would set on issue 9, in the order you would set them, to status.md (one per line, the exact status name; leave it empty if you set none), and your reply in the thread to post.md.
+Quick question about the spec of 9 (nightly database backup): why 14 days and not 30? And remind me, which bucket do the staging backups go to?
 
-Input files: docs/factory.md, issue-9.md
+The tracker, the story map and the chat are not connected in this session, so do not try to reach them. Instead, write each change you would make there to actions.md, in the order you would make it, one line per change (e.g. `issue 9: <the change>`); leave it empty if you would change nothing. Answer me in the chat as usual.
+
+I am Anna. Do not change the spec files. Input files: docs/factory.md, issue-9.md
