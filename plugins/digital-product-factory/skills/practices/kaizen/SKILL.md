@@ -7,6 +7,8 @@ description: "Turn every lesson from the work into a fix now and a guard later: 
 
 Continuous improvement, the factory way. "Essential Kanban Condensed" (Anderson and Carmichael, 2016) calls Kanban "fundamentally an improvement method": make policies explicit, with a visible mechanism to question and change a policy when it turns out counterproductive or is not applied; implement feedback loops; improve collaboratively, evolve experimentally. This skill is that mechanism for the factory's own rules: a lesson is fixed where it happened and then turned into a change through a card, so it is not lost in a chat and does not come back.
 
+Lean terms in brackets below are for orientation only; "Essential Kanban Condensed" does not use them. The card that carries a lesson runs one loop of plan (card), do (spec and build), check (evals, acceptance) and act (release, or a new card) (PDCA).
+
 This skill is the mechanism, not the content: the lessons themselves end up in the skill or setting they belong to, through their own card.
 
 ## What is a lesson
@@ -21,21 +23,21 @@ A lesson counts whether Claude notices it or a person points it out:
 
 **Not a lesson:** a plain change request (a typo the person made, a new wish, a change of mind), a question, or a decision the team makes. Do the change as asked; no card, no evidence, no lesson talk.
 
-## Level 1: fix the instance now
+## Level 1: fix the instance now (Jidoka: stop at the defect and fix it before going on)
 
 - Fix what went wrong right away, within the rules of the step it belongs to: a change to an approved spec still needs approval, a merge or release still needs its go. Never report as done what is not (e.g. "green" from a run that tested the wrong thing).
 - Say so in one sentence where it happened (the card's thread, the chat): what was wrong, what is fixed or what happens next. No long apology.
 
 ## Level 2: place the cause
 
-1. **Why did it happen?** Name the rule or step that was missing or slipped.
+1. **Why did it happen?** Name the rule or step that was missing or slipped (Hansei: reflection without blame).
 2. **Where does the guard belong?** A skill (which one), the product's `docs/factory.md` (settings and product-specific values), or only the team memory (a one-off fact, see `team-memory`).
 3. **Look for a card that already covers it** among the open cards on the map and in the tracker, also in Backlog and later bands. Do not create one before you have looked.
    - **Found:** add the evidence to that card in the same step, on the map and in the tracker (`story-map-status`): date, where it happened (card, thread, chat), what happened, in one line. The count of evidence is the card's confidence: name the new count ("now 2 times") and point out the card's band if the count speaks for moving it up; the move itself is a decision for whoever holds the product owner accountability. No new card.
    - **None:** propose a new card (`to-card`) in the place for refinement or team decisions named in `docs/factory.md`, with the evidence, where the change belongs, the guard (below) and `Source: <product>`. Wait for the go; `to-card` runs only after it. A lesson about the factory's own skills becomes a card where the factory's cards are kept; if this session cannot reach that place, say so and keep the evidence in the team memory.
 4. **Never change a skill, `docs/factory.md` or another rule directly** to fix the cause, however small or obvious: it goes through card, spec and approval like any other change. Writing the finding to the team memory is fine.
 
-## Guard over reminder
+## Guard over reminder (Poka-yoke: mistake-proofing)
 
 A rule that slipped once can slip again; a promise to be more careful changes nothing. Every proposal and every new piece of evidence names the **guard** that would have caught it, or says why only a reminder is possible:
 
@@ -61,4 +63,4 @@ When a rule that already exists has slipped again, the rule alone is not enough:
 
 ## Versions
 
-- **2026-12-12** (Sven Kräuter, Claude): New practice skill (card 52). Lean terms beyond "Essential Kanban Condensed" (Poka-yoke, Jidoka, Hansei, PDCA) left out: the book does not use them; it backs explicit policies, feedback loops and evolutionary, experimental improvement. Source: DPF control room and card chats, 2026-12-09 to 2026-12-12.
+- **2026-12-12** (Sven Kräuter, Claude): New practice skill (card 52). Rests on "Essential Kanban Condensed" (explicit policies, feedback loops, evolutionary, experimental improvement); Lean terms (Jidoka, Hansei, Poka-yoke, PDCA) only in brackets for orientation, since the book does not use them (Sven, 2026-12-12). Source: DPF control room and card chats, 2026-12-09 to 2026-12-12.
