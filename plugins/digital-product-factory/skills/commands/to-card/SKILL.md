@@ -1,6 +1,6 @@
 ---
 name: to-card
-description: "Use when a person asks to turn a refinement into a card: from a chat thread, meeting notes or a conversation to a story with an acceptance criterion, on the story map and in the tracker; post open questions for refinement; get the design draft for a card users see approved; or pull cards the team added in a meeting into the tracker. Stops before the spec."
+description: "Use when a person asks to turn a refinement into a card: from a chat thread, meeting notes or a conversation to a story with an acceptance criterion, on the story map and in the tracker; post open questions for refinement; get the design draft for a card users see approved; or pull cards the team added in a meeting into the tracker. Also use when a person starts refining an existing card in passing, without naming the step (\"what do you think about 12?\", opinions or answers to its open questions): set In Refinement first. A mere mention (which band, a link) starts nothing. Stops before the spec."
 ---
 
 # /to-card
@@ -21,6 +21,16 @@ Refinement means: idea, discussion, decision. This command turns its result into
    On the card and in the issue, write only the team's status name (e.g. "Todo"), never the detailed name next to it.
 5. **Open questions** go to the refinement channel as the card's post, laid out as in "Talk in the chat" in `factory-basics`: the questions go into the first reply in its thread, with the step `Refinement`. The status follows `story-map-status`: the post alone does not change it.
 6. **Report** in the source thread (or the chat): card number, links to card and issue, status, and what is still open. If the refinement happened in a single-player chat (e.g. a claude.ai chat that only one person sees), the team cannot see it: also post the card's short post in the delivery channel with the result in its thread (step `Refinement done`). Spec, implementation and release later go into that same thread.
+
+## Refine an existing card
+
+A person may start refining a card that exists without naming the step: "what do you think about 12?", an opinion on it, answers to its open questions, often next to something else. That is the start of refinement, in any words.
+
+1. **Status first:** before any other change on the card (description, comment, answer), read its status and set the team's status for In Refinement (category in discovery, see `story-map-status`); a team without a discovery status keeps the card where it is and the thread reply names the step. Then answer the person.
+2. Write the answers into the card and the issue (story, acceptance criterion, origin), as in "From a thread or a conversation"; with every question answered and the definition of ready met, the card reaches Ready for Delivery. Never a delivery status: that is `to-spec`.
+3. Something else asked in the same message (a side request, another card) is handled after the status, not instead of it.
+
+**A mention is no start.** A person who only names the card (asks which band it is in, wants its link, uses it as an example) and gives no opinion and no answers starts nothing: change nothing on the card and answer the question.
 
 ## Design (cards users see)
 

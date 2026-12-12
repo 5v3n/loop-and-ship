@@ -1,6 +1,6 @@
 ---
 name: release
-description: "Use when the person with the release role gives the go in a card's thread: merge the pull request to main, check staging, handle the acceptance on staging, and after the second go fast-forward production, check it live and close the card. Each go starts one part; nothing goes live without it."
+description: "Use when the person with the release role gives the go in a card's thread: merge the pull request to main, check staging, handle the acceptance on staging, and after the second go fast-forward production, check it live and close the card. Each go starts one part; nothing goes live without it. Also use when an acceptor starts checking a card on staging, in any words and in passing (\"I am clicking through 9 on staging\"): set In Review first, before answering anything else."
 ---
 
 # /release
@@ -28,7 +28,7 @@ Status names here are those of the detailed model; with a status table in `docs/
 - Check the host after the first test (events, memory, logs), not only the person's impression: a crash or restart may not show in the browser.
 
 - For a card users see, compare staging with the approved design version (named in the thread). A change asked in the acceptance becomes a new version on the design canvas, named in the thread; a change of meaning (not only of look) needs whoever approves designs to approve that version.
-- First reaction from an acceptor → **In Review**.
+- First reaction from an acceptor → **In Review**, before the answer or any other change on the card. Starting to check ("I am clicking through 9 on staging", next to another question) is such a reaction; looking is no acceptance.
 - Rejected → fix (back to `implement`, or `to-spec` if the spec must change) or revert on `main`. Production is untouched.
 - Clear yes → **Ready for Release**; say in the thread that it waits for the go to go live.
 

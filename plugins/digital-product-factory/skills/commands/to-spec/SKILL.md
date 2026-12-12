@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: "Use when a person asks to start the spec for a card: write the failing spec from the card's acceptance criterion (red), post it for approval in the card's thread, then stop. Also handles the reactions to that post until the spec is approved."
+description: "Use when a person asks to start the spec for a card: write the failing spec from the card's acceptance criterion (red), post it for approval in the card's thread, then stop. Also handles the reactions to that post until the spec is approved, also a question about the spec asked in passing without naming the step (\"quick question about the spec of 9\"): the first reaction sets In Spec Review before anything else."
 ---
 
 # /to-spec
@@ -42,7 +42,7 @@ In the card's thread with the step `Spec for approval`, addressed to the approve
 
 ## Reactions in the thread
 
-- First reaction from an approver → **In Spec Review**.
+- First reaction from an approver → **In Spec Review**, before the answer or any other change on the card. A question about the spec asked in passing ("quick question about the spec of 9", next to something else) is such a reaction; it is no approval.
 - Changes asked → change the spec, new red output, post again in the thread → Ready for Spec Review.
 - Clear approval from a person with the approver role → **Ready for Development**, and say in the thread that `implement` can start when someone asks. An approval does not start the implementation by itself unless the approver says so in the same message ("approved, go ahead"), or `docs/factory.md` sets "Standing go: implement" to after the spec approval (then `implement` starts within its guardrails).
 - **Technical card without spec review:** if `docs/factory.md` allows it and the approver waived the review for this card ("technical, no spec review needed"), write spec and implementation in one run without stopping after red, under the guards in `story-first` ("Guarding against self-graded tests"). An approval of "the spec" before one exists is not this: ask (see "Take words strictly" in `factory-basics`).
