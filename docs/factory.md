@@ -21,7 +21,7 @@ Accountabilities, not job titles: who holds each one is the team's working agree
 | Technical cards without spec review | allowed, Sven waives it per card (e.g. pure wording, README, CHANGELOG) |
 | Unaccepted cards on staging, max | n/a (no staging) |
 | WIP limit in refinement | none |
-| WIP limit in delivery | at most 2 cards in delivery (In Specification to Done), in any number of card chats; the standing go for the spec starts only below it |
+| WIP limit in delivery | temporarily at most 3 cards until 2026-12-13, then back to 2 (reason: 83, flow dashboard settings, waits in review while 84 and 56 are in delivery; Sven, control room, 2026-12-12). At most 2 cards in delivery (In Specification to Done), in any number of card chats; the standing go for the spec starts only below it |
 | Agents or chats | one control-room chat (claude.ai project "DPF - Digital Product Factory") and at most one standing card chat |
 | Sets release tags | Sven Kräuter (agents may not create tags or releases, see README "Releases") |
 
