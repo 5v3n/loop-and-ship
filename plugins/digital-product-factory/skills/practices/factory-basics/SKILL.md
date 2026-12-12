@@ -43,7 +43,8 @@ Commands (`setup-factory`, `to-card`, `to-spec`, `implement`, `release`) run onl
 - **Accountabilities, not job titles:** the People table records who holds each accountability, as the team's own working agreement (Kanban style: no prescribed roles, explicit agreements on how we work). One person, several people, or the whole team can hold one, and a team can share an accountability even when it has a person with that title (e.g. a product owner who decides together with the team). The table also says how a shared one decides (e.g. any one of them, or agreement in the thread).
 - **Whose go counts** is in the People table of `docs/factory.md` (approves designs, approves specs, accepts on staging, gives the go to merge and release). A go from someone without that role, an emoji alone or an ambiguous reply is not a go: say so in the thread and wait.
 - When unsure who is writing or what they meant, ask in one sentence instead of guessing.
-- Practices (`team-memory`, `story-map-status`, `story-first`, the stack skills) are used whenever the task fits; they never start a step.
+- Practices (`team-memory`, `kaizen`, `story-map-status`, `story-first`, the stack skills) are used whenever the task fits; they never start a step.
+- **A correction, a failed or wasted step, or a surprise is a lesson:** fix it where it happened and place its cause through `kaizen` (evidence on the card that covers it, or a proposed card with a guard), never by changing a skill or `docs/factory.md` directly.
 
 ## 4. Talk in the chat
 

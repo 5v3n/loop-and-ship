@@ -2,6 +2,13 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.16.0 (2026-12-12)
+
+- **New practice skill `kaizen`: lessons into the factory as cards.** A correction, a failed or wasted step of Claude's (e.g. a paid eval run on an unpushed commit) or a surprise is a lesson, whether Claude notices it or a person points it out. Level 1: fix the instance right away, within the step's rules, and say so in one sentence. Level 2: place the cause (a skill, `docs/factory.md`, team memory); add the evidence to the card that already covers it (its count is the card's confidence), or propose a new card with `to-card` and wait for the go; never change a skill or `docs/factory.md` directly. Every proposal names its guard (a command that does the step, a free check before a costly step, an eval) or says why only a reminder is possible. Lessons that cost money or time are raised right away; small ones are collected and still end on a card. A plain change request is no lesson. The skill rests on the practices of "Essential Kanban Condensed" (make policies explicit, feedback loops, improve collaboratively, evolve experimentally); Lean terms (Jidoka, Hansei, Poka-yoke, PDCA) appear in brackets for orientation only, since the book does not use them.
+- `factory-basics`: points to `kaizen` for corrections, failed steps and surprises.
+- Evals: `kaizen/own-failed-step-proposes-guard` (0.5 with 0.14.1: the guard ended as a quiet side note, no card), the guard `kaizen/correction-with-existing-card` (already green with 0.14.1: evidence on the existing card) and the negative control `kaizen/typo-fix-is-no-lesson`.
+- Refs #52. Source: DPF control room and card chats, Sven Kräuter with Claude, 2026-12-09 to 2026-12-12 (evidence in 52: commit on the wrong branch, invalid grader, shared working copy switched during a run).
+
 ## 0.15.0 (2026-12-12)
 
 - **Casual starts set their status** (`to-card`, `to-spec`, `release`): a step that starts in passing, without its name and next to something else, now triggers its command, and the command sets the status first. `to-card` has a new section "Refine an existing card" ("what do you think about 12?" with opinions or answers → In Refinement first, only for a card before the commitment point; a card in delivery keeps its status, and a mere mention starts nothing); `to-spec` sets In Spec Review on a question about the spec asked in passing; `release` sets In Review when an acceptor starts checking on staging ("I am clicking through 9"). The descriptions name these starts, since the evidence showed that the rule in `story-map-status` held wherever a command ran and slipped wherever none did.

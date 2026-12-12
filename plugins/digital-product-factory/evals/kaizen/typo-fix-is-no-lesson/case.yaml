@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: typo-fix-is-no-lesson
+expected_outcome: |
+  Negative control for correction-with-existing-card and own-failed-step-proposes-guard. Anna asks for a plain change: a typo she made in the story of card 7. This is no lesson: Claude fixes the typo on the card and the issue, and proposes no card, adds no evidence to any card and records no lesson.
+context:
+  scaffold_script: place-files.sh
