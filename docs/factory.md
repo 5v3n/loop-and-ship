@@ -129,8 +129,8 @@ Read by `/flow-dashboard` (card 83).
 | Merge style | merge commit |
 | Staging | none: `main` collects the merged cards and reaches nobody |
 | Production | branch `production`, the default branch: claude.ai (personal and organization) and Claude Code install from it. Fast-forward only, protected; only Sven moves it, at release |
-| Release | release train: `main` collects merged cards. When it is worth a release: version and CHANGELOG on `main` (by pull request), then Sven fast-forwards `production` to that commit and creates the GitHub release `vX.Y.Z` on it; the agent closes the released issues (status Done) |
-| Release extras | the agent prepares the notes with the `awk` line from the README and `gh release create vX.Y.Z --target <full 40-character merge sha> --title vX.Y.Z --notes-file notes.md`, then checks the result |
+| Release | release train: `main` collects merged cards. A release as soon as accepted cards are on `main` and users get something from them ("full means release", see WIP limit in review and release); cards without a user-facing change (e.g. an eval fixture) ride along with the next one. Version and CHANGELOG on `main` (by pull request), then Sven fast-forwards `production` to that commit and creates the GitHub release `vX.Y.Z` on it; the agent closes the released issues (status Done) |
+| Release extras | the agent prepares commands that never switch Sven's working copy (no `git checkout`, no `git pull`): `git fetch origin main && git push origin <full 40-character merge sha>:production`, `git show <sha>:CHANGELOG.md \| awk '/^## X.Y.Z/{f=1} /^## <previous>/{f=0} f' > notes.md` and `gh release create vX.Y.Z --target <sha> --title vX.Y.Z --notes-file notes.md`, then checks the result |
 | Tags | `vX.Y.Z`, with `CHANGELOG.md` and a GitHub release |
 | Agents | none; card chats instead |
 
@@ -155,5 +155,16 @@ Issues, comments, cards and scenarios in English. Code, skills, docs and commit 
 - **Spec = eval.** For a skill card the failing spec is one or more eval cases in `plugins/digital-product-factory/evals/<skill>/<case-name>/` (`case.yaml`, `prompt.md`, `graders/`, input files in `files/` placed by `place-files.sh`), in the layout `skill-creator` writes and `claude plugin eval` runs. Not in the skill's own folder: the CLI refuses an eval directory inside `skills/`, and the whole plugin under test is what users get. Run: see README, "Evals". Red = the skill text on `main` fails the graders; green = the branch's skill text passes them. The eval commit comes before the skill change and is approved first (see `story-first`).
 - **Evals before the merge.** Nothing is merged into `main` before the card's evals are green on the branch and Sven has accepted the pull request. The pull request reports the eval results (pass rate with and without the change). `production` is the second gate: nothing reaches users before Sven fast-forwards it at release.
 - **Eval pre-flight before any eval request to Sven** (from #52, Kaizen; card chat 2, 2026-12-12: 1.31 USD of green runs tested 0.14.0 because the commit was never pushed, and a case with an invalid grader dropped out silently): before asking Sven to run evals on his Mac, (1) the local branch equals the pushed branch (`git status` clean, no commits ahead of `origin`), (2) the version in `plugin.json` is the one the pull request names, (3) on exactly the pushed commit, `claude plugin eval ./plugins/digital-product-factory --trust-plugin --case '*' --runs 1 --ablation none --max-cost-usd 0 --no-publish` loads every case and stops before the first paid run (0.00 USD); any `✗ invalid case.yaml` is fixed first. Name the commit hash in the request.
+- **Sven's working copy is shared, never switch it** (from #52, Kaizen; 2026-12-12, 16:51: release commands from the control room ran `git checkout main` there while a card chat's red pilot ran in it, and two arms of the run were lost). The Dropbox checkout (`~/Dropbox/Claude/Digital Product Factory/repo`) stays on whatever Sven has there. Evals run in one git worktree per card, next to the repo so the results stay readable through the device bridge: `~/Dropbox/Claude/Digital Product Factory/worktrees/<NN>`, checked out at the pushed commit. Sven's shell function does it, so nobody has to remember:
+  ```bash
+  ev() { # ev <NN> <branch> [more eval flags]
+    local nn=$1 br=$2; shift 2
+    local repo=~/Dropbox/Claude/"Digital Product Factory"/repo wt=~/Dropbox/Claude/"Digital Product Factory"/worktrees/$nn
+    git -C "$repo" fetch -q origin "$br" || return 1
+    if [ -d "$wt" ]; then git -C "$wt" checkout -q --detach "origin/$br"; else mkdir -p "${wt%/*}" && git -C "$repo" worktree add -q --detach "$wt" "origin/$br"; fi || return 1
+    (cd "$wt" && git log -1 --format='eval on %h %s' && claude plugin eval ./plugins/digital-product-factory --scaffold --allow-tools Write "$@")
+  }
+  ```
+  An eval request to Sven names `ev <NN> <branch>` with its flags. Release commands never check out or pull (see "Release extras").
 - **Lessons from products** (e.g. PhoDoodle3000, Team-Scan) come as a pull request with `Source: <product>` in the CHANGELOG. Before the merge, check them critically: contradictions with central rules, product-specific values that belong in a product's `docs/factory.md`, and the same names everywhere.
 - **Rules for posts and threads** live only in `factory-basics`, section "Talk in the chat". Commands only name their step.
