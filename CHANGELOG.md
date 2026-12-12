@@ -2,6 +2,13 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.14.1 (2026-12-12)
+
+- **Card numbers with their topic, every time** (`factory-basics`, "Talk in the chat"): the rule now names the places where it slipped: the closing message in the chat that reports what was written ("I wrote the reply for card 8 (results without delta)") and short back-references after the topic was named once. Before sending or writing, check every number in the message.
+- **Thread replies short and for users**: two to four sentences in all, the closing question included; where nothing has changed for users yet, say what they will get once the card is live; statuses, commits and pull requests stay out, apart from at most one sentence on the next step.
+- Eval `factory-basics/thread-reply-format`: grader `03-card-with-topic` judges the reply and the answer in the chat. 0.5 with 0.14.0 (03 and 04 failed).
+- Refs #56. Source: eval pilot (card 43) and the DPF control room, bare numbers on 2026-12-09 and 2026-12-11, Sven Kräuter with Claude, 2026-12-12.
+
 ## 0.14.0 (2026-12-11)
 
 - **Design step in refinement** (`to-card`, new section "Design"): a card users see gets a design draft, approved before the spec. The draft lives on a versioned design canvas (default: a Design artifact in claude.ai; `docs/factory.md` may name another tool with versions and comments) and is made with the design skill named there. Before posting `*Design for approval*`, Claude checks the draft against the product's own sources (README, diagrams, terms) and says what it does not show (phone width, visitors without access, errors); `*Design approved*` names the version id, which is the reference for spec and acceptance. Changes after the approval become a new version; a change of meaning needs a new approval.
