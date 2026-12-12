@@ -104,7 +104,7 @@ Read by `/flow-dashboard` (card 83).
 | Renamed statuses | none |
 | Bands first | Public launch, then Team adoption, then Later; last: none (no inbox band) |
 | Headline | progress toward the band "Public launch" |
-| Cumulative flow interval | 1 hour |
+| Cumulative flow interval | 15 minutes (since 2026-12-12: hourly samples hid cards that passed a status within the hour, e.g. 3 cards in delivery at once) |
 | Unit | minutes |
 | Percentile lines | 50 and 85 % of the delivery times of done cards; left out while the history is not reliable |
 | History reliable since | 2026-12-12 15:35 Berlin time (Sven's status check; before it, statuses were often set after the work) |

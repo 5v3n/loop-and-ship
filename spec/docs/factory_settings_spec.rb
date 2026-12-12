@@ -27,7 +27,7 @@ RSpec.describe "83 - DPF flow dashboard: settings section in docs/factory.md", s
     it "finds the values agreed for the DPF dashboard" do
       aggregate_failures do
         expect(settings["Dashboard"]).to include("https://claude.ai/artifact/7F8EB4fk4ZysRCG69e2Ne2")
-        expect(settings["Cumulative flow interval"]).to eq("1 hour")
+        expect(settings["Cumulative flow interval"]).to start_with("15 minutes")
         expect(settings["Unit"]).to eq("minutes")
         expect(settings["Bands first"]).to start_with("Public launch, then Team adoption, then Later")
         expect(settings["History reliable since"]).to match(/\A(\d{4}-\d{2}-\d{2}( \d{2}:\d{2})?|start)\b/)
