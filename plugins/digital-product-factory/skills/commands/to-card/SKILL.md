@@ -1,6 +1,6 @@
 ---
 name: to-card
-description: "Use when a person asks to turn a refinement into a card: from a chat thread, meeting notes or a conversation to a story with an acceptance criterion, on the story map and in the tracker; post open questions for refinement; get the design draft for a card users see approved; or pull cards the team added in a meeting into the tracker. Also use when a person starts refining an existing card in passing, without naming the step (\"what do you think about 12?\", opinions or answers to its open questions): set In Refinement first. A mere mention (which band, a link) starts nothing. Stops before the spec."
+description: "Use when a person asks to turn a refinement into a card: from a chat thread, meeting notes or a conversation to a story with an acceptance criterion, on the story map and in the tracker; post open questions for refinement; get the design draft for a card users see approved; or pull cards the team added in a meeting into the tracker. Also use when a person starts refining an existing card in passing, without naming the step (\"what do you think about 12?\", opinions or answers to its open questions): for a card before the commitment point, set In Refinement first; a card in delivery keeps its status. A mere mention (which band, a link) starts nothing. Stops before the spec."
 ---
 
 # /to-card
@@ -24,7 +24,7 @@ Refinement means: idea, discussion, decision. This command turns its result into
 
 ## Refine an existing card
 
-A person may start refining a card that exists without naming the step: "what do you think about 12?", an opinion on it, answers to its open questions, often next to something else. That is the start of refinement, in any words.
+A person may start refining a card that exists without naming the step: "what do you think about 12?", an opinion on it, answers to its open questions, often next to something else. That is the start of refinement, in any words, **but only for a card before the commitment point**: captured, in discovery or ready for delivery (Backlog to Ready for Delivery in the detailed model; see "The team's statuses" in `story-map-status`). From the commitment point on (In Specification and every later status), the card's status stays: answer the question, and put a proposed change of what was agreed into the card's thread (a changed spec needs a new approval, see `to-spec`). Read the status before deciding.
 
 1. **Status first:** before any other change on the card (description, comment, answer), read its status and set the team's status for In Refinement (category in discovery, see `story-map-status`); a team without a discovery status keeps the card where it is and the thread reply names the step. Then answer the person.
 2. Write the answers into the card and the issue (story, acceptance criterion, origin), as in "From a thread or a conversation"; with every question answered and the definition of ready met, the card reaches Ready for Delivery. Never a delivery status: that is `to-spec`.
