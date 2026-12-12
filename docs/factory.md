@@ -92,6 +92,23 @@ GitHub's own issue statuses (public preview since 2026-11-23) know only Backlog,
 
 GitHub sets a status by itself in a few cases (new issues get Backlog; assigning someone while a linked pull request is ready for review moves an issue to In review); after such a change the label still decides. Flow metrics come from the label events of each issue (`GET /repos/{owner}/{repo}/issues/{n}/events`).
 
+## Flow dashboard
+
+Read by `/flow-dashboard` (card 83).
+
+| | |
+|---|---|
+| Dashboard | https://claude.ai/artifact/7F8EB4fk4ZysRCG69e2Ne2; seen by only the owner (Sven) |
+| Commitment point changes | none; the commitment point itself, the active statuses and discovery come from the status table under "Tracker" |
+| Renamed statuses | none |
+| Bands first | Public launch, then Team adoption, then Later; last: none (no inbox band) |
+| Headline | progress toward the band "Public launch" |
+| Cumulative flow interval | 1 hour |
+| Unit | minutes |
+| Percentile lines | 50 and 85 % of the delivery times of done cards; left out while the history is not reliable |
+| History reliable since | 2026-12-12 15:35 Berlin time (Sven's status check; before it, statuses were often set after the work) |
+| Refresh | when a person asks; without a person: card 93 (flow dashboard refreshes without a person) |
+
 ## Chat
 
 | | |
