@@ -154,8 +154,9 @@ Every chat in this project takes these steps before its first answer, on any mod
 1. Load `factory-basics` and `team-memory`.
 2. Attach this repo without cloning.
 3. Read this file from `main`, and the team memory as "Team memory" above says.
-4. Before answering on a card, read its issue and its thread.
-5. Clone only to change files in the repo.
+4. Answer in the chat language that "Language" above names, from the first answer on.
+5. Before answering on a card, read its issue and its thread.
+6. Clone only to change files in the repo.
 
 ## Project rules
 
