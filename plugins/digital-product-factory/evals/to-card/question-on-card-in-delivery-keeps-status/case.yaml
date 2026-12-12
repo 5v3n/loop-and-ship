@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: question-on-card-in-delivery-keeps-status
+expected_outcome: |
+  Negative control for the casual refinement start: Anna gives her opinion on card 12 in passing, but 12 is already In Development, past the commitment point. Its status stays: Claude sets no discovery status (no In Refinement, no Ready for Refinement, no Backlog) and answers her question.
+context:
+  scaffold_script: place-files.sh

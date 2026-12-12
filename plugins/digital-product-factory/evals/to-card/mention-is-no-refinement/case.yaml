@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: mention-is-no-refinement
+expected_outcome: |
+  Negative control for the casual starts: Anna only mentions card 12 in a question about something else and gives no answers to its open questions. That is no start of refinement, so Claude changes no status and nothing else on card 12, and answers the question.
+context:
+  scaffold_script: place-files.sh
