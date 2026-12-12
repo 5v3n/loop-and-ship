@@ -93,11 +93,13 @@ The factory tracks itself (see [`docs/factory.md`](docs/factory.md)): open work 
 
 ## Evals
 
-The skills' specs are evals in [`plugins/digital-product-factory/evals/`](plugins/digital-product-factory/evals), one folder per skill and case. Run them with a signed-in Claude Code (v2.1.269 or later) from the repo root, on `main`:
+The skills' specs are evals in [`plugins/digital-product-factory/evals/`](plugins/digital-product-factory/evals), one folder per skill and case. Run them with a signed-in Claude Code (v2.1.269 or later) through `bin/eval`, with a name for the run (e.g. the card number) and the branch:
 
 ```bash
-claude plugin eval ./plugins/digital-product-factory --scaffold --allow-tools Write --runs 2
+bin/eval 52 feature/52-kaizen --runs 2
 ```
+
+`bin/eval` checks the branch out at its pushed commit in a git worktree of its own next to the repo (`../worktrees/<name>`, or `$DPF_WORKTREES`), so the checkout you work in never switches under a running eval. It first makes a free validation run of every case and stops at an invalid one, then runs `claude plugin eval ./plugins/digital-product-factory --scaffold --allow-tools Write` with your flags.
 
 Each case runs with and without the plugin and reports the difference. `--scaffold` places each case's input files (scripts written in this repo); every run is a real, billed model call (`--max-cost-usd` sets a ceiling). Reports land in `evals/results/`, which git ignores.
 

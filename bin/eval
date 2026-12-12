@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# bin/eval <card> <branch> [more `claude plugin eval` flags]
+#
+# Runs the plugin's evals for a card in a git worktree of its own, at the
+# commit pushed to <branch>, never in the checkout you work in. Worktrees live
+# next to the repo in ../worktrees/<card> (or in $DPF_WORKTREES/<card>).
+# First a free validation run loads every case and stops before the first paid
+# run; an invalid case stops everything. Then the paid run, with your flags.
+#
+# Example: bin/eval 52 feature/52-kaizen --runs 3 --ablation none
+set -euo pipefail
+
+if [ $# -lt 2 ]; then
+  echo "usage: bin/eval <card> <branch> [claude plugin eval flags]" >&2
+  echo "e.g.   bin/eval 52 feature/52-kaizen --runs 1" >&2
+  exit 2
+fi
+card=$1 branch=$2
+shift 2
+
+root=$(git -C "$(dirname "$0")/.." rev-parse --show-toplevel)
+base=${DPF_WORKTREES:-$(dirname "$root")/worktrees}
+worktree=$base/$card
+plugin=./plugins/digital-product-factory
+
+git -C "$root" fetch -q origin "$branch"
+sha=$(git -C "$root" rev-parse "origin/$branch")
+
+if [ -d "$worktree" ]; then
+  git -C "$worktree" checkout -q --detach "$sha"
+else
+  mkdir -p "$base"
+  git -C "$root" worktree add -q --detach "$worktree" "$sha"
+fi
+cd "$worktree"
+
+version=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$plugin/.claude-plugin/plugin.json")
+echo "eval for card $card: $branch at ${sha:0:7}, plugin $version, in $worktree"
+
+# Pre-flight: free, loads and validates every case.
+preflight=$(claude plugin eval "$plugin" --trust-plugin --case '*' --runs 1 --ablation none --max-cost-usd 0 --no-publish 2>&1 || true)
+if grep -q "invalid case.yaml" <<<"$preflight"; then
+  grep "invalid case.yaml" <<<"$preflight" >&2
+  echo "stopped before the paid run: fix the invalid case first" >&2
+  exit 1
+fi
+
+claude plugin eval "$plugin" --scaffold --allow-tools Write "$@"
