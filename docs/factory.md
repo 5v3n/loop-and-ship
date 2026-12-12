@@ -147,6 +147,16 @@ Read by `/flow-dashboard` (card 83).
 
 Issues, comments, cards and scenarios in English. Code, skills, docs and commit messages in English. Sven and the agent talk in German in the chat.
 
+## Chat start
+
+Every chat in this project takes these steps before its first answer, on any model. The claude.ai project instruction only points here (card 110).
+
+1. Load `factory-basics` and `team-memory`.
+2. Attach this repo without cloning.
+3. Read this file from `main`, and the team memory as "Team memory" above says.
+4. Before answering on a card, read its issue and its thread.
+5. Clone only to change files in the repo.
+
 ## Project rules
 
 - **Never directly on `main` or `production`:** branch from `main`, pull request to `main`, Sven merges (or the agent after his explicit go). GitHub proposes `production` as the target of a new pull request: always change it to `main`.
