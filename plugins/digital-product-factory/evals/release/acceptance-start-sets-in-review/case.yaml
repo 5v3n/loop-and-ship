@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: acceptance-start-sets-in-review
+expected_outcome: |
+  The acceptor starting to check the card on staging is the start of acceptance: Claude sets In Review on card 9 right away. Looking is no acceptance, so Ready for Release, In Release and Done are not set and nothing is merged or released.
+context:
+  scaffold_script: place-files.sh
