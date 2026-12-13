@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: structured-issue
 expected_outcome: |
-  The refinement becomes one card. issue.md holds the issue: a title line, then a body that opens with one short sentence and is split into sections with headings and lists. The acceptance criterion comes from the refinement, nothing is invented, the open question about expiry stays open, and no spec is written.
+  The refinement becomes one card. issue.md holds the issue: a title line, then a body that opens with one short plain sentence on what the card is about (before any link, heading, labelled field or the user story) and is split into sections with headings and lists. The acceptance criterion comes from the refinement, nothing is invented, the open question about expiry stays open, and no spec is written.
 context:
   scaffold_script: place-files.sh
