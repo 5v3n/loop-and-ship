@@ -14,7 +14,11 @@ Refinement means: idea, discussion, decision. This command turns its result into
 1. **Read the source** the person points to (thread, notes, this conversation). Write a user story and an acceptance criterion from what is there. Invent nothing. If something is unclear, it becomes a question, not an assumption. If the whole thing is an untested assumption rather than a clear need, make the card pink (open question).
 2. **Number:** follow the rule in `docs/factory.md` (e.g. create the tracker issue first and use its number, or take the next number from a counter card and count it up in the same step). Numbers are never reused.
 3. **Card** on the story map, in the frame from the settings: title `NN - Short title`, description with story, acceptance criterion, origin (where it came from and who said it) and the link to the issue. Band, column and height as discussed (the height is its place in the order of work, see `story-map-status`); without a band, the band for ideas/inbox. If the refinement left the priority open, ask where it goes. Grey, or pink for an open question.
-4. **Issue** in the tracker, mirrored as in `story-map-status`: same title, short description with the link back to the card, band → milestone, labels. Status, by status category (see "The team's statuses" in `story-map-status`; detailed model in brackets):
+4. **Issue** in the tracker, mirrored as in `story-map-status`: same title, band → milestone, labels. The body is laid out so it can be scanned like a thread reply:
+   - **First line: one short plain sentence on what the card is about** (e.g. "Members can pause their subscription for up to three months."). Not a link, not a heading, not a labelled field such as `**Story:**`, not the user story and not a sender line: those come after it.
+   - Then sections with headings or bold labels: story, acceptance criterion, open questions (if any), origin, and the link back to the card on the map.
+
+   Status, by status category (see "The team's statuses" in `story-map-status`; detailed model in brackets):
    - captured (Backlog): nothing more yet.
    - in discovery (Ready for Refinement): open questions, or picked for clarification; a team without a discovery status keeps the card in its first status.
    - ready for delivery, the input queue (Ready for Delivery): definition of ready met (story, acceptance criterion, questions answered or consciously parked, band and column set, priority settled; for a card users see, an approved design version when `docs/factory.md` has a section "Design", see below).
