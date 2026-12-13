@@ -2,6 +2,12 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.18.0 (unreleased)
+
+- **Issue bodies open with one plain sentence** (`to-card`): the first line of a new issue says in one short sentence what the card is about; links, headings, labelled fields such as `**Story:**`, the user story and a sender line come after it. Then the sections: story, acceptance criterion, open questions, origin, link to the card. Before, half of the newest issues opened with the link to the map, and the eval run on 0.14.1 failed once for that reason.
+- Eval `to-card/structured-issue`: new grader `06-opens-with-one-sentence`; `01-structured-body` checks the sections only. 0 of 3 with 0.16.0, with and without the plugin (first lines: map link twice, `**Story:**` once; without the plugin the sender line).
+- Refs #59. Source: eval runs 2026-12-09 and 2026-12-12, card chat 59, Sven Kräuter with Claude, 2026-12-13.
+
 ## 0.17.0 (2026-12-13)
 
 - **`setup-factory` checks write access first.** Before any question, reading or writing, the command checks that the session can write to the product repo. Without write access it gives exactly the link https://github.com/apps/claude/installations/new with three steps (choose the account, "Only select repositories", install), says the setup goes on once access is granted, and creates nothing meanwhile (no `docs/factory.md`, no `CLAUDE.md`, no branch or pull request). If the session cannot check, it says so and asks.
