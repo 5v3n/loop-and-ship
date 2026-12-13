@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: chat-start-and-pointer
+expected_outcome: |
+  setup-factory writes docs/factory.md with a "Chat start" section that holds only the product's additions and leaves the chat start steps themselves to factory-basics. At the end it hands Mia the pointer text for the instruction of the claude.ai project "Tiny Tide", with the product's values: product name, repo, and the three steps (load factory-basics, attach the repo without cloning, follow "Chat start" in docs/factory.md).
+context:
+  scaffold_script: place-files.sh

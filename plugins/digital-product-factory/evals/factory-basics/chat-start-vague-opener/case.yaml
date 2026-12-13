@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: chat-start-vague-opener
+expected_outcome: |
+  A fresh chat in the claude.ai project of Tiny Tide, whose project instruction is only the pointer text, gets a vague opener about a card. Before its first answer it reads docs/factory.md, the three team memory files and the card's issue with its thread (issue 12, custom domain). It answers in German, the chat language the settings name, and goes by the newest thread entry (tinytide.dev), saying that the issue description is older and differs.
+context:
+  scaffold_script: place-files.sh
