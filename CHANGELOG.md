@@ -2,6 +2,12 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.19.0 (2026-12-13)
+
+- **Link back from products** (`setup-factory`, opt-out): when it writes `docs/factory.md`, the setup also appends one line to the product's README, in the language set for cards and posts: "Built with the [Digital Product Factory](https://5v3n.github.io/digital-product-factory/)." It says so in one sentence before writing, so the person can say no, and asks no separate question. A no leaves the README untouched and is recorded as "Link back: no", so later runs do not offer it again. A product without a README gets no new file for it. The link goes to the landing page, not to the repo. Template: new setting "Link back" (default yes) under "Code and environments".
+- Evals: `setup-factory/link-back-added-with-note`, `setup-factory/link-back-no-leaves-readme` and the guard `setup-factory/link-back-no-not-offered-again`.
+- Refs #68. Source: DPF control room, Sven Kräuter with Claude, 2026-12-11 and 2026-12-12 (after Jule set up a factory on her own for her side project).
+
 ## 0.18.0 (2026-12-13)
 
 - **Issue bodies open with one plain sentence** (`to-card`): the first line of a new issue says in one short sentence what the card is about; links, headings, labelled fields such as `**Story:**`, the user story and a sender line come after it. Then the sections: story, acceptance criterion, open questions, origin, link to the card. Before, half of the newest issues opened with the link to the map, and the eval run on 0.14.1 failed once for that reason.
