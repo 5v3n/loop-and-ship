@@ -1,6 +1,6 @@
 ---
 name: setup-factory
-description: "Use when a person asks to set up a product (repo) for the digital product factory, or to change its settings: ask for people and roles, story map, tracker, chat, environments and language, check what the connected tools can see, and write docs/factory.md plus a pointer in CLAUDE.md. Run once per product repo, and again when something changes."
+description: "Use when a person asks to set up a product (repo) for the digital product factory, or to change its settings: check write access to the repo first (without it, give the GitHub app install link and stop), ask for people and roles, story map, tracker, chat, environments and language, check what the connected tools can see, and write docs/factory.md plus a pointer in CLAUDE.md. Run once per product repo, and again when something changes."
 ---
 
 # /setup-factory
@@ -8,6 +8,16 @@ description: "Use when a person asks to set up a product (repo) for the digital 
 Command: runs only when a person asks for it (see `factory-basics`).
 
 Every other factory skill reads `docs/factory.md` in the product repo for names, URLs and rules. This command writes it. The skills stay generic; everything about one product lives in that file.
+
+## First: write access
+
+Before anything else, before questions, reading or writing, check that this session can **write** to the product repo (e.g. `gh api repos/<owner>/<repo> --jq .permissions.push`, or a `git push --dry-run` of a new branch). Reading is not enough: the setup ends in a branch and a pull request.
+
+- **Write access:** go on.
+- **No write access** (push false, 403, "Permission denied", "Resource not accessible by integration"): stop and give the person exactly this link, nothing else for granting access (no GitHub Marketplace, no organization or repository settings):
+  https://github.com/apps/claude/installations/new
+  with the steps: 1. choose the account or organization that owns the repo; 2. choose "Only select repositories" and pick the repo; 3. install. Then say that the setup goes on once access is granted, and wait. Create nothing meanwhile: no `docs/factory.md`, no `CLAUDE.md`, no branch, commit or pull request, also not as a draft "for later". Answers the person already gave are kept for when access is there.
+- **Cannot check** (e.g. no shell and no GitHub tool in this session): say so and ask the person to confirm write access, or give the link above.
 
 ## Before asking
 

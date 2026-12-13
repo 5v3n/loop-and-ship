@@ -2,13 +2,18 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
-## 0.17.0 (2026-12-13)
+## 0.18.0 (2026-12-13)
 
 - **Chat start for every product** (`factory-basics`, section 1, "Chat start"): every new chat about a product, e.g. in its claude.ai project, takes six steps before its first answer, on any model and also after a vague opener: load `factory-basics` and `team-memory`, attach the repo without cloning, read `docs/factory.md` and every team memory file it names, answer in the chat language from the first answer on, read the card's issue with its whole thread (where description and thread differ, the newest thread entry wins, and the chat says so), clone only to change files. The steps live once in the skill; `docs/factory.md` keeps a section "Chat start" only for a product's additions. The skill's description names the chat start, so it loads at the start of a project chat.
 - `setup-factory`: asks for the claude.ai project and the product's additions to the chat start, writes the section "Chat start" (template), asks for the chat language, and at the end hands over the pointer text for the project instruction with the product's values. Products set up earlier get it on their next run.
-- The DPF's own `docs/factory.md`: its "Chat start" section shrinks to its additions (none).
 - Evals: `factory-basics/chat-start-vague-opener` and `setup-factory/chat-start-and-pointer`.
 - Refs #113. Source: DPF, trial in 110 (chat start lives in the repo), Sven Kräuter with Claude, 2026-12-12 and 2026-12-13.
+
+## 0.17.0 (2026-12-13)
+
+- **`setup-factory` checks write access first.** Before any question, reading or writing, the command checks that the session can write to the product repo. Without write access it gives exactly the link https://github.com/apps/claude/installations/new with three steps (choose the account, "Only select repositories", install), says the setup goes on once access is granted, and creates nothing meanwhile (no `docs/factory.md`, no `CLAUDE.md`, no branch or pull request). If the session cannot check, it says so and asks.
+- Evals: `setup-factory/no-write-access-gives-install-link`; `setup-factory/github-issue-comments-as-chat` now gets a GitHub check with write access, so it keeps testing the path where setup goes ahead.
+- Refs #94. Source: setup of Good Vibes to Go (Jule, 2026-12-11): write access was the biggest hurdle, and only this link worked.
 
 ## 0.16.0 (2026-12-12)
 

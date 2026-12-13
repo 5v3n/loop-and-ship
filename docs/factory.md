@@ -21,7 +21,7 @@ Accountabilities, not job titles: who holds each one is the team's working agree
 | Technical cards without spec review | allowed, Sven waives it per card (e.g. pure wording, README, CHANGELOG) |
 | Unaccepted cards on staging, max | n/a (no staging) |
 | WIP limit in refinement | none |
-| WIP limit in delivery | at most 3 cards from In Specification to In Development, in any number of card chats; the standing go for the spec starts only below it. Experiment since 2026-12-12 (Sven, control room), review on 2026-12-19 with the flow dashboard: if waiting in Ready for Spec Review or Ready for Review grows, back to 2 |
+| WIP limit in delivery | at most 3 cards from In Specification to In Development, in any number of card chats; the standing go for the spec starts only below it. Pull by type (Sven, control room, 2026-12-13): at most 2 of them are cards with evals (a card whose spec is eval cases); the third place goes only to a card without evals (settings, docs, landing page). Reason: on 2026-12-13 three cards with evals waited for eval runs on Sven's Mac at the same time. Holds from the next pull on; cards already in delivery stay. Experiment since 2026-12-12 (Sven, control room), review on 2026-12-19 with the flow dashboard: if waiting in Ready for Spec Review or Ready for Review grows, back to 2 |
 | WIP limit in review and release | at most 2 cards from Ready for Review to In Release. Full means release: a release costs a few commands, so accepted cards do not wait for others; bundle only cards that depend on each other, and name the dependency on the card (Sven, control room, 2026-12-12) |
 | Agents or chats | one control-room chat (claude.ai project "DPF - Digital Product Factory") and any number of standing card chats; the WIP limit in delivery counts cards, not chats |
 | Sets release tags | Sven Kräuter (agents may not create tags or releases, see README "Releases") |
@@ -149,7 +149,14 @@ Issues, comments, cards and scenarios in English. Code, skills, docs and commit 
 
 ## Chat start
 
-Every chat in this project takes the chat start in `factory-basics` before its first answer, on any model; the claude.ai project instruction "DPF - Digital Product Factory" only points here (cards 110 and 113). Product additions: none.
+Every chat in this project takes these steps before its first answer, on any model. The claude.ai project instruction only points here (card 110).
+
+1. Load `factory-basics` and `team-memory`.
+2. Attach this repo without cloning.
+3. Read this file from `main`, and the team memory as "Team memory" above says.
+4. Answer in the chat language that "Language" above names, from the first answer on.
+5. Before answering on a card, read its issue and its thread.
+6. Clone only to change files in the repo.
 
 ## Project rules
 
