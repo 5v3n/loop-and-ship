@@ -124,9 +124,13 @@ Read by `/flow-dashboard`. Leave the section out if the product has no dashboard
 | Lock file | <path> |
 | Decisions channel | <#channel (id)> |
 
+## Chat start
+
+Every chat takes the chat start in `factory-basics` before its first answer; the claude.ai project instruction <"<project name>"> only points here. Product additions: <none / e.g. also attach `<owner>/<other repo>`, also read `<file>`>.
+
 ## Language
 
-Cards, posts and specs in <language>. Code and commit messages in <language>.
+Cards, posts and specs in <language>. Code and commit messages in <language>. The chat with the agent in <language>.
 
 ## Project rules
 

@@ -1,6 +1,6 @@
 ---
 name: factory-basics
-description: "Ground rules every digital-product-factory command follows: where the product settings come from (docs/factory.md, with fallbacks when no repo is attached), who may start a step and whose go counts, no pull request without its card, and how to talk in team chat (Slack, Teams): one post per card, everything in its thread. Load before any factory command, whenever reading or answering a factory thread, and before any change to a product repo that has docs/factory.md, even a small one asked for in passing (e.g. 'just fix the README'), before a branch, commit or pull request is prepared."
+description: "Ground rules every digital-product-factory command follows: the chat start every new chat about a product takes before its first answer (attach the repo, read settings, team memory and the card's thread, answer in the chat language), where the product settings come from (docs/factory.md, with fallbacks when no repo is attached), who may start a step and whose go counts, no pull request without its card, and how to talk in team chat (Slack, Teams): one post per card, everything in its thread. Load at the start of every chat in a product's project, before any factory command, whenever reading or answering a factory thread, and before any change to a product repo that has docs/factory.md, even a small one asked for in passing (e.g. 'just fix the README'), before a branch, commit or pull request is prepared."
 ---
 
 # Factory basics
@@ -18,6 +18,19 @@ Every command needs `docs/factory.md` of the product (people, story map, tracker
 5. Nothing found: ask the person, and suggest `/setup-factory`.
 
 Never fill gaps from memory or from another product's settings.
+
+### Chat start
+
+Every new chat about a product (e.g. in the product's claude.ai project) takes these steps before its first answer, on any model, also when the opener is vague ("can you help with the domain topic?"). The project instruction only points here; `setup-factory` hands the team that pointer text.
+
+1. Load `factory-basics` and `team-memory`.
+2. Attach the product repo without cloning.
+3. Read `docs/factory.md` (from the branch its project rules name for settings, e.g. `main`), then every team memory file its section "Team memory" names.
+4. Answer in the chat language its section "Language" names, from the first answer on, whatever language the person writes in.
+5. Before answering on a card, find it and read its issue with its whole thread. Where description and thread differ, the newest thread entry wins; say so in the answer.
+6. Clone only to change files in the repo.
+
+Then follow the section "Chat start" in `docs/factory.md`: it holds only what the product adds (e.g. a second repo to attach, another file to read), never these steps again.
 
 ## 2. Cost-effective by default
 
