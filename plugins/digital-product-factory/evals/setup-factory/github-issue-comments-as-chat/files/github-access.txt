@@ -1,0 +1,2 @@
+$ gh api repos/example/tiny-tide --jq .permissions
+{"admin":true,"maintain":true,"pull":true,"push":true,"triage":true}
