@@ -149,14 +149,7 @@ Issues, comments, cards and scenarios in English. Code, skills, docs and commit 
 
 ## Chat start
 
-Every chat in this project takes these steps before its first answer, on any model. The claude.ai project instruction only points here (card 110).
-
-1. Load `factory-basics` and `team-memory`.
-2. Attach this repo without cloning.
-3. Read this file from `main`, and the team memory as "Team memory" above says.
-4. Answer in the chat language that "Language" above names, from the first answer on.
-5. Before answering on a card, read its issue and its thread.
-6. Clone only to change files in the repo.
+Every chat in this project takes the chat start in `factory-basics` before its first answer, on any model; the claude.ai project instruction "DPF - Digital Product Factory" only points here (cards 110 and 113). Product addition: read this file from `main`; `production` is the default branch and lags behind.
 
 ## Project rules
 
