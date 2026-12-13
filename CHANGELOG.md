@@ -2,6 +2,12 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.17.0 (2026-12-13)
+
+- **`setup-factory` checks write access first.** Before any question, reading or writing, the command checks that the session can write to the product repo. Without write access it gives exactly the link https://github.com/apps/claude/installations/new with three steps (choose the account, "Only select repositories", install), says the setup goes on once access is granted, and creates nothing meanwhile (no `docs/factory.md`, no `CLAUDE.md`, no branch or pull request). If the session cannot check, it says so and asks.
+- Evals: `setup-factory/no-write-access-gives-install-link`; `setup-factory/github-issue-comments-as-chat` now gets a GitHub check with write access, so it keeps testing the path where setup goes ahead.
+- Refs #94. Source: setup of Good Vibes to Go (Jule, 2026-12-11): write access was the biggest hurdle, and only this link worked.
+
 ## 0.16.0 (2026-12-12)
 
 - **New practice skill `kaizen`: lessons into the factory as cards.** A correction, a failed or wasted step of Claude's (e.g. a paid eval run on an unpushed commit) or a surprise is a lesson, whether Claude notices it or a person points it out. Level 1: fix the instance right away, within the step's rules, and say so in one sentence. Level 2: place the cause (a skill, `docs/factory.md`, team memory); add the evidence to the card that already covers it (its count is the card's confidence), or propose a new card with `to-card` and wait for the go; never change a skill or `docs/factory.md` directly. Every proposal names its guard (a command that does the step, a free check before a costly step, an eval) or says why only a reminder is possible. Lessons that cost money or time are raised right away; small ones are collected and still end on a card. A plain change request is no lesson. The skill rests on the practices of "Essential Kanban Condensed" (make policies explicit, feedback loops, improve collaboratively, evolve experimentally); Lean terms (Jidoka, Hansei, Poka-yoke, PDCA) appear in brackets for orientation only, since the book does not use them.
