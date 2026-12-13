@@ -28,8 +28,9 @@ Ask in small batches, at most four questions at a time, with your best guess as 
 5. **Design:** where design drafts live, with versions and comments (default: a Design artifact in claude.ai; or e.g. Figma), and the design skill for the look (e.g. `frontend-design`), if any. A team that wants no design step leaves the section out.
 6. **Code and environments:** stack skills, staging and production branches and URLs, hosting service IDs, merge style, tag format, agents.
 7. **Team memory:** where the shared memory files live (a shared claude.ai project folder or a folder in the repo), their names, the lock file, the channel for team decisions.
-8. **Language** for cards, posts and specs, and for code and commits.
-9. **Flow dashboard** (optional): whether the team wants one; if yes, the values of the section "Flow dashboard" in the template (bands first, unit, percentile lines, history reliable since; the commitment point and the active statuses come from the status table). `/flow-dashboard` builds it.
+8. **Language** for cards, posts and specs, for code and commits, and for the chat with the agent.
+9. **Chat start:** whether the team works from a claude.ai project (its name), and what the product adds to the chat start in `factory-basics` (e.g. a second repo to attach, another file to read; default: nothing). The steps themselves are never copied into the file.
+10. **Flow dashboard** (optional): whether the team wants one; if yes, the values of the section "Flow dashboard" in the template (bands first, unit, percentile lines, history reliable since; the commitment point and the active statuses come from the status table). `/flow-dashboard` builds it.
 
 ## Check
 
@@ -51,4 +52,17 @@ Use the connectors to confirm what the answers claim, and report gaps instead of
 
 ## Finish
 
-Tell the person in a few lines: what was written, which checks failed or were skipped, and what they must do by hand (e.g. create tracker statuses). Then point to the next step: `/to-card` for the first card.
+Tell the person in a few lines: what was written, which checks failed or were skipped, and what they must do by hand (e.g. create tracker statuses).
+
+Then hand over the pointer text for the instruction of the team's claude.ai project (also when no project was named, for later), with the product's values filled in and no placeholders, ready to paste:
+
+```markdown
+This project develops <product> (repo `<owner>/<repo>`). Before the first answer:
+- load the skill `digital-product-factory:factory-basics`
+- attach the repo (without cloning)
+- follow the section "Chat start" in docs/factory.md (branch <branch with the settings>).
+
+All other rules are there and in the skills.
+```
+
+Products set up before get it on their next run. Then point to the next step: `/to-card` for the first card.

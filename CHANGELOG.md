@@ -2,6 +2,14 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.17.0 (2026-12-13)
+
+- **Chat start for every product** (`factory-basics`, section 1, "Chat start"): every new chat about a product, e.g. in its claude.ai project, takes six steps before its first answer, on any model and also after a vague opener: load `factory-basics` and `team-memory`, attach the repo without cloning, read `docs/factory.md` and every team memory file it names, answer in the chat language from the first answer on, read the card's issue with its whole thread (where description and thread differ, the newest thread entry wins, and the chat says so), clone only to change files. The steps live once in the skill; `docs/factory.md` keeps a section "Chat start" only for a product's additions. The skill's description names the chat start, so it loads at the start of a project chat.
+- `setup-factory`: asks for the claude.ai project and the product's additions to the chat start, writes the section "Chat start" (template), asks for the chat language, and at the end hands over the pointer text for the project instruction with the product's values. Products set up earlier get it on their next run.
+- The DPF's own `docs/factory.md`: its "Chat start" section shrinks to its additions (none).
+- Evals: `factory-basics/chat-start-vague-opener` and `setup-factory/chat-start-and-pointer`.
+- Refs #113. Source: DPF, trial in 110 (chat start lives in the repo), Sven Kräuter with Claude, 2026-12-12 and 2026-12-13.
+
 ## 0.16.0 (2026-12-12)
 
 - **New practice skill `kaizen`: lessons into the factory as cards.** A correction, a failed or wasted step of Claude's (e.g. a paid eval run on an unpushed commit) or a surprise is a lesson, whether Claude notices it or a person points it out. Level 1: fix the instance right away, within the step's rules, and say so in one sentence. Level 2: place the cause (a skill, `docs/factory.md`, team memory); add the evidence to the card that already covers it (its count is the card's confidence), or propose a new card with `to-card` and wait for the go; never change a skill or `docs/factory.md` directly. Every proposal names its guard (a command that does the step, a free check before a costly step, an eval) or says why only a reminder is possible. Lessons that cost money or time are raised right away; small ones are collected and still end on a card. A plain change request is no lesson. The skill rests on the practices of "Essential Kanban Condensed" (make policies explicit, feedback loops, improve collaboratively, evolve experimentally); Lean terms (Jidoka, Hansei, Poka-yoke, PDCA) appear in brackets for orientation only, since the book does not use them.
