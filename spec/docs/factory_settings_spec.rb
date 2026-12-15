@@ -2,7 +2,7 @@
 # The section must have every row the setup-factory template has, with the
 # values agreed for the DPF dashboard.
 FACTORY_MD = File.join(ROOT, "docs/factory.md")
-FACTORY_TEMPLATE = File.join(ROOT, "plugins/digital-product-factory/skills/commands/setup-factory/factory-template.md")
+FACTORY_TEMPLATE = File.join(ROOT, "plugins/loop-and-ship/skills/commands/setup/factory-template.md")
 
 # Rows of the two-column table in the section "## <heading>", as { label => value }.
 def settings_rows(file, heading)
