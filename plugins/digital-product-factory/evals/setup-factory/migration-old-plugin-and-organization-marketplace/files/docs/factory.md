@@ -76,6 +76,15 @@ Address line in posts: `(Mia)`. Agent messages start with `[Claude via Mia]`.
 | Tags | `vX.Y.Z` |
 | Link back | no (Mia, 2026-12-01: no line about the factory in the README) |
 
+## Team memory
+
+| | |
+|---|---|
+| Location | `docs/memory/` in this repo |
+| Files | `context.md`, `decisions.md`, `open-questions.md` |
+| Lock file | none: git |
+| Decisions channel | pinned issue "Team decisions" |
+
 ## Language
 
 Issues, comments and cards in English. Mia and the agent talk in English in the chat.
