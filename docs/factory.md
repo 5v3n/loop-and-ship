@@ -55,7 +55,7 @@ Address line in posts: `(Sven)`. Agent messages start with `[Claude via Sven]`.
 | | |
 |---|---|
 | Tool | GitHub Issues in this repo |
-| Team / project | `5v3n/digital-product-factory`; slices as milestones |
+| Team / project | `5v3n/loop-and-ship`; slices as milestones |
 | Issue key in commits | `Refs #NN` in commits and pull requests. `Closes #NN` only fires on the default branch (`production`), so the released issues are closed at release |
 | Labels | non-functional: "non-functional"; open question: "question"; bug: "bug" |
 | Statuses | as labels `status: <Status>`, exactly one per open issue (they lead); GitHub's own issue status mirrors them coarsely (table below). The agent sets both via the REST API |
@@ -123,7 +123,7 @@ Read by `/flow-dashboard` (card 83).
 
 | | |
 |---|---|
-| Repo | `5v3n/digital-product-factory` |
+| Repo | `5v3n/loop-and-ship` |
 | Stack skills | `skill-creator` for evals: skills are Markdown, their specs are evals (see Project rules) |
 | Branch per card | `feature/NN-short-name` (or `docs/`, `fix/`) from `main` |
 | Merge style | merge commit |
@@ -154,7 +154,7 @@ Every chat in this project takes the chat start in `factory-basics` before its f
 ## Project rules
 
 - **Never directly on `main` or `production`:** branch from `main`, pull request to `main`, Sven merges (or the agent after his explicit go). GitHub proposes `production` as the target of a new pull request: always change it to `main`.
-- **Settings from `main`:** `production` is the default branch, so a fresh clone and the GitHub API without `ref` give the released state. Read `docs/factory.md` and the team memory's sources from `main` (e.g. `gh api repos/5v3n/digital-product-factory/contents/docs/factory.md?ref=main`).
+- **Settings from `main`:** `production` is the default branch, so a fresh clone and the GitHub API without `ref` give the released state. Read `docs/factory.md` and the team memory's sources from `main` (e.g. `gh api repos/5v3n/loop-and-ship/contents/docs/factory.md?ref=main`).
 - **Every skill change** raises the version in `plugins/digital-product-factory/.claude-plugin/plugin.json` (patch for wording, minor for new behaviour, major for breaking renames) and adds a section to `CHANGELOG.md` in the same pull request.
 - **Spec = eval.** For a skill card the failing spec is one or more eval cases in `plugins/digital-product-factory/evals/<skill>/<case-name>/` (`case.yaml`, `prompt.md`, `graders/`, input files in `files/` placed by `place-files.sh`), in the layout `skill-creator` writes and `claude plugin eval` runs. Not in the skill's own folder: the CLI refuses an eval directory inside `skills/`, and the whole plugin under test is what users get. Run: see README, "Evals". Red = the skill text on `main` fails the graders; green = the branch's skill text passes them. The eval commit comes before the skill change and is approved first (see `story-first`).
 - **Evals before the merge.** Nothing is merged into `main` before the card's evals are green on the branch and Sven has accepted the pull request. The pull request reports the eval results (pass rate with and without the change). `production` is the second gate: nothing reaches users before Sven fast-forwards it at release.
