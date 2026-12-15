@@ -14,7 +14,7 @@ RSpec.describe "76 - Landing page: imprint and privacy notice", story: "76" do
       expect(page).to have_text("Sven Kräuter")
       expect(page).to have_text("Mariendorfer Weg 35")
       expect(page).to have_text("12051 Berlin")
-      expect(page).to have_link("sven@making.io", href: "mailto:sven@making.io")
+      expect(page).to have_link("hello@loopandship.com", href: "mailto:hello@loopandship.com")
       expect(page).to have_text("DE282642279")
       expect(page).to have_css("h2", exact_text: "Impressum")
     end
@@ -25,7 +25,7 @@ RSpec.describe "76 - Landing page: imprint and privacy notice", story: "76" do
       visit "/privacy.html"
       expect(page).to have_css("h1", exact_text: "Privacy")
       expect(page).to have_text("GitHub Pages")
-      expect(page).to have_link("sven@making.io", href: "mailto:sven@making.io")
+      expect(page).to have_link("hello@loopandship.com", href: "mailto:hello@loopandship.com")
     end
   end
 

@@ -1,11 +1,14 @@
 # Card 137: the factory's repo, landing page and README carry the name Loop and Ship.
 # The rename of the repository itself and GitHub's redirects are checked by hand
 # at acceptance; these specs guard what the repo controls.
+require "cgi"
+
 NEW_NAME = "Loop and Ship"
 OLD_NAME = "Digital Product Factory"
 NEW_REPO_URL = "https://github.com/5v3n/loop-and-ship"
 OLD_REPO_URL = %r{https://github\.com/5v3n/digital-product-factory(?![\w-])}
 OLD_PAGES_URL = "5v3n.github.io/digital-product-factory"
+CONTACT = "hello@loopandship.com"
 PAGES = { "landing page" => "/", "legal notice" => "/legal.html", "privacy page" => "/privacy.html" }.freeze
 
 # Every mention of the old name in a text, and how many are not "formerly Digital Product Factory".
@@ -22,9 +25,21 @@ RSpec.describe "137 - Rename repo, landing page and README to Loop and Ship", st
         aggregate_failures do
           expect(page.title).to include(NEW_NAME)
           expect(page).to have_css(".brand", exact_text: NEW_NAME)
-          total, bare = old_name_mentions("#{page.title} #{page.text}")
+          # hrefs decoded (mailto subject and body included): the name hides URL-encoded there
+          hrefs = all("a[href]").map { |a| CGI.unescape(a[:href].to_s) }.join(" ")
+          total, bare = old_name_mentions("#{page.title} #{page.text} #{hrefs}")
           expect(total).to be <= 1
           expect(bare).to eq(0)
+        end
+      end
+
+      it "the #{name} names #{CONTACT} as the only contact address" do
+        visit path
+        mails = all("a[href^='mailto:']").map { |a| a[:href][/\Amailto:([^?]+)/, 1] }
+        aggregate_failures do
+          expect(mails).not_to be_empty
+          expect(mails).to all(eq(CONTACT))
+          expect(page.html).not_to include("sven@making.io")
         end
       end
     end
