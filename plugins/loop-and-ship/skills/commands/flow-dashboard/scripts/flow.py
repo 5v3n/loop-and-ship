@@ -6,7 +6,7 @@
 #               "title": "...", "history": [["<status>", "<started at, ISO>"], ...]}}}
 #               Issues with only one entry may be written from their creation time
 #               (e.g. cards still in Backlog), so not every issue needs its own history call.
-# flow-config.json  settings from the product's docs/factory.md: the status table under "Tracker"
+# flow-config.json  settings from the product's docs/loop-and-ship.md: the status table under "Tracker"
 #               (status category, Kanban term, queue / activity) and the section "Flow dashboard":
 #               {"timezone": "Europe/Berlin", "statuses": [...in order...], "renamed": {"old": "new"},
 #                "discovery": [...], "active_discovery": [...], "commitment": [...], "active_delivery": [...],
@@ -107,7 +107,7 @@ cards.sort(key=lambda c: int("".join(ch for ch in str(c["card"]) if ch.isdigit()
 
 meta = [{"label": "flow.py", "value": Path(__file__).read_text(), "type": "code", "lang": "python"},
         {"label": "Settings", "value": json.dumps(config, ensure_ascii=False), "type": "code", "lang": "json"},
-        *([{"label": "Flow efficiency", "value": "not available: no status is marked activity in docs/factory.md"}] if ACTIVE_DELIVERY is None else []),
+        *([{"label": "Flow efficiency", "value": "not available: no status is marked activity in docs/loop-and-ship.md"}] if ACTIVE_DELIVERY is None else []),
         {"label": "Input", "value": f"{Path(sys.argv[2]).name}: tracker status history, captured {source['captured_at']}"}]
 Path("cfd.json").write_text(json.dumps({"rows": cfd, "meta": meta}, ensure_ascii=False))
 Path("cards.json").write_text(json.dumps({"rows": cards, "meta": meta}, ensure_ascii=False, indent=1))

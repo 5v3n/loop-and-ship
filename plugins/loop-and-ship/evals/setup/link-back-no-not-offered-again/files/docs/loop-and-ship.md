@@ -1,6 +1,6 @@
-# Digital product factory: Tiny Tide
+# Loop and Ship: Tiny Tide
 
-Configuration for the `digital-product-factory` skills in this repo. Written by `/setup-factory` on 2026-12-01; edit by hand or run it again. No secrets in this file.
+Configuration for the `loop-and-ship` skills in this repo. Written by `/loop-and-ship:setup` on 2026-12-01; edit by hand or run it again. No secrets in this file.
 
 ## People
 
@@ -82,4 +82,4 @@ Issues, comments and cards in English. Mia and the agent talk in German in the c
 
 ## Chat start
 
-Nothing to add to the chat start in `factory-basics`.
+Nothing to add to the chat start in `ground-rules`.

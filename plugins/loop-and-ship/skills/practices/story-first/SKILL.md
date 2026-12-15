@@ -7,7 +7,7 @@ description: "Story first, then spec, then code: BDD without Gherkin and strict 
 
 The story map says WHAT to build. Specs say WHEN it is done. Code comes last. Behaviour is written as readable specs in the test framework itself, without a separate Gherkin layer.
 
-In the factory, `to-spec` runs RED and posts the spec for approval in the card's thread; `implement` runs GREEN and REFACTOR after the approval. How to write the specs in a given framework is in its own skill (e.g. `rspec`), named in `docs/factory.md`.
+In the factory, `to-spec` runs RED and posts the spec for approval in the card's thread; `implement` runs GREEN and REFACTOR after the approval. How to write the specs in a given framework is in its own skill (e.g. `rspec`), named in `docs/loop-and-ship.md`.
 
 ## Core rules (never break these)
 
@@ -85,7 +85,7 @@ The risk: whoever writes both test and code grades their own work, and "green" p
 3. **Counter-check:** break the implementation on purpose and see the spec fail (below).
 4. **Separate agents** for spec and implementation where available: extra safety, not a replacement for 1 to 3.
 
-**Technical cards without spec review** (setting in `docs/factory.md`): for a card with no visible change for users, the approver may waive the spec review ("technical, no spec review needed"). Spec and implementation then run in one go; guards 2 and 3 become mandatory, and the pull request shows the red output and the counter-check. This is not an approval of a spec that does not exist yet.
+**Technical cards without spec review** (setting in `docs/loop-and-ship.md`): for a card with no visible change for users, the approver may waive the spec review ("technical, no spec review needed"). Spec and implementation then run in one go; guards 2 and 3 become mandatory, and the pull request shows the red output and the counter-check. This is not an approval of a spec that does not exist yet.
 
 - When two separate agents or sessions are available, use one to write specs (RED) and another to implement (GREEN).
 - Specs must assert what the card says should happen, not what the current code happens to do.

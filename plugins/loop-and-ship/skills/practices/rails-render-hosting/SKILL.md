@@ -5,7 +5,7 @@ description: "Host a Rails 8 app on Render: service settings, staging and produc
 
 # Rails on Render
 
-How to run a Rails 8 app on Render with a staging and a production environment, released by an agent with one human giving the go. Project-specific values (service IDs, URLs, who approves) live in `docs/factory.md` of the product repo (see `/setup-factory`), not here.
+How to run a Rails 8 app on Render with a staging and a production environment, released by an agent with one human giving the go. Project-specific values (service IDs, URLs, who approves) live in `docs/loop-and-ship.md` of the product repo (see `/loop-and-ship:setup`), not here.
 
 ## Two environments, two branches
 

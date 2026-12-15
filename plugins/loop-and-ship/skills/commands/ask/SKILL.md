@@ -1,13 +1,13 @@
 ---
-name: ask-factory
+name: ask
 description: "Use when a person asks where a card or the whole board stands, what comes next, or which factory step fits their situation: reads card status, tracker and thread, and answers with the next step and who must act. Changes nothing."
 ---
 
-# /ask-factory
+# /loop-and-ship:ask
 
 Command: runs only when a person asks. This command only reads and answers; it starts no step.
 
-**Keep it to one or two rounds** (see "Cost-effective by default" in `factory-basics`): load `factory-basics` and `story-map-status` together, and in the same round fetch `docs/factory.md` (single file, no clone) and the tracker issues. If this session already holds the board state, answer from it and only fill gaps. Open card threads only for cards that wait on someone, to name whom.
+**Keep it to one or two rounds** (see "Cost-effective by default" in `ground-rules`): load `ground-rules` and `story-map-status` together, and in the same round fetch `docs/loop-and-ship.md` (single file, no clone) and the tracker issues. If this session already holds the board state, answer from it and only fill gaps. Open card threads only for cards that wait on someone, to name whom.
 
 ## For one card
 
@@ -23,7 +23,7 @@ A short table: card, status, waiting for whom. Waiting statuses first, oldest fi
 
 | Situation | Step |
 |---|---|
-| New product or repo, no `docs/factory.md` | `setup-factory` |
+| New product or repo, no `docs/loop-and-ship.md` | `setup` |
 | An idea, a thread or meeting notes to turn into work | `to-card` |
 | Card ready for delivery, someone wants to start | `to-spec` |
 | Spec approved, someone wants it built | `implement` |

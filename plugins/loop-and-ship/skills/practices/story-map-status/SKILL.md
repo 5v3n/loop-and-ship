@@ -5,7 +5,7 @@ description: "Keep the story map and the tracker in sync and the status honest: 
 
 # Story map and status
 
-The story map is where the team thinks; the tracker is where the numbers come from. This skill keeps both telling the same story, so lead time and flow efficiency can be measured without anyone filling in a spreadsheet. Names, URLs, bands and labels come from `docs/factory.md` in the product repo (see `/setup-factory`).
+The story map is where the team thinks; the tracker is where the numbers come from. This skill keeps both telling the same story, so lead time and flow efficiency can be measured without anyone filling in a spreadsheet. Names, URLs, bands and labels come from `docs/loop-and-ship.md` in the product repo (see `/loop-and-ship:setup`).
 
 ## The map leads, the tracker mirrors
 
@@ -19,9 +19,9 @@ The story map is where the team thinks; the tracker is where the numbers come fr
 The position on the map is the priority: slices from top to bottom, and within a slice along the backbone from left to right, so the first slice becomes a thin cut through the whole journey (walking skeleton) before anything goes deeper.
 
 - **Next card:** among the cards in the status in question (e.g. Ready for Delivery), take the topmost slice that still has such cards; in it, the leftmost column; in that column, the card placed highest. Example: in the MVP slice, the cards under the first task come before those under the second.
-- If `docs/factory.md` sets a different order (e.g. by height across the slice), that wins. If the map leaves it open (two cards side by side in one column, a card spanning columns), ask; do not guess.
+- If `docs/loop-and-ship.md` sets a different order (e.g. by height across the slice), that wins. If the map leaves it open (two cards side by side in one column, a card spanning columns), ask; do not guess.
 - **Order agreed in a thread or meeting** ("12 before 15", "this one next") is reflected on the map in the same step: move the card (with order by impact and effort: change the rank in its description), then say in the thread that it changed. Without that move the agreement is lost for the next chat.
-- **Order by impact and effort** (option in `docs/factory.md`, tried at PhoDoodle3000): within the slice, rank = impact (1 to 5, from whoever holds the product owner accountability) ÷ effort (1, 2, 3, 5, proposed by whoever builds it). A card never ranks before a card it needs; ties go to the card that unlocks more. Rank and scores go into the first line of the card description and the issue, effort also as the tracker estimate; cards are not moved on the map for it (moving within a slice only works in height, and a rank in the description survives every re-layout).
+- **Order by impact and effort** (option in `docs/loop-and-ship.md`, tried at PhoDoodle3000): within the slice, rank = impact (1 to 5, from whoever holds the product owner accountability) ÷ effort (1, 2, 3, 5, proposed by whoever builds it). A card never ranks before a card it needs; ties go to the card that unlocks more. Rank and scores go into the first line of the card description and the issue, effort also as the tracker estimate; cards are not moved on the map for it (moving within a slice only works in height, and a rank in the description survives every re-layout).
 - **A card waiting for an inbox card** (e.g. password reset needs sending mail, which is parked) stays in its slice, goes behind every card that can be built now, and names what it waits for.
 - **WIP limit in refinement** (setting): at most that many cards are picked for clarification at once; when one reaches Ready for Delivery, the next by order moves in, without a separate go.
 - **Never take the order from the tracker.** Tracker connectors usually return issues sorted by creation or update time, not by the position on the board (Linear: see Tool notes). If someone sorts the tracker by hand as well, the map still wins when the two differ.
@@ -36,7 +36,7 @@ People change cards in both places. Before touching a card, compare band/milesto
 
 ## The team's statuses
 
-A team keeps the statuses its tracker already has. `docs/factory.md` lists them in order in a status table under "Tracker", each with a **status category** and, where it has one, its **Kanban term** (terms from "Essential Kanban Condensed", Anderson and Carmichael, 2016, unless noted):
+A team keeps the statuses its tracker already has. `docs/loop-and-ship.md` lists them in order in a status table under "Tracker", each with a **status category** and, where it has one, its **Kanban term** (terms from "Essential Kanban Condensed", Anderson and Carmichael, 2016, unless noted):
 
 | Status category | Kanban term | Required | Set by | GitHub's own statuses, e.g. |
 |---|---|---|---|---|
@@ -56,11 +56,11 @@ A team keeps the statuses its tracker already has. `docs/factory.md` lists them 
 - No status for a category (e.g. no review status, or no discovery status): the card stays in the status before; the step is not lost, because **the thread reply names it in bold** (e.g. `*Ready for Review*`, with the staging or preview link), and the card on the map carries it ("Ready for Review since <date>").
 - Several detailed steps on one status (e.g. spec review and development both "In progress"): the status does not change between them; each thread reply names its step.
 
-**No status table in `docs/factory.md`:** the detailed model below applies with its own names, as before.
+**No status table in `docs/loop-and-ship.md`:** the detailed model below applies with its own names, as before.
 
 ## Detailed status model: waiting and active, alternating
 
-The detailed option, and the default when `docs/factory.md` has no status table. Every phase has a waiting status ("Ready for …") and an active one ("In …"). Trackers usually only know status groups, not this distinction; it exists for the metrics.
+The detailed option, and the default when `docs/loop-and-ship.md` has no status table. Every phase has a waiting status ("Ready for …") and an active one ("In …"). Trackers usually only know status groups, not this distinction; it exists for the metrics.
 
 | Status | Kind | Set when | Card color |
 |---|---|---|---|
@@ -80,7 +80,7 @@ The detailed option, and the default when `docs/factory.md` has no status table.
 | Done | – | live and checked | green |
 | Canceled | – | consciously dropped, reason on the card | grey |
 
-- **Definition of ready:** story and acceptance criterion on the card, open questions answered or consciously parked, band and column set, **priority settled in refinement**: the card sits at its agreed place in the order of work (see above); for a card users see, an approved design version, when `docs/factory.md` has a section "Design" (`to-card`, "Design"). No acceptance criterion, no spec.
+- **Definition of ready:** story and acceptance criterion on the card, open questions answered or consciously parked, band and column set, **priority settled in refinement**: the card sits at its agreed place in the order of work (see above); for a card users see, an approved design version, when `docs/loop-and-ship.md` has a section "Design" (`to-card`, "Design"). No acceptance criterion, no spec.
 - **Set the status exactly when it happens.** Start signals from a human ("looking at it", "on the PR") switch to the "In …" status right away. A forgotten switch distorts the numbers.
 - A status that lasted zero seconds is still set, not skipped; watch how often it happens.
 - Start agents only after the status (and the card color) is set.
@@ -117,7 +117,7 @@ Flow efficiency = time in active statuses ÷ total time ("touch time ÷ time in 
 - Done and Not planned close the issue: send `state=closed` with `state_reason` completed or not_planned in the same call; GitHub then sets the status itself. New issues start in Backlog.
 - GitHub sets a status by itself in a few cases (e.g. assigning someone while a linked pull request is ready for review moves the issue to In review); read the status before every change.
 - GitHub Projects' status field needs GraphQL, which Claude sessions may not use; the issue status above works with REST.
-- Statuses as labels (`status: <name>`) only for a team that wants the detailed model on GitHub: then the labels lead and the issue status mirrors them coarsely, as the team's `docs/factory.md` says.
+- Statuses as labels (`status: <name>`) only for a team that wants the detailed model on GitHub: then the labels lead and the issue status mirrors them coarsely, as the team's `docs/loop-and-ship.md` says.
 
 ## Never
 

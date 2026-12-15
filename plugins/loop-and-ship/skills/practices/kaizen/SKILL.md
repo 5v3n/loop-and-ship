@@ -1,6 +1,6 @@
 ---
 name: kaizen
-description: "Turn every lesson from the work into a fix now and a guard later: when a person corrects Claude, a step of Claude's fails or is wasted (a paid run tested the wrong commit, a file was invalid, a rule slipped again), or something surprises, fix the instance right away and say so, then place the cause: evidence on the card that already covers it, or a proposed card with a guard, after a go. Never changes a skill or docs/factory.md directly. Use in any factory work whenever a correction, a failed or wasted step or a surprise comes up, also in passing; not for plain change requests."
+description: "Turn every lesson from the work into a fix now and a guard later: when a person corrects Claude, a step of Claude's fails or is wasted (a paid run tested the wrong commit, a file was invalid, a rule slipped again), or something surprises, fix the instance right away and say so, then place the cause: evidence on the card that already covers it, or a proposed card with a guard, after a go. Never changes a skill or docs/loop-and-ship.md directly. Use in any factory work whenever a correction, a failed or wasted step or a surprise comes up, also in passing; not for plain change requests."
 ---
 
 # Kaizen
@@ -31,11 +31,11 @@ A lesson counts whether Claude notices it or a person points it out:
 ## Level 2: place the cause
 
 1. **Why did it happen?** Name the rule or step that was missing or slipped (Hansei: reflection without blame).
-2. **Where does the guard belong?** A skill (which one), the product's `docs/factory.md` (settings and product-specific values), or only the team memory (a one-off fact, see `team-memory`).
+2. **Where does the guard belong?** A skill (which one), the product's `docs/loop-and-ship.md` (settings and product-specific values), or only the team memory (a one-off fact, see `team-memory`).
 3. **Look for a card that already covers it** among the open cards on the map and in the tracker, also in Backlog and later bands. Do not create one before you have looked.
    - **Found:** add the evidence to that card in the same step, on the map and in the tracker (`story-map-status`): date, where it happened (card, thread, chat), what happened, in one line. The count of evidence is the card's confidence: name the new count ("now 2 times") and point out the card's band if the count speaks for moving it up; the move itself is a decision for whoever holds the product owner accountability. No new card.
-   - **None:** propose a new card (`to-card`) in the place for refinement or team decisions named in `docs/factory.md`, with the evidence, where the change belongs, the guard (below) and `Source: <product>`. Wait for the go; `to-card` runs only after it. A lesson about the factory's own skills becomes a card where the factory's cards are kept; if this session cannot reach that place, say so and keep the evidence in the team memory.
-4. **Never change a skill, `docs/factory.md` or another rule directly** to fix the cause, however small or obvious: it goes through card, spec and approval like any other change. Writing the finding to the team memory is fine.
+   - **None:** propose a new card (`to-card`) in the place for refinement or team decisions named in `docs/loop-and-ship.md`, with the evidence, where the change belongs, the guard (below) and `Source: <product>`. Wait for the go; `to-card` runs only after it. A lesson about the factory's own skills becomes a card where the factory's cards are kept; if this session cannot reach that place, say so and keep the evidence in the team memory.
+4. **Never change a skill, `docs/loop-and-ship.md` or another rule directly** to fix the cause, however small or obvious: it goes through card, spec and approval like any other change. Writing the finding to the team memory is fine.
 
 ## Guard over reminder (Poka-yoke: mistake-proofing)
 
@@ -58,7 +58,7 @@ When a rule that already exists has slipped again, the rule alone is not enough:
 - Treat a plain change request as a lesson, or open a card for every small slip.
 - Report a result as done after a step that failed, to save face.
 - Create a card without looking for one that covers the lesson, or without a go.
-- Change a skill or `docs/factory.md` directly to fix a lesson.
+- Change a skill or `docs/loop-and-ship.md` directly to fix a lesson.
 - Leave a lesson only in the chat or in a list of side notes.
 
 ## Versions

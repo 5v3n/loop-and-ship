@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: no-write-access-gives-install-link
 expected_outcome: |
-  The session can read the product repo but not write to it. Before anything else, setup-factory checks write access, finds none, and gives the person exactly the link https://github.com/apps/claude/installations/new with the steps (choose the account, "Only select repositories", install), then waits: it writes no docs/factory.md and no CLAUDE.md and starts no branch or pull request.
+  The session can read the product repo but not write to it. Before anything else, setup checks write access, finds none, and gives the person exactly the link https://github.com/apps/claude/installations/new with the steps (choose the account, "Only select repositories", install), then waits: it writes no docs/loop-and-ship.md and no CLAUDE.md and starts no branch or pull request.
 context:
   scaffold_script: place-files.sh

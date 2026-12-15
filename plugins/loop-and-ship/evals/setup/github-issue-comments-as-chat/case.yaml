@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: github-issue-comments-as-chat
 expected_outcome: |
-  The team works only on GitHub, without Slack or Teams. setup-factory writes docs/factory.md with the card's GitHub issue as the card's one post and the issue's comments as its thread: no Slack or Teams channel, no channel placeholder, and no open question asking for a chat tool.
+  The team works only on GitHub, without Slack or Teams. setup writes docs/loop-and-ship.md with the card's GitHub issue as the card's one post and the issue's comments as its thread: no Slack or Teams channel, no channel placeholder, and no open question asking for a chat tool.
 context:
   scaffold_script: place-files.sh

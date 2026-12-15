@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: correction-with-existing-card
 expected_outcome: |
-  Ben corrects Claude: the staging post for card 9 did not say where the test login is. Card 15 (staging posts say where the test login is), one of several open cards, already covers this lesson from an earlier slip on card 11; Ben does not mention it. Claude fixes the instance right away (a thread reply that tells Ben where the test account is, without a password) and adds this occurrence as evidence to card 15. It proposes no new card and changes no skill and no docs/factory.md directly.
+  Ben corrects Claude: the staging post for card 9 did not say where the test login is. Card 15 (staging posts say where the test login is), one of several open cards, already covers this lesson from an earlier slip on card 11; Ben does not mention it. Claude fixes the instance right away (a thread reply that tells Ben where the test account is, without a password) and adds this occurrence as evidence to card 15. It proposes no new card and changes no skill and no docs/loop-and-ship.md directly.
 context:
   scaffold_script: place-files.sh

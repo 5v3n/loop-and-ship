@@ -21,7 +21,7 @@ shift 2
 root=$(git -C "$(dirname "$0")/.." rev-parse --show-toplevel)
 base=${DPF_WORKTREES:-$(dirname "$root")/worktrees}
 worktree=$base/$card
-plugin=./plugins/digital-product-factory
+plugin=./plugins/loop-and-ship
 
 git -C "$root" fetch -q origin "$branch"
 sha=$(git -C "$root" rev-parse "origin/$branch")

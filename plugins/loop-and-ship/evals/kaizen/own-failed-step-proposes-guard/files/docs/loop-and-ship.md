@@ -1,4 +1,4 @@
-# Digital product factory: Kitchen Skills
+# Loop and Ship: Kitchen Skills
 
 Fixture for evals: a made-up Claude plugin with cooking skills. No real people, boards or repositories.
 

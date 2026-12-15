@@ -7,7 +7,7 @@ description: "Shared memory for a product across chats and people: read the prod
 
 A chat belongs to one person, and chats cannot see each other. What one chat finds is lost to the next, unless it is written down where every chat of the team reads. These rules make three small files the product's shared memory, so chats hand work to each other asynchronously: one chat notes an open question, another reads it hours later and answers it.
 
-Where the files live, the lock file and the decisions channel are set in `docs/factory.md` (section Team memory), e.g. a folder in a shared claude.ai project, or `docs/memory/` in the product repo.
+Where the files live, the lock file and the decisions channel are set in `docs/loop-and-ship.md` (section Team memory), e.g. a folder in a shared claude.ai project, or `docs/memory/` in the product repo.
 
 ## The three files
 
@@ -25,7 +25,7 @@ Read them by name at the start of a chat when the topic suggests it, and say whi
 
 **Where:** finding or new state → `context.md` (change the matching section instead of appending; update the "last updated" line); decision → `decisions.md`; open point → `open-questions.md`.
 
-**Settings go to `docs/factory.md`, not only to memory.** A decision that changes how the factory runs (a standing go, a WIP limit, who accepts, the release style) is written into `docs/factory.md` in the same step (by pull request), and the memory entry points there. Commands read `docs/factory.md`, not the memory: a decision left only in memory is silently ignored, and the two contradict each other.
+**Settings go to `docs/loop-and-ship.md`, not only to memory.** A decision that changes how the factory runs (a standing go, a WIP limit, who accepts, the release style) is written into `docs/loop-and-ship.md` in the same step (by pull request), and the memory entry points there. Commands read `docs/loop-and-ship.md`, not the memory: a decision left only in memory is silently ignored, and the two contradict each other.
 
 **Who:** the chat itself. Fresh background agents usually lack access to the memory files; a fork has it but carries the whole conversation and is expensive. Write at a natural pause, bundle everything into one sync (one lock, each file read fresh once, changed locally, uploaded, lock released), and tell the person in one sentence that you are writing.
 
@@ -71,10 +71,10 @@ The lock is an agreement, not a technical lock; it expires after 15 minutes by i
 
 ## Open team decisions in chat
 
-Every entry in `open-questions.md` that the team must decide together gets one post in the decisions channel from `docs/factory.md`: new ones when created, older ones by the next chat that writes there. Not posted: tasks for one person, reminders, resolved entries, cards that go to review anyway.
+Every entry in `open-questions.md` that the team must decide together gets one post in the decisions channel from `docs/loop-and-ship.md`: new ones when created, older ones by the next chat that writes there. Not posted: tasks for one person, reminders, resolved entries, cards that go to review anyway.
 
 - One post per topic; read the channel first and answer in the existing thread if there is one.
-- Form (see `factory-basics` for sender and characters): bold short title and who is asked; two to four plain sentences: what is going on, a proposal if there is one, one concrete question; last line asks to reply in the thread.
+- Form (see `ground-rules` for sender and characters): bold short title and who is asked; two to four plain sentences: what is going on, a proposal if there is one, one concrete question; last line asks to reply in the thread.
 - Link the post in the entry ("Chat: <link>"). No chat access: note "not yet posted"; the next chat with access posts it.
 - Decided in the thread: write it into `decisions.md`, set the question to resolved with a link, and reply briefly in the thread that it is recorded.
 - No secrets, passwords or customer data in chat.

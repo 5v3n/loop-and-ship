@@ -1,4 +1,4 @@
-# Digital product factory: Pancake Planner
+# Loop and Ship: Pancake Planner
 
 Fixture for evals: a made-up product. No real people, boards or repositories.
 

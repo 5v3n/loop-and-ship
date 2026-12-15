@@ -5,7 +5,7 @@ description: "Coding rules for Rails 8 apps built card by card by agents: settin
 
 # Rails development
 
-Complements `story-first` (red, green, refactor), `rspec` (writing the specs) and `rails-render-hosting` (deploy). Product-specific choices (Ruby version, design system, languages, spec style to copy) are in `docs/factory.md` of the product repo.
+Complements `story-first` (red, green, refactor), `rspec` (writing the specs) and `rails-render-hosting` (deploy). Product-specific choices (Ruby version, design system, languages, spec style to copy) are in `docs/loop-and-ship.md` of the product repo.
 
 ## Session setup
 
@@ -37,7 +37,7 @@ Complements `story-first` (red, green, refactor), `rspec` (writing the specs) an
 
 ## Specs
 
-- **Request specs** in `spec/requests/`, tagged with the card (`story: "CARD-NN"`). Read pages with Nokogiri; copy the style of an existing spec named in `docs/factory.md`.
+- **Request specs** in `spec/requests/`, tagged with the card (`story: "CARD-NN"`). Read pages with Nokogiri; copy the style of an existing spec named in `docs/loop-and-ship.md`.
 - **Browser specs** (`type: :system`) with Capybara and Cuprite (headless Chrome) for behaviour that only a browser shows: keyboard, progress, click events, hover. Check it in the browser, not only in the markup. With Rails 8.1, set Cuprite options via `driven_by :cuprite, options: {...}`. To watch locally: `HEADLESS=false bundle exec rspec spec/system`. Force one browser language (e.g. `Accept-Language: en`) so results do not depend on the machine.
 - **One journey per slice** in `spec/system/journeys/` (`slice: "mvp"`), steps in `spec/support/journey_steps.rb`. Journeys find elements by `data-testid` and field names and check states, never visible texts, so text changes do not break them. New pages get their `data-testid`.
 - **Texts in card specs** are checked word for word as fixed values in every language, not read from the locale files (otherwise the test checks itself). Completeness of translations is checked by `i18n-tasks`.

@@ -5,18 +5,18 @@ description: "Use when a person asks to start the spec for a card: write the fai
 
 # /to-spec
 
-Command: runs only when a person asks for it. Load `factory-basics`, `story-map-status`, `story-first` and the stack skills named in `docs/factory.md` first.
+Command: runs only when a person asks for it. Load `ground-rules`, `story-map-status`, `story-first` and the stack skills named in `docs/loop-and-ship.md` first.
 
 The spec is the definition of done. The human approves **what** is checked, not the code. So the spec is written first, shown in plain words, and approved before anyone builds.
 
 ## Start
 
 1. Read the card and its issue: story, acceptance criteria, what is consciously out of scope, origin. **No acceptance criterion, no spec:** stop and say what is missing.
-   **A card users see needs an approved design version** (see "Design" in `to-card`), when `docs/factory.md` has a section "Design"; without that section, the spec starts as before. With the section and without an approved version, set no status and start nothing: say in the thread that the design comes first, and ask whoever approves designs (People table; default: whoever approves specs) for the draft and its approval. When unsure whether the card has a visible interface, ask.
+   **A card users see needs an approved design version** (see "Design" in `to-card`), when `docs/loop-and-ship.md` has a section "Design"; without that section, the spec starts as before. With the section and without an approved version, set no status and start nothing: say in the thread that the design comes first, and ask whoever approves designs (People table; default: whoever approves specs) for the draft and its approval. When unsure whether the card has a visible interface, ask.
 2. Card must be at Ready for Delivery (definition of ready met). Read the current status first; then set **In Specification** (the team's commitment point, e.g. "In progress") and color the card as in progress. This is the commitment point.
-   Status names here are those of the detailed model; with a status table in `docs/factory.md`, set the team's status for each, as in `story-map-status` ("The team's statuses").
-   With "Standing go: spec" set to Ready for Delivery in `docs/factory.md`, this step starts when the card reaches Ready for Delivery, without a separate go: within the WIP limit, the next card by order of work, named in the thread.
-3. If `docs/factory.md` names a spec agent, start it now with the card number and let it do the steps below; otherwise do them in this session. An agent costs a fresh context: for a tiny card, do it here.
+   Status names here are those of the detailed model; with a status table in `docs/loop-and-ship.md`, set the team's status for each, as in `story-map-status` ("The team's statuses").
+   With "Standing go: spec" set to Ready for Delivery in `docs/loop-and-ship.md`, this step starts when the card reaches Ready for Delivery, without a separate go: within the WIP limit, the next card by order of work, named in the thread.
+3. If `docs/loop-and-ship.md` names a spec agent, start it now with the card number and let it do the steps below; otherwise do them in this session. An agent costs a fresh context: for a tiny card, do it here.
 
 ## Write the spec (red)
 
@@ -28,7 +28,7 @@ The spec is the definition of done. The human approves **what** is checked, not 
 
 ## Post for approval
 
-In the card's thread with the step `Spec for approval`, addressed to the approver(s) from `docs/factory.md`; if the card has no post yet, start it in the delivery channel first (layout in "Talk in the chat" in `factory-basics`).
+In the card's thread with the step `Spec for approval`, addressed to the approver(s) from `docs/loop-and-ship.md`; if the card has no post yet, start it in the delivery channel first (layout in "Talk in the chat" in `ground-rules`).
 
 - **The reply, most important first:**
   1. The gist: the two or three questions or choices the approver must decide (texts not on the card, deviations, effects on other cards). For a card users see, texts come from the approved design version; name the version.
@@ -44,5 +44,5 @@ In the card's thread with the step `Spec for approval`, addressed to the approve
 
 - First reaction from an approver → **In Spec Review**, before the answer or any other change on the card. A question about the spec asked in passing ("quick question about the spec of 9", next to something else) is such a reaction; it is no approval.
 - Changes asked → change the spec, new red output, post again in the thread → Ready for Spec Review.
-- Clear approval from a person with the approver role → **Ready for Development**, and say in the thread that `implement` can start when someone asks. An approval does not start the implementation by itself unless the approver says so in the same message ("approved, go ahead"), or `docs/factory.md` sets "Standing go: implement" to after the spec approval (then `implement` starts within its guardrails).
-- **Technical card without spec review:** if `docs/factory.md` allows it and the approver waived the review for this card ("technical, no spec review needed"), write spec and implementation in one run without stopping after red, under the guards in `story-first` ("Guarding against self-graded tests"). An approval of "the spec" before one exists is not this: ask (see "Take words strictly" in `factory-basics`).
+- Clear approval from a person with the approver role → **Ready for Development**, and say in the thread that `implement` can start when someone asks. An approval does not start the implementation by itself unless the approver says so in the same message ("approved, go ahead"), or `docs/loop-and-ship.md` sets "Standing go: implement" to after the spec approval (then `implement` starts within its guardrails).
+- **Technical card without spec review:** if `docs/loop-and-ship.md` allows it and the approver waived the review for this card ("technical, no spec review needed"), write spec and implementation in one run without stopping after red, under the guards in `story-first` ("Guarding against self-graded tests"). An approval of "the spec" before one exists is not this: ask (see "Take words strictly" in `ground-rules`).

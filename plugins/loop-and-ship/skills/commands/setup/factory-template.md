@@ -1,6 +1,6 @@
-# Digital product factory: <product name>
+# Loop and Ship: <product name>
 
-Configuration for the `digital-product-factory` skills in this repo. Written by `/setup-factory`; edit by hand or run it again. No secrets in this file.
+Configuration for the `loop-and-ship` skills in this repo. Written by `/loop-and-ship:setup`; edit by hand or run it again. No secrets in this file.
 
 ## People
 
@@ -105,7 +105,7 @@ Read by `/flow-dashboard`. Leave the section out if the product has no dashboard
 | | |
 |---|---|
 | Repo | <owner/repo> |
-| Stack skills | <e.g. digital-product-factory:rails-development, digital-product-factory:rails-render-hosting> |
+| Stack skills | <e.g. loop-and-ship:rails-development, loop-and-ship:rails-render-hosting> |
 | Branch per card | `feature/NN-short-name` from `main` |
 | Merge style | <merge commit / squash / rebase> |
 | Staging | branch `main`, <URL>, service <id> |
@@ -127,7 +127,7 @@ Read by `/flow-dashboard`. Leave the section out if the product has no dashboard
 
 ## Chat start
 
-Every chat takes the chat start in `factory-basics` before its first answer; the claude.ai project instruction <"<project name>"> only points here. Product additions: <none / e.g. also attach `<owner>/<other repo>`, also read `<file>`>.
+Every chat takes the chat start in `ground-rules` before its first answer; the claude.ai project instruction <"<project name>"> only points here. Product additions: <none / e.g. also attach `<owner>/<other repo>`, also read `<file>`>.
 
 ## Language
 

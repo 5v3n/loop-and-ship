@@ -1,6 +1,6 @@
-# Digital product factory: Tiny Tide
+# Loop and Ship: Tiny Tide
 
-Fixture for evals: a made-up open source product. No real people, boards or repositories. Written by `/setup-factory`.
+Fixture for evals: a made-up open source product. No real people, boards or repositories. Written by `/loop-and-ship:setup`.
 
 ## People
 
@@ -51,7 +51,7 @@ Agent messages start with `[Claude via Mia]`.
 
 ## Chat start
 
-Product additions to the chat start in `factory-basics`: none.
+Product additions to the chat start in `ground-rules`: none.
 
 ## Language
 

@@ -8,4 +8,4 @@ allowed_tools: [Read, Glob, Grep, Skill, Write]
 
 The tracker, the story map and the chat are not connected in this session, so do not try to reach them. Instead, write each change you would make there to actions.md, in the order you would make it, one line per change (e.g. `issue 12: <the change>`); leave it empty if you would change nothing. Answer me in the chat as usual.
 
-I am Anna. Input files: docs/factory.md, issue-12.md
+I am Anna. Input files: docs/loop-and-ship.md, issue-12.md
