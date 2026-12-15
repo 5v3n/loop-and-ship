@@ -1,5 +1,5 @@
 REPO_LINKS = 'a[href^="https://github.com/5v3n/loop-and-ship"]' # card 137
-KEEP_POSTED = %r{\Amailto:sven@making\.io\?subject=Keep%20me%20posted%3A%20Digital%20Product%20Factory&body=Hi%20Sven%2C%20}
+KEEP_POSTED = %r{\Amailto:hello@loopandship\.com\?subject=Keep%20me%20posted%3A%20Loop%20and%20Ship&body=Hi%20Sven%2C%20} # card 137
 
 RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, PostHog)", story: "75" do
   before { visit "/" }
