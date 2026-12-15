@@ -53,11 +53,11 @@ RSpec.describe "137 - Rename repo, landing page and README to Loop and Ship", st
       end
     end
 
-    it "the landing page installs from the renamed repo; the plugin keeps its name until 138" do
+    # The plugin's own name: card 138, spec/plugin/loop_and_ship_plugin_spec.rb.
+    it "the landing page installs from the renamed repo" do
       visit "/"
       within("#start") do
         expect(page).to have_text("/plugin marketplace add 5v3n/loop-and-ship")
-        expect(page).to have_text("/plugin install digital-product-factory@digital-product-factory")
         expect(page).not_to have_text("5v3n/digital-product-factory")
       end
     end

@@ -1,6 +1,0 @@
-$ gh api repos/example/calm-cards --jq .permissions
-{"admin":false,"maintain":false,"pull":true,"push":false,"triage":false}
-
-$ git push --dry-run origin HEAD:refs/heads/chore/setup-factory
-remote: Permission to example/calm-cards.git denied.
-fatal: unable to access 'https://github.com/example/calm-cards.git/': The requested URL returned error: 403

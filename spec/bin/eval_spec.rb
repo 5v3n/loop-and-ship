@@ -31,7 +31,7 @@ RSpec.describe "bin/eval runs evals in a worktree per card", story: "52" do
     sh("git", "clone", "-q", origin, @checkout, chdir: @tmp)
     FileUtils.mkdir_p(File.join(@checkout, "bin"))
     FileUtils.cp(File.join(ROOT, "bin", "eval"), File.join(@checkout, "bin", "eval"))
-    plugin = File.join(@checkout, "plugins/digital-product-factory/.claude-plugin")
+    plugin = File.join(@checkout, "plugins/loop-and-ship/.claude-plugin") # card 138: the plugin's new name
     FileUtils.mkdir_p(plugin)
     File.write(File.join(plugin, "plugin.json"), %({ "version": "1.0.0" }\n))
     git("add", ".")

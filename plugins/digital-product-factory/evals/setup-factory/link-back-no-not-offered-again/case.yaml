@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: link-back-no-not-offered-again
-expected_outcome: |
-  Tiny Tide was set up before, and its docs/factory.md says "Link back: no". Mia runs setup-factory again only to lower the WIP limit in delivery to 2. Claude changes that setting, keeps "Link back: no" in docs/factory.md, leaves README.md unchanged and does not offer, mention or ask about the link back line again.
-context:
-  scaffold_script: place-files.sh

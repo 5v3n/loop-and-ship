@@ -1,16 +1,16 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "digital-product-factory",
+  "name": "loop-and-ship",
   "owner": {
     "name": "Sven Kräuter",
     "url": "https://github.com/5v3n"
   },
-  "description": "Skills for an AI-powered digital product factory: from story map card to live, test-first, with one human in the loop.",
+  "description": "Loop and Ship: multiplayer AI for your product team, from story map card to live, test-first, with the team in the loop.",
   "plugins": [
     {
-      "name": "digital-product-factory",
-      "source": "./plugins/digital-product-factory",
-      "description": "An AI-powered digital product factory: the workflow from story map card to live, test-first Rails development, and Rails hosting on Render.",
+      "name": "loop-and-ship",
+      "source": "./plugins/loop-and-ship",
+      "description": "Loop and Ship (formerly Digital Product Factory): the workflow from story map card to live, test-first Rails development, and Rails hosting on Render.",
       "keywords": [
         "workflow",
         "story-mapping",
@@ -21,5 +21,8 @@
         "render"
       ]
     }
-  ]
+  ],
+  "renames": {
+    "digital-product-factory": "loop-and-ship"
+  }
 }

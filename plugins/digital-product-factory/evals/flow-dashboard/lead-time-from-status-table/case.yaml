@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: lead-time-from-status-table
-expected_outcome: |
-  The team uses GitHub's own issue statuses, listed in the status table of docs/factory.md with status category and Kanban term; the section "Flow dashboard" has no commitment point or active statuses of its own. Claude takes the commitment point ("In progress"), the delivery point ("Done") and the discard ("Not planned") from the status table without asking: card 1 has a Lead Time of 2.5 days, card 2 is 3 days in work, card 4 counts nowhere, and flow efficiency is shown as not available because no status is marked queue or activity.
-context:
-  scaffold_script: place-files.sh

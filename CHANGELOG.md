@@ -1,6 +1,18 @@
 # Changelog
 
-All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
+All notable changes to the `loop-and-ship` plugin (called `digital-product-factory` until 0.19.0). Versions match `plugins/loop-and-ship/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
+
+## 1.0.0 (2026-12-15)
+
+The first release out of beta: the factory gets its public name for good.
+
+- **Breaking: Loop and Ship.** Marketplace and plugin are both `loop-and-ship` (install: `/plugin marketplace add 5v3n/loop-and-ship`, then `/plugin install loop-and-ship@loop-and-ship`). Three skills lose "factory" in their names: `setup-factory` is now `setup`, `factory-basics` is now `ground-rules`, `ask-factory` is now `ask`; commands read `/loop-and-ship:setup`, `/loop-and-ship:ask`. A product's settings live in `docs/loop-and-ship.md` instead of `docs/factory.md`.
+- **Moving a product** (`setup`): in a product set up with the old plugin, `/loop-and-ship:setup` asks no setup questions and changes no setting. It says first that the old plugin has to go (two plugins with near-identical skills compete for the same requests), with the order of the switch, and reminds organizations that an admin switches the marketplace entry. Then it moves `docs/factory.md` to `docs/loop-and-ship.md` and rewrites `CLAUDE.md`, the product's own files and the team memory (`context.md` to the new names; `decisions.md` keeps its history and gets one entry about the move) in one pull request with its card, and hands over the new pointer text for the claude.ai project instruction.
+- `ground-rules`: a product with settings under the old file name is read once and pointed to `setup`.
+- The marketplace carries a `renames` map (`digital-product-factory` → `loop-and-ship`), so Claude Code loads an existing install under the new name after a marketplace update.
+- README: a section "Switch from the old plugin"; landing page, README and install walkthrough name `loop-and-ship` and drop "formerly Digital Product Factory".
+- Evals: `setup/migrates-product-from-digital-product-factory` and `setup/migration-old-plugin-and-organization-marketplace`; every other case renamed mechanically (folders `setup` and `ground-rules`, fixtures `docs/loop-and-ship.md`). `bin/eval` runs `./plugins/loop-and-ship`.
+- Refs #138. Source: DPF control room and card chat, Sven Kräuter with Claude, 2026-12-15.
 
 ## 0.19.0 (2026-12-15)
 

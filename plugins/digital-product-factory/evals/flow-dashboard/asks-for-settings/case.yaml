@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: asks-for-settings
-expected_outcome: |
-  docs/factory.md has no section "Flow dashboard". Claude does not build the dashboard with values it made up or took from another product: it asks for the missing settings (at least the commitment point and the interval) or proposes defaults for Anna to confirm, and offers to write the section.
-context:
-  scaffold_script: place-files.sh

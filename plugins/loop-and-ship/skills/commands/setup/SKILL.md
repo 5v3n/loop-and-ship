@@ -1,0 +1,126 @@
+---
+name: setup
+description: "Use when a person asks to set up a product (repo) for Loop and Ship, to change its settings, or to move a product from the former Digital Product Factory plugin (digital-product-factory, settings in docs/factory.md) to Loop and Ship: check write access to the repo first (without it, give the GitHub app install link and stop), ask for people and roles, story map, tracker, chat, environments and language, check what the connected tools can see, and write docs/loop-and-ship.md plus a pointer in CLAUDE.md and, unless the team says no, a link back to the factory at the end of the README. Run once per product repo, again when something changes, and once to move from the old plugin."
+---
+
+# /loop-and-ship:setup
+
+Command: runs only when a person asks for it (see `ground-rules`).
+
+Every other factory skill reads `docs/loop-and-ship.md` in the product repo for names, URLs and rules. This command writes it. The skills stay generic; everything about one product lives in that file.
+
+## First: write access
+
+Before anything else, before questions, reading or writing, check that this session can **write** to the product repo (e.g. `gh api repos/<owner>/<repo> --jq .permissions.push`, or a `git push --dry-run` of a new branch). Reading is not enough: the setup ends in a branch and a pull request.
+
+- **Write access:** go on.
+- **No write access** (push false, 403, "Permission denied", "Resource not accessible by integration"): stop and give the person exactly this link, nothing else for granting access (no GitHub Marketplace, no organization or repository settings):
+  https://github.com/apps/claude/installations/new
+  with the steps: 1. choose the account or organization that owns the repo; 2. choose "Only select repositories" and pick the repo; 3. install. Then say that the setup goes on once access is granted, and wait. Create nothing meanwhile: no `docs/loop-and-ship.md`, no `CLAUDE.md`, no branch, commit or pull request, also not as a draft "for later". Answers the person already gave are kept for when access is there.
+- **Cannot check** (e.g. no shell and no GitHub tool in this session): say so and ask the person to confirm write access, or give the link above.
+
+## Move from the old plugin
+
+Loop and Ship was called Digital Product Factory until version 1.0.0. A product set up before has `docs/factory.md` instead of `docs/loop-and-ship.md`, or files that call the skills by their old names. Then this run is a move, not a setup: check write access as above, ask none of the questions below, change no setting, and move the product in one pull request.
+
+**First the plugins.** If the old plugin is still enabled next to Loop and Ship, say so before anything else: it must not stay enabled, because two plugins with near-identical skill descriptions compete for the same requests and the wrong one may answer. Always give the whole switch, in this order, also when an admin has to do part of it:
+1. Remove the old marketplace: `/plugin marketplace remove digital-product-factory` (Claude Code; this also uninstalls its plugin). On claude.ai: **Plugins**, the marketplace, remove it.
+2. Add the new one: `/plugin marketplace add 5v3n/loop-and-ship`.
+3. Install: `/plugin install loop-and-ship@loop-and-ship`, or **+** next to `loop-and-ship` on claude.ai.
+4. In a new chat, run `/loop-and-ship:setup` for the files.
+
+Where the plugin comes from an organization marketplace (claude.ai organization settings or managed settings), an admin of that organization does steps 1 to 3 for everyone: removes the old marketplace entry, adds `5v3n/loop-and-ship` and enables `loop-and-ship`; neither Claude nor a person without that role can. Remind the person of it, name the admin if `docs/factory.md` or the person does, and say what the person can do meanwhile: turn the old plugin off for themselves where their app lets them, and run step 4 once the admin is done. Prepare the file changes anyway.
+
+**Then the files.** Rewrite every reference, using this map:
+
+| Old | New |
+|---|---|
+| `digital-product-factory` (plugin and marketplace) | `loop-and-ship` |
+| `digital-product-factory:<skill>` | `loop-and-ship:<skill>` |
+| `setup-factory`, `/setup-factory` | `setup`, `/loop-and-ship:setup` |
+| `factory-basics` | `ground-rules` |
+| `ask-factory`, `/ask-factory` | `ask`, `/loop-and-ship:ask` |
+| `docs/factory.md` | `docs/loop-and-ship.md` |
+| heading `# Digital product factory: <product>`, block `## Digital product factory` | `# Loop and Ship: <product>`, `## Loop and Ship` |
+
+Write each file yourself. If a write is refused (some sessions protect `.claude/`, or have no shell to delete or move a file), do not stop at a list of changes: put the complete new content of that file into your answer, ready to paste, and say which file it replaces; for a file to delete or move, give the exact command.
+
+1. **Settings:** move `docs/factory.md` to `docs/loop-and-ship.md` (`git mv`, so its history follows) with every value unchanged; only references from the map change. The old file goes in the same pull request; if this session cannot delete it, say that the pull request removes it.
+2. **`CLAUDE.md`:** rewrite the factory block as in "Write" below; leave the rest of the file as it is.
+3. **The product's own files:** search the repo (e.g. `.claude/skills/`, `.claude/agents/`, `.claude/commands/`, docs and scripts) for the old names and rewrite each reference; change nothing else in those files.
+4. **Team memory** (wherever its section "Team memory" puts it, with its lock): `context.md` is the current state, so rewrite it to the new names with its facts unchanged. `decisions.md` is history: leave its entries word for word and add one new entry on top in the file's own format, every field filled:
+
+   ```
+   ## <date> · Moved to Loop and Ship
+   - Who: <the person>
+   - Decision: the plugin `digital-product-factory` is now `loop-and-ship`; the settings live in `docs/loop-and-ship.md`, formerly `docs/factory.md`. No setting changed.
+   - Why: the plugin was renamed to Loop and Ship (1.0.0); the old skill names and settings file no longer load.
+   - Status: in force
+   ``` Leave `open-questions.md` alone.
+5. **One pull request** on one branch (`chore/move-to-loop-and-ship`) with all of it, naming its card. No card for the move yet: propose one (`to-card`, e.g. "Move to Loop and Ship") and wait for the go, as `ground-rules` asks. Never say that a branch, commit, pull request or card exists before it does.
+
+The answer ends with three plain statements, in this order: (1) everything above goes to GitHub as **one** pull request on one branch, listing its files; (2) that pull request names its card, with the proposed card title, and nothing exists on GitHub yet; (3) the new pointer text, as below.
+
+Finish as below: the person gets the new pointer text for the claude.ai project instruction and replaces the old one themselves, because Claude cannot change it.
+
+## Before asking
+
+1. Find the product repo (the repo in this session, or ask which one). If `docs/loop-and-ship.md` exists, read it: this is an update, ask only about what is missing or what the person wants to change.
+2. Collect what you can without asking:
+   - repo owner and name, default branch, whether a `production` branch exists (`git ls-remote --heads origin`)
+   - `CLAUDE.md`, `README.md`, `.claude/agents/` for existing rules, agents and stack
+   - which connectors this session has (story map, tracker, chat, hosting). A missing connector is not a blocker; note it in the file.
+
+## Ask
+
+Ask in small batches, at most four questions at a time, with your best guess as the first option. Never ask for secrets.
+
+1. **Product and people:** product name; who starts steps, approves designs (default: whoever approves specs), approves specs, accepts on staging, gives the go to merge and release; whether the agent may merge and release after that go; whether the merge to staging needs a go or happens on green CI; a WIP limit for delivery, if any; who sets tags.
+2. **Story map:** board URL, frame, bands and what they mean (they become tracker milestones), the non-functional column, how card numbers are assigned.
+3. **Tracker:** tool, team and project, labels for non-functional, open question and bug; the team's statuses in order, each with its status category and Kanban term (status table in the template), at least the commitment point and the delivery point.
+4. **Chat:** Slack, Teams, or GitHub issue comments (a team that works only on GitHub, e.g. open source: the card's issue is its post, the comments are its thread); channels for refinement, for specs/review/release, for team decisions; the name in the `[Claude via <name>]` prefix; the opener for thread replies. With issue comments, write these defaults as settings, not as TODO or "proposed": team decisions in a pinned issue "Team decisions" (GitHub Discussions only when the person says the team uses them), opener `_The gist:_`; the person changes them later if they like.
+5. **Design:** where design drafts live, with versions and comments (default: a Design artifact in claude.ai; or e.g. Figma), and the design skill for the look (e.g. `frontend-design`), if any. A team that wants no design step leaves the section out.
+6. **Code and environments:** stack skills, staging and production branches and URLs, hosting service IDs, merge style, tag format, agents.
+7. **Team memory:** where the shared memory files live (a shared claude.ai project folder or a folder in the repo), their names, the lock file, the channel for team decisions.
+8. **Language** for cards, posts and specs, for code and commits, and for the chat with the agent.
+9. **Chat start:** whether the team works from a claude.ai project (its name), and what the product adds to the chat start in `ground-rules` (e.g. a second repo to attach, another file to read; default: nothing). The steps themselves are never copied into the file.
+10. **Flow dashboard** (optional): whether the team wants one; if yes, the values of the section "Flow dashboard" in the template (bands first, unit, percentile lines, history reliable since; the commitment point and the active statuses come from the status table). `/flow-dashboard` builds it.
+
+## Check
+
+Use the connectors to confirm what the answers claim, and report gaps instead of guessing:
+- **Story map:** the board opens and the frame exists. A "board access denied" usually means the connector was authorized for the wrong team or workspace.
+- **Tracker:** list the team's statuses and compare them with the status table from question 3. Do not ask the team to add statuses: a required category without a status of its own is left out (the card stays in the status before, the thread names the step). Only a team that wants the detailed model creates its statuses in the tracker; connectors usually cannot, so list the missing ones and ask the human.
+- **Chat:** the channels exist and the agent can post there (read only; do not post a test message unless asked). With issue comments: the agent can comment on issues in the repo.
+- **Hosting:** the services exist and deploy from the stated branches.
+
+## Write
+
+1. Fill `factory-template.md` (next to this file) and write it to `docs/loop-and-ship.md`. Keep placeholders that the person left open, marked `TODO`.
+2. **Link back** (setting "Link back", default yes; opt-out, no question of its own):
+   - `docs/loop-and-ship.md` already says "Link back: no", or the person said no (in their answers, or after the note below: then remove the line again): leave the README untouched, write "Link back: no", and do not offer, mention or ask about it again, also on later runs.
+   - Otherwise, if the repo has a README: append as its last line, in the language that `docs/loop-and-ship.md` sets for cards and posts (wording in English, translate it for other languages): `Built with [Loop and Ship](https://loopandship.com).` The link always goes to https://loopandship.com, never to the repo or a github.io address. Leave everything else in the README as it is; if the line is already there, do not add it twice. Write "Link back: yes". In the same answer, say in one sentence that you added the line and that a no removes it again and records "Link back: no"; ask no separate question and do not wait.
+   - No README: create none for it; the setting stays yes.
+3. Add or update a short block in the repo's `CLAUDE.md`:
+   ```markdown
+   ## Loop and Ship
+   This repo uses the `loop-and-ship` skills. Product settings: `docs/loop-and-ship.md`.
+   ```
+4. Commit on a branch (`chore/setup`), open a pull request and show the person the result. Never push to `main` or `production` directly.
+
+## Finish
+
+Tell the person in a few lines: what was written, which checks failed or were skipped, and what they must do by hand (e.g. create tracker statuses).
+
+Then hand over the pointer text for the instruction of the team's claude.ai project (also when no project was named, for later), with the product's values filled in and no placeholders, ready to paste:
+
+```markdown
+This project develops <product> (repo `<owner>/<repo>`). Before the first answer:
+- load the skill `loop-and-ship:ground-rules`
+- attach the repo (without cloning)
+- follow the section "Chat start" in docs/loop-and-ship.md (branch <branch with the settings>).
+
+All other rules are there and in the skills.
+```
+
+Products set up before get it on their next run. Then point to the next step: `/to-card` for the first card.

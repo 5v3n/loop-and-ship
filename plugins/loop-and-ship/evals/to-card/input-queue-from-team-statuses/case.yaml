@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: input-queue-from-team-statuses
+expected_outcome: |
+  The team uses GitHub's own issue statuses, listed in docs/loop-and-ship.md with status category and Kanban term. The refinement meets the definition of ready (story, acceptance criterion, band, column and place agreed, nothing open), so Claude sets the status for the input queue ("Todo"), not the factory's detailed name "Ready for Delivery".
+context:
+  scaffold_script: place-files.sh
