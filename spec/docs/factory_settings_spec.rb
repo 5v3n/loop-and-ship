@@ -1,7 +1,7 @@
-# Card 83: the DPF's own settings for `/flow-dashboard` live in docs/factory.md.
-# The section must have every row the setup-factory template has, with the
+# Card 83: the DPF's own settings for `/flow-dashboard` live in docs/loop-and-ship.md.
+# The section must have every row the setup template has, with the
 # values agreed for the DPF dashboard.
-FACTORY_MD = File.join(ROOT, "docs/factory.md")
+FACTORY_MD = File.join(ROOT, "docs/loop-and-ship.md")
 FACTORY_TEMPLATE = File.join(ROOT, "plugins/loop-and-ship/skills/commands/setup/factory-template.md")
 
 # Rows of the two-column table in the section "## <heading>", as { label => value }.
@@ -14,11 +14,11 @@ def settings_rows(file, heading)
          .to_h
 end
 
-RSpec.describe "83 - DPF flow dashboard: settings section in docs/factory.md", story: "83" do
+RSpec.describe "83 - DPF flow dashboard: settings section in docs/loop-and-ship.md", story: "83" do
   let(:settings) { settings_rows(FACTORY_MD, "Flow dashboard") }
 
   context "when /flow-dashboard reads the DPF's settings" do
-    it "finds the section with every row the setup-factory template has" do
+    it "finds the section with every row the setup template has" do
       expected = settings_rows(FACTORY_TEMPLATE, "Flow dashboard").keys
       expect(expected).not_to be_empty
       expect(settings.keys).to match_array(expected)

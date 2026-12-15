@@ -90,7 +90,7 @@ Whoever asks Claude to run a step, in chat or anywhere else, needs a session wit
 
 ## Backlog
 
-The factory tracks itself (see [`docs/factory.md`](docs/factory.md); it moves to `docs/loop-and-ship.md` with the first `/loop-and-ship:setup` run here): open work lives in [GitHub Issues](https://github.com/5v3n/loop-and-ship/issues), ordered on the [story map](https://miro.com/app/board/uXjVEFBXO_k=/). New ideas become cards on your story map and in the backlog with `/to-card`. The factory rules make sure it all stays up to date while you move fast without breaking things.
+The factory tracks itself (see [`docs/loop-and-ship.md`](docs/loop-and-ship.md)): open work lives in [GitHub Issues](https://github.com/5v3n/loop-and-ship/issues), ordered on the [story map](https://miro.com/app/board/uXjVEFBXO_k=/). New ideas become cards on your story map and in the backlog with `/to-card`. The factory rules make sure it all stays up to date while you move fast without breaking things.
 
 ## Evals
 

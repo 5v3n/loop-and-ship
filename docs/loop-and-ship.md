@@ -1,6 +1,6 @@
-# Digital product factory: Digital Product Factory (DPF)
+# Loop and Ship: Loop and Ship
 
-Configuration for the `digital-product-factory` skills in this repo: the factory manages itself. Written by `/setup-factory` on 2026-12-07; edit by hand or run it again. No secrets in this file.
+Configuration for the `loop-and-ship` skills in this repo: the factory manages itself. Written by `/loop-and-ship:setup` on 2026-12-07; edit by hand or run it again. No secrets in this file.
 
 ## People
 
@@ -23,7 +23,7 @@ Accountabilities, not job titles: who holds each one is the team's working agree
 | WIP limit in refinement | none |
 | WIP limit in delivery | at most 3 cards from In Specification to In Development, in any number of card chats; the standing go for the spec starts only below it. Pull by type (Sven, control room, 2026-12-13): at most 2 of them are cards with evals (a card whose spec is eval cases); the third place goes only to a card without evals (settings, docs, landing page). Reason: on 2026-12-13 three cards with evals waited for eval runs on Sven's Mac at the same time. Holds from the next pull on; cards already in delivery stay. Experiment since 2026-12-12 (Sven, control room), review on 2026-12-19 with the flow dashboard: if waiting in Ready for Spec Review or Ready for Review grows, back to 2 |
 | WIP limit in review and release | at most 2 cards from Ready for Review to In Release. Full means release: a release costs a few commands, so accepted cards do not wait for others; bundle only cards that depend on each other, and name the dependency on the card (Sven, control room, 2026-12-12) |
-| Agents or chats | one control-room chat (claude.ai project "DPF - Digital Product Factory") and any number of standing card chats; the WIP limit in delivery counts cards, not chats |
+| Agents or chats | one control-room chat (claude.ai project "Loop and Ship") and any number of standing card chats; the WIP limit in delivery counts cards, not chats |
 | Sets release tags | Sven Kräuter (agents may not create tags or releases, see README "Releases") |
 
 Address line in posts: `(Sven)`. Agent messages start with `[Claude via Sven]`.
@@ -149,16 +149,16 @@ Issues, comments, cards and scenarios in English. Code, skills, docs and commit 
 
 ## Chat start
 
-Every chat in this project takes the chat start in `factory-basics` before its first answer, on any model; the claude.ai project instruction "DPF - Digital Product Factory" only points here (cards 110 and 113). Product addition: read this file from `main`; `production` is the default branch and lags behind.
+Every chat in this project takes the chat start in `ground-rules` before its first answer, on any model; the claude.ai project instruction "Loop and Ship" only points here (cards 110 and 113). Product addition: read this file from `main`; `production` is the default branch and lags behind.
 
 ## Project rules
 
 - **Never directly on `main` or `production`:** branch from `main`, pull request to `main`, Sven merges (or the agent after his explicit go). GitHub proposes `production` as the target of a new pull request: always change it to `main`.
-- **Settings from `main`:** `production` is the default branch, so a fresh clone and the GitHub API without `ref` give the released state. Read `docs/factory.md` and the team memory's sources from `main` (e.g. `gh api repos/5v3n/loop-and-ship/contents/docs/factory.md?ref=main`).
+- **Settings from `main`:** `production` is the default branch, so a fresh clone and the GitHub API without `ref` give the released state. Read `docs/loop-and-ship.md` and the team memory's sources from `main` (e.g. `gh api repos/5v3n/loop-and-ship/contents/docs/loop-and-ship.md?ref=main`).
 - **Every skill change** raises the version in `plugins/loop-and-ship/.claude-plugin/plugin.json` (patch for wording, minor for new behaviour, major for breaking renames) and adds a section to `CHANGELOG.md` in the same pull request.
 - **Spec = eval.** For a skill card the failing spec is one or more eval cases in `plugins/loop-and-ship/evals/<skill>/<case-name>/` (`case.yaml`, `prompt.md`, `graders/`, input files in `files/` placed by `place-files.sh`), in the layout `skill-creator` writes and `claude plugin eval` runs. Not in the skill's own folder: the CLI refuses an eval directory inside `skills/`, and the whole plugin under test is what users get. Run: see README, "Evals". Red = the skill text on `main` fails the graders; green = the branch's skill text passes them. The eval commit comes before the skill change and is approved first (see `story-first`).
 - **Evals before the merge.** Nothing is merged into `main` before the card's evals are green on the branch and Sven has accepted the pull request. The pull request reports the eval results (pass rate with and without the change). `production` is the second gate: nothing reaches users before Sven fast-forwards it at release.
 - **Eval pre-flight before any eval request to Sven** (from #52, Kaizen; card chat 2, 2026-12-12: 1.31 USD of green runs tested 0.14.0 because the commit was never pushed, and a case with an invalid grader dropped out silently): before asking Sven to run evals on his Mac, (1) the local branch equals the pushed branch (`git status` clean, no commits ahead of `origin`), (2) the version in `plugin.json` is the one the pull request names, (3) every case loads on exactly the pushed commit: `bin/eval` checks this itself with a free validation run (`--max-cost-usd 0`) and stops at any `✗ invalid case.yaml`; in a cloud session, run that validation by hand before asking. Name the commit hash in the request.
 - **Evals with `bin/eval`, never in a shared working copy** (from #52, Kaizen; 2026-12-12, 16:51: release commands from the control room ran `git checkout main` in Sven's checkout while a card chat's red pilot ran in it, and two arms of the run were lost). `bin/eval <NN> <branch> [flags]` runs a card's evals in a git worktree of its own, next to the repo (`../worktrees/<NN>`, or `$DPF_WORKTREES/<NN>`), at the commit pushed to that branch, and makes the free validation run (pre-flight step 3) before the paid one; an invalid case stops it. On Sven's Mac the worktrees land in `~/Dropbox/Claude/Digital Product Factory/worktrees/<NN>`, readable through the device bridge. An eval request to Sven names the `bin/eval` call with its flags. Release commands never check out or pull (see "Release extras").
-- **Lessons from products** (e.g. PhoDoodle3000, Team-Scan) come as a pull request with `Source: <product>` in the CHANGELOG. Before the merge, check them critically: contradictions with central rules, product-specific values that belong in a product's `docs/factory.md`, and the same names everywhere.
-- **Rules for posts and threads** live only in `factory-basics`, section "Talk in the chat". Commands only name their step.
+- **Lessons from products** (e.g. PhoDoodle3000, Team-Scan) come as a pull request with `Source: <product>` in the CHANGELOG. Before the merge, check them critically: contradictions with central rules, product-specific values that belong in a product's `docs/loop-and-ship.md`, and the same names everywhere.
+- **Rules for posts and threads** live only in `ground-rules`, section "Talk in the chat". Commands only name their step.
