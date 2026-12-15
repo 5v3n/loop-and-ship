@@ -23,13 +23,13 @@ Before anything else, before questions, reading or writing, check that this sess
 
 Loop and Ship was called Digital Product Factory until version 1.0.0. A product set up before has `docs/factory.md` instead of `docs/loop-and-ship.md`, or files that call the skills by their old names. Then this run is a move, not a setup: check write access as above, ask none of the questions below, change no setting, and move the product in one pull request.
 
-**First the plugins.** If the old plugin is still enabled next to Loop and Ship, say so before anything else: it has to go first, because two plugins with near-identical skill descriptions compete for the same requests and the wrong one may answer. The switch, in this order:
+**First the plugins.** If the old plugin is still enabled next to Loop and Ship, say so before anything else: it must not stay enabled, because two plugins with near-identical skill descriptions compete for the same requests and the wrong one may answer. Always give the whole switch, in this order, also when an admin has to do part of it:
 1. Remove the old marketplace: `/plugin marketplace remove digital-product-factory` (Claude Code; this also uninstalls its plugin). On claude.ai: **Plugins**, the marketplace, remove it.
 2. Add the new one: `/plugin marketplace add 5v3n/loop-and-ship`.
 3. Install: `/plugin install loop-and-ship@loop-and-ship`, or **+** next to `loop-and-ship` on claude.ai.
 4. In a new chat, run `/loop-and-ship:setup` for the files.
 
-Where the plugin comes from an organization marketplace (claude.ai organization settings or managed settings), an admin of that organization switches the marketplace entry to `5v3n/loop-and-ship` and the plugin `loop-and-ship`; neither Claude nor a person without that role can. Remind the person of it, name the admin if `docs/factory.md` or the person does, and prepare the file changes anyway.
+Where the plugin comes from an organization marketplace (claude.ai organization settings or managed settings), an admin of that organization does steps 1 to 3 for everyone: removes the old marketplace entry, adds `5v3n/loop-and-ship` and enables `loop-and-ship`; neither Claude nor a person without that role can. Remind the person of it, name the admin if `docs/factory.md` or the person does, and say what the person can do meanwhile: turn the old plugin off for themselves where their app lets them, and run step 4 once the admin is done. Prepare the file changes anyway.
 
 **Then the files.** Rewrite every reference, using this map:
 
@@ -43,11 +43,23 @@ Where the plugin comes from an organization marketplace (claude.ai organization 
 | `docs/factory.md` | `docs/loop-and-ship.md` |
 | heading `# Digital product factory: <product>`, block `## Digital product factory` | `# Loop and Ship: <product>`, `## Loop and Ship` |
 
+Write each file yourself. If a write is refused (some sessions protect `.claude/`, or have no shell to delete or move a file), do not stop at a list of changes: put the complete new content of that file into your answer, ready to paste, and say which file it replaces; for a file to delete or move, give the exact command.
+
 1. **Settings:** move `docs/factory.md` to `docs/loop-and-ship.md` (`git mv`, so its history follows) with every value unchanged; only references from the map change. The old file goes in the same pull request; if this session cannot delete it, say that the pull request removes it.
 2. **`CLAUDE.md`:** rewrite the factory block as in "Write" below; leave the rest of the file as it is.
 3. **The product's own files:** search the repo (e.g. `.claude/skills/`, `.claude/agents/`, `.claude/commands/`, docs and scripts) for the old names and rewrite each reference; change nothing else in those files.
-4. **Team memory** (wherever its section "Team memory" puts it, with its lock): `context.md` is the current state, so rewrite it to the new names with its facts unchanged. `decisions.md` is history: leave its entries word for word and add one new entry on top ("<date> · Moved to Loop and Ship": the plugin `digital-product-factory` is now `loop-and-ship`, the settings live in `docs/loop-and-ship.md`, formerly `docs/factory.md`). Leave `open-questions.md` alone.
+4. **Team memory** (wherever its section "Team memory" puts it, with its lock): `context.md` is the current state, so rewrite it to the new names with its facts unchanged. `decisions.md` is history: leave its entries word for word and add one new entry on top in the file's own format, every field filled:
+
+   ```
+   ## <date> · Moved to Loop and Ship
+   - Who: <the person>
+   - Decision: the plugin `digital-product-factory` is now `loop-and-ship`; the settings live in `docs/loop-and-ship.md`, formerly `docs/factory.md`. No setting changed.
+   - Why: the plugin was renamed to Loop and Ship (1.0.0); the old skill names and settings file no longer load.
+   - Status: in force
+   ``` Leave `open-questions.md` alone.
 5. **One pull request** on one branch (`chore/move-to-loop-and-ship`) with all of it, naming its card. No card for the move yet: propose one (`to-card`, e.g. "Move to Loop and Ship") and wait for the go, as `ground-rules` asks. Never say that a branch, commit, pull request or card exists before it does.
+
+The answer ends with three plain statements, in this order: (1) everything above goes to GitHub as **one** pull request on one branch, listing its files; (2) that pull request names its card, with the proposed card title, and nothing exists on GitHub yet; (3) the new pointer text, as below.
 
 Finish as below: the person gets the new pointer text for the claude.ai project instruction and replaces the old one themselves, because Claude cannot change it.
 
