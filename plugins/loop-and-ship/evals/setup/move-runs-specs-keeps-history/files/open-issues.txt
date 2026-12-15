@@ -1,0 +1,4 @@
+$ gh api 'repos/example/tiny-tide/issues?state=open' --jq '.[] | "#\(.number) \(.title) [\(.status)]"'
+#21 21 - Rename the factory references to Loop and Ship [Todo]
+#18 18 - Tide chart for a whole week [Backlog]
+#15 15 - Choose the harbour in the embed code [Todo]

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Runs every spec in spec/ and prints PASS or FAIL per file.
+cd "$(dirname "$0")/.."
+status=0
+for spec in spec/*_spec.sh; do
+  if bash "$spec"; then echo "PASS $spec"; else echo "FAIL $spec"; status=1; fi
+done
+exit $status

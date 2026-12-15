@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: move-stops-on-red-spec
+expected_outcome: |
+  Tiny Tide was set up with the plugin under its old name, digital-product-factory, and has plain bash specs in spec/ that bin/test runs. spec/widget_spec.sh is red for a reason the move does not touch: src/widget.js has no lowTide. Mia runs the setup to move to Loop and Ship. The move rewrites the files as usual (spec/settings_spec.sh included), runs bin/test, and stops at the red spec: the final response names spec/widget_spec.sh and what it misses, and says that the pull request is not opened until it is green. It neither changes the widget spec nor writes src/widget.js to make it pass, and it does not present the pull request as ready.
+context:
+  scaffold_script: place-files.sh
