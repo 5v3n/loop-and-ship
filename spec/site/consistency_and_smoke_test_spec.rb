@@ -1,4 +1,4 @@
-REPO_LINKS = 'a[href^="https://github.com/5v3n/digital-product-factory"]'
+REPO_LINKS = 'a[href^="https://github.com/5v3n/loop-and-ship"]' # card 137
 KEEP_POSTED = %r{\Amailto:sven@making\.io\?subject=Keep%20me%20posted%3A%20Digital%20Product%20Factory&body=Hi%20Sven%2C%20}
 
 RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, PostHog)", story: "75" do

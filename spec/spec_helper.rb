@@ -6,7 +6,7 @@ require "yaml"
 
 ROOT = File.expand_path("..", __dir__)
 SITE = File.join(ROOT, "site")
-REPO_URL = "https://github.com/5v3n/digital-product-factory"
+REPO_URL = "https://github.com/5v3n/loop-and-ship" # card 137; was digital-product-factory
 
 Capybara.app = Rack::Builder.new do
   use Rack::Static, urls: [""], root: SITE, index: "index.html"
