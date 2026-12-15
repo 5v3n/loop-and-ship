@@ -6,7 +6,7 @@ RSpec.describe "69 - DPF landing page on GitHub Pages", story: "69" do
       within("[data-testid=hero]") do
         expect(page).to have_css("h1", exact_text: "Multiplayer AI for your product team")
         expect(page).to have_text(
-          "The Digital Product Factory puts Claude into your team's chat: you talk in the thread, " \
+          "Loop and Ship (formerly Digital Product Factory) puts Claude into your team's chat: you talk in the thread, " \
           "Claude does every step, and your approvals decide what gets built and what goes live."
         )
         expect(page).to have_link("Set up the factory", href: "#start")
@@ -46,7 +46,7 @@ RSpec.describe "69 - DPF landing page on GitHub Pages", story: "69" do
         expect(all("h3").map(&:text)).to eq(
           ["Your organization on claude.ai", "Your own claude.ai account", "Claude Code"]
         )
-        expect(page).to have_text("/plugin marketplace add 5v3n/digital-product-factory")
+        expect(page).to have_text("/plugin marketplace add 5v3n/loop-and-ship")
         expect(page).to have_text("/plugin install digital-product-factory@digital-product-factory")
         expect(page).to have_text('"Set up the factory for my product."')
       end
