@@ -2,7 +2,7 @@
 
 All notable changes to the `digital-product-factory` plugin. Versions match `plugins/digital-product-factory/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
-## 0.19.0 (2026-12-13)
+## 0.19.0 (2026-12-15)
 
 - **Link back from products** (`setup-factory`, opt-out): when it writes `docs/factory.md`, the setup also appends one line to the product's README, in the language set for cards and posts: "Built with [Loop and Ship](https://loopandship.com)." It says so in one sentence in the same answer and asks no separate question; a no afterwards removes the line again. A no leaves the README untouched and is recorded as "Link back: no", so later runs do not offer it again. A product without a README gets no new file for it. The link goes to https://loopandship.com (the factory's public name and address since 108), not to the repo or the github.io address, which breaks with the repo rename (137). Template: new setting "Link back" (default yes) under "Code and environments".
 - Evals: `setup-factory/link-back-added-with-note`, `setup-factory/link-back-no-leaves-readme` and the guard `setup-factory/link-back-no-not-offered-again`.
