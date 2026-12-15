@@ -21,7 +21,7 @@ Before anything else, before questions, reading or writing, check that this sess
 
 ## Move from the old plugin
 
-Loop and Ship was called Digital Product Factory until version 1.0.0. A product set up before has `docs/factory.md` instead of `docs/loop-and-ship.md`, or files that call the skills by their old names. Then this run is a move, not a setup: check write access as above, ask none of the questions below, change no setting, and move the product in one pull request.
+Loop and Ship was called Digital Product Factory until version 0.19.0. A product set up before has `docs/factory.md` instead of `docs/loop-and-ship.md`, or files that call the skills by their old names. Then this run is a move, not a setup: check write access as above, ask none of the questions below, change no setting, and move the product in one pull request.
 
 **First the plugins.** If the old plugin is still enabled next to Loop and Ship, say so before anything else: it must not stay enabled, because two plugins with near-identical skill descriptions compete for the same requests and the wrong one may answer. Always give the whole switch, in this order, also when an admin has to do part of it:
 1. Remove the old marketplace: `/plugin marketplace remove digital-product-factory` (Claude Code; this also uninstalls its plugin). On claude.ai: **Plugins**, the marketplace, remove it.
@@ -54,7 +54,7 @@ Write each file yourself. If a write is refused (some sessions protect `.claude/
    ## <date> · Moved to Loop and Ship
    - Who: <the person>
    - Decision: the plugin `digital-product-factory` is now `loop-and-ship`; the settings live in `docs/loop-and-ship.md`, formerly `docs/factory.md`. No setting changed.
-   - Why: the plugin was renamed to Loop and Ship (1.0.0); the old skill names and settings file no longer load.
+   - Why: the plugin was renamed to Loop and Ship (0.20.0); the old skill names and settings file no longer load.
    - Status: in force
    ``` Leave `open-questions.md` alone.
 5. **One pull request** on one branch (`chore/move-to-loop-and-ship`) with all of it, naming its card. No card for the move yet: propose one (`to-card`, e.g. "Move to Loop and Ship") and wait for the go, as `ground-rules` asks. Never say that a branch, commit, pull request or card exists before it does.
