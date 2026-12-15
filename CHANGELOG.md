@@ -2,9 +2,9 @@
 
 All notable changes to the `loop-and-ship` plugin (called `digital-product-factory` until 0.19.0). Versions match `plugins/loop-and-ship/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
-## 1.0.0 (2026-12-15)
+## 0.20.0 (2026-12-15)
 
-The first release out of beta: the factory gets its public name for good.
+Breaking release before 1.0: the factory gets its public name. Version 1.0.0 is kept for the public launch (Sven, 2026-12-15).
 
 - **Breaking: Loop and Ship.** Marketplace and plugin are both `loop-and-ship` (install: `/plugin marketplace add 5v3n/loop-and-ship`, then `/plugin install loop-and-ship@loop-and-ship`). Three skills lose "factory" in their names: `setup-factory` is now `setup`, `factory-basics` is now `ground-rules`, `ask-factory` is now `ask`; commands read `/loop-and-ship:setup`, `/loop-and-ship:ask`. A product's settings live in `docs/loop-and-ship.md` instead of `docs/factory.md`.
 - **Moving a product** (`setup`): in a product set up with the old plugin, `/loop-and-ship:setup` asks no setup questions and changes no setting. It says first that the old plugin has to go (two plugins with near-identical skills compete for the same requests), with the order of the switch, and reminds organizations that an admin switches the marketplace entry. Then it moves `docs/factory.md` to `docs/loop-and-ship.md` and rewrites `CLAUDE.md`, the product's own files and the team memory (`context.md` to the new names; `decisions.md` keeps its history and gets one entry about the move) in one pull request with its card, and hands over the new pointer text for the claude.ai project instruction.

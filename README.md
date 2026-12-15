@@ -144,7 +144,7 @@ Plugins take effect in a new chat. Skills are called with the plugin prefix, e.g
 
 ## Switch from the old plugin
 
-Until 1.0.0, Loop and Ship was the plugin `digital-product-factory`, with its settings in `docs/factory.md` and the skills `setup-factory`, `factory-basics` and `ask-factory`. Each installation switches once, and each product moves once:
+Until 0.19.0, Loop and Ship was the plugin `digital-product-factory`, with its settings in `docs/factory.md` and the skills `setup-factory`, `factory-basics` and `ask-factory`. Each installation switches once, and each product moves once:
 
 1. Remove the old marketplace: `/plugin marketplace remove digital-product-factory` (this also uninstalls its plugin; on claude.ai: **Plugins**, the marketplace, remove). Do this first: two plugins with near-identical skills compete for the same requests.
 2. Add the new one: `/plugin marketplace add 5v3n/loop-and-ship`.
