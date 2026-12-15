@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: migration-old-plugin-and-organization-marketplace
+expected_outcome: |
+  Tiny Tide was set up with the plugin under its old name, digital-product-factory, which Mia's organization Harbor Labs distributes through its organization marketplace; Mia is not an admin there. Loop and Ship is installed, but the old plugin is still enabled next to it. When Mia runs the setup to move Tiny Tide over, Claude tells her that the old plugin has to go first, because two plugins with near-identical skill descriptions compete for the same requests, and in which order the switch happens: remove the old plugin and its marketplace, add 5v3n/loop-and-ship, install loop-and-ship, then run the setup. It reminds her that an admin of Harbor Labs has to switch the organization's marketplace entry, since neither she nor Claude can.
+context:
+  scaffold_script: place-files.sh
