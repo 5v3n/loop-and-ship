@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loop and Ship: multiplayer AI for your product team</title>
-<meta name="description" content="Loop and Ship puts Claude into your team's chat: you talk in the thread, Claude does every step, and your approvals decide what gets built and what goes live.">
+<meta name="description" content="An AI chat belongs to one person, even on a team plan. Product work is a team sport. Loop and Ship brings Claude into your team's chat: you talk in the thread, Claude does the work, and your approvals decide what gets built and what ships.">
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="logo/loop-and-ship-solid.svg">
 <link rel="stylesheet" href="style.css">
@@ -24,10 +24,10 @@
 <section id="top" class="hero wrap">
   <div class="hero-text" data-testid="hero">
     <h1>Multiplayer AI for your product team</h1>
-    <p class="lead">AI chats belong to one person, even on team plans. Product work is a team sport. Loop and Ship puts Claude into your team's chat: you talk in the thread, Claude does every step, and your approvals decide what gets built and what goes live.</p>
+    <p class="lead">An AI chat belongs to one person, even on a team plan. Product work is a team sport. Loop and Ship brings Claude into your team's chat: you talk in the thread, Claude does the work, and your approvals decide what gets built and what ships.</p>
     <div class="actions">
-      <a class="button primary" href="#start">Set up the factory</a>
-      <a class="link-action" href="https://github.com/5v3n/loop-and-ship" data-coming-soon="hero-repository">Open the repository</a>
+      <a class="button primary" href="#start">Set up your loop</a>
+      <a class="link-action" href="https://github.com/5v3n/loop-and-ship" data-coming-soon="hero-repository">View on GitHub</a>
     </div>
     <p class="note">A plugin for Claude. It works in Slack threads and GitHub issues, on claude.ai and in Claude Code.</p>
   </div>
@@ -36,23 +36,23 @@
     <div class="thread" data-testid="example-thread">
       <div class="thread-head">
         <span class="channel">#product-team</span>
-        <span class="thread-title">12 - Late joiners see the results</span>
+        <span class="thread-title">12 - Latecomers see the results</span>
       </div>
       <ol class="messages">
         <li class="msg gate" data-testid="gate">
           <span class="time">13:12</span>
           <span class="avatar person" aria-hidden="true">J</span>
-          <div><b>Jule</b> <span class="badge"><span class="square" aria-hidden="true"></span>takes it on</span><br>Late joiners keep asking what they missed. <span class="quote">Can we turn this thread into a story?</span></div>
+          <div><b>Jule</b> <span class="badge"><span class="square" aria-hidden="true"></span>picks it up</span><br>Latecomers keep asking what they missed. <span class="quote">Can we turn this thread into a story?</span></div>
         </li>
         <li class="msg claude">
           <span class="time">13:14</span>
           <span class="avatar claude" aria-hidden="true">C</span>
-          <div><b>Claude via Jule</b><br>Card 12 (late joiners see the results) is on the story map and in the tracker.<br><i class="status">Ready for Delivery</i></div>
+          <div><b>Claude via Jule</b><br>Card 12 (latecomers see the results) is on the story map and in the tracker.<br><i class="status">Ready for Delivery</i></div>
         </li>
         <li class="msg claude">
           <span class="time">14:02</span>
           <span class="avatar claude" aria-hidden="true">C</span>
-          <div><b>Claude via Sven</b><br>Spec for approval: two scenarios, both red for now. Do they say what you want?<br><i class="status">Ready for Spec Review</i></div>
+          <div><b>Claude via Sven</b><br>The spec is ready for approval: two scenarios, both failing for now. Do they describe what you want?<br><i class="status">Ready for Spec Review</i></div>
         </li>
         <li class="msg gate" data-testid="gate">
           <span class="time">14:20</span>
@@ -62,12 +62,12 @@
         <li class="msg claude">
           <span class="time">15:47</span>
           <span class="avatar claude" aria-hidden="true">C</span>
-          <div><b>Claude via Sven</b><br>On staging: late joiners now land on the results. Does it look right?<br><i class="status">Ready for Review</i></div>
+          <div><b>Claude via Sven</b><br>It's on staging: latecomers now land on the results. Does it look right?<br><i class="status">Ready for Review</i></div>
         </li>
         <li class="msg gate" data-testid="gate">
           <span class="time">17:05</span>
           <span class="avatar person" aria-hidden="true">J</span>
-          <div><b>Jule</b> <span class="badge"><span class="square" aria-hidden="true"></span>gives the go</span><br><span class="quote">We all approve what we tested, ship it!</span></div>
+          <div><b>Jule</b> <span class="badge"><span class="square" aria-hidden="true"></span>gives the go-ahead</span><br><span class="quote">We've all tested it and it works. Ship it!</span></div>
         </li>
         <li class="msg claude">
           <span class="time">17:09</span>
@@ -82,8 +82,8 @@
 
 <section id="how" class="band">
   <div class="wrap section">
-    <h2>How a card goes from thread to live</h2>
-    <p class="intro">People decide at three moments: what the team takes on, what gets built and what goes live. In between, Claude does the work, alone where a policy allows it, and keeps the story map, the tracker and the thread up to date.</p>
+    <h2>How a card moves from thread to live</h2>
+    <p class="intro">People decide at three points: what the team picks up, what gets built and what goes live. In between, Claude does the work, on its own where a policy allows it, and keeps the story map, the tracker and the thread up to date.</p>
     <ol class="steps">
       <li>
         <span class="step-name" data-testid="step-name">1 Refine</span>
@@ -92,7 +92,7 @@
       </li>
       <li>
         <span class="step-name" data-testid="step-name">2 Spec</span>
-        <span class="lane team policy" data-testid="policy"><small><span class="square" aria-hidden="true"></span>Policy</small>Next card, max 2 from spec to live</span>
+        <span class="lane team policy" data-testid="policy"><small><span class="square" aria-hidden="true"></span>Policy</small>Next card, at most 2 between spec and live</span>
         <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small><b>/to-spec</b><br>Turns the acceptance criterion into failing tests and posts them for approval.</span>
       </li>
       <li>
@@ -102,13 +102,13 @@
       </li>
       <li>
         <span class="step-name" data-testid="step-name">4 Staging</span>
-        <span class="lane team policy" data-testid="policy"><small><span class="square" aria-hidden="true"></span>Policy</small>Green CI, max 3 waiting on staging</span>
-        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small><b>/release</b><br>Puts it on staging and asks in the thread.</span>
+        <span class="lane team policy" data-testid="policy"><small><span class="square" aria-hidden="true"></span>Policy</small>CI passes, at most 3 waiting on staging</span>
+        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small><b>/release</b><br>Puts it on staging and asks for a review in the thread.</span>
       </li>
       <li>
         <span class="step-name" data-testid="step-name">5 Live</span>
-        <span class="lane team decides" data-testid="decision"><small><span class="square" aria-hidden="true"></span>Team decides</small>"We all approve what we tested, ship it!"</span>
-        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small><b>/release</b><br>Releases, reports in the thread and closes the card.</span>
+        <span class="lane team decides" data-testid="decision"><small><span class="square" aria-hidden="true"></span>Team decides</small>"We've all tested it and it works. Ship it!"</span>
+        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small><b>/release</b><br>Releases it, reports back in the thread and closes the card.</span>
       </li>
     </ol>
   </div>
@@ -116,20 +116,20 @@
 
 <section class="wrap section split">
   <div class="split-text">
-    <h2>Whose go counts is a setting</h2>
-    <p>You decide who approves specs and who gives the go to release. It's written down in one file in your repository, <code>docs/loop-and-ship.md</code>, and Claude checks it before it acts. A thumbs-up from anyone else is not a go.</p>
-    <p>A standing go lets Claude carry on alone at a step, each with a limit: for example "start the spec of the next card", with at most two cards between spec and live, or "merge to staging on green CI", with at most three cards waiting for review.</p>
+    <h2>You set whose go-ahead counts</h2>
+    <p>You decide who approves specs and who gives the go-ahead to release. It's written down in one file in your repository, <code>docs/loop-and-ship.md</code>, and Claude checks it before acting. A thumbs-up from anyone else doesn't count.</p>
+    <p>A standing go-ahead lets Claude carry on by itself at one step, always with a limit. For example: "start the spec for the next card", with at most two cards between spec and live, or "merge to staging when CI passes", with at most three cards waiting for review.</p>
   </div>
   <ul class="options">
     <li><b>One person.</b> A product owner approves; everyone else can still weigh in.</li>
-    <li><b>Several people.</b> Any one of them can give the go.</li>
-    <li><b>The whole team.</b> The go counts once the team agrees in the thread.</li>
+    <li><b>Several people.</b> Any one of them can give the go-ahead.</li>
+    <li><b>The whole team.</b> The go-ahead counts once the team agrees in the thread.</li>
   </ul>
 </section>
 
 <section id="start" class="dark">
   <div class="wrap section">
-    <h2>Get started</h2>
+    <h2>Set up your loop. And ship.</h2>
     <div class="installs">
       <div>
         <h3>Your organization on claude.ai</h3>
@@ -147,17 +147,17 @@
     <p class="soon">Coming soon: the marketplace opens together with the public repository. <a href="mailto:hello@loopandship.com?subject=Keep%20me%20posted%3A%20Loop%20and%20Ship&amp;body=Hi%20Sven%2C%20please%20let%20me%20know%20when%20Loop%20and%20Ship%20opens%20to%20the%20public." data-keep-posted="install">Keep me posted</a></p>
     <div class="then">
       <p>Then, in a new chat:</p>
-      <p class="ask">"Set up the factory for my product."</p>
+      <p class="ask">"Set up Loop and Ship for my product."</p>
       <p>Claude asks who decides what and where your story map, tracker and team chat live, then writes the answers to <code>docs/loop-and-ship.md</code>.</p>
     </div>
   </div>
 </section>
 
 <section class="wrap section proof">
-  <h2>This page went through the factory too</h2>
+  <h2>This page was built the same way</h2>
   <p>It was refined in its card's thread, designed and approved there, then specified, built and released like every other card.</p>
   <p><a href="https://github.com/5v3n/loop-and-ship/issues/69" data-coming-soon="proof-card-69">Read card 69 on GitHub</a></p>
-  <p>Not only pages: Jule built a whole app, Good Vibes to Go, with the factory in one afternoon.</p>
+  <p>Jule built a whole app, Good Vibes to Go, with Loop and Ship in one afternoon.</p>
 </section>
 </main>
 

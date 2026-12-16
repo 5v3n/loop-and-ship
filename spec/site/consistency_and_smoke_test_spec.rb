@@ -20,7 +20,7 @@ RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, 
 
   context "when someone wants to know how a card moves" do
     it "names three moments people decide" do
-      expect(page).to have_text("People decide at three moments")
+      expect(page).to have_text("People decide at three points") # card 152
     end
 
     it "shows each decision in the step after Claude asks for it, in the words of the README diagram" do
@@ -30,14 +30,14 @@ RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, 
       expect(decisions[1]).to be_nil
       expect(decisions[2]).to include("Spec looks good, go build it")
       expect(decisions[3]).to be_nil
-      expect(decisions[4]).to include("We all approve what we tested, ship it!")
+      expect(decisions[4]).to include("We've all tested it and it works. Ship it!") # card 152
       expect(page).not_to have_text("Clicked through it")
     end
 
     it "shows the policies of the README diagram in the steps where Claude carries on alone" do
       policies = all("#how .steps > li").map { |step| step.first("[data-testid=policy]", minimum: 0)&.text }
-      expect(policies[1]).to include("Next card, max 2 from spec to live")
-      expect(policies[3]).to include("Green CI, max 3 waiting on staging")
+      expect(policies[1]).to include("Next card, at most 2 between spec and live") # card 152
+      expect(policies[3]).to include("CI passes, at most 3 waiting on staging") # card 152
       expect([policies[0], policies[2], policies[4]]).to eq([nil, nil, nil])
     end
   end
@@ -53,7 +53,7 @@ RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, 
 
   context "when someone asks who decides" do
     it "gives the standing go for the next spec as an example, with its limit" do
-      expect(page).to have_text("start the spec of the next card")
+      expect(page).to have_text("start the spec for the next card") # card 152
     end
   end
 
