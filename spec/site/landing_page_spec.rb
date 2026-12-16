@@ -6,11 +6,11 @@ RSpec.describe "69 - DPF landing page on GitHub Pages", story: "69" do
       within("[data-testid=hero]") do
         expect(page).to have_css("h1", exact_text: "Multiplayer AI for your product team")
         expect(page).to have_text(
-          "Loop and Ship puts Claude into your team's chat: you talk in the thread, " \
-          "Claude does every step, and your approvals decide what gets built and what goes live."
+          "Loop and Ship brings Claude into your team's chat: you talk in the thread, " \
+          "Claude does the work, and your approvals decide what gets built and what ships." # card 152
         )
-        expect(page).to have_link("Set up the factory", href: "#start")
-        expect(page).to have_link("Open the repository", href: REPO_URL)
+        expect(page).to have_link("Set up your loop", href: "#start") # card 152
+        expect(page).to have_link("View on GitHub", href: REPO_URL) # card 152
       end
     end
 
@@ -20,7 +20,7 @@ RSpec.describe "69 - DPF landing page on GitHub Pages", story: "69" do
         expect(gates.size).to eq(3)
         expect(gates[0]).to include("Can we turn this thread into a story?")
         expect(gates[1]).to include("Spec looks good, go build it.")
-        expect(gates[2]).to include("We all approve what we tested, ship it!")
+        expect(gates[2]).to include("We've all tested it and it works. Ship it!") # card 152
         expect(page).to have_text("Live since 17:09.")
       end
     end
@@ -35,7 +35,7 @@ RSpec.describe "69 - DPF landing page on GitHub Pages", story: "69" do
 
   context "when someone asks who decides" do
     it "says that whose go counts is a setting" do
-      expect(page).to have_css("h2", exact_text: "Whose go counts is a setting")
+      expect(page).to have_css("h2", exact_text: "You set whose go-ahead counts") # card 152
       expect(page).to have_text("docs/loop-and-ship.md")
     end
   end
@@ -48,7 +48,7 @@ RSpec.describe "69 - DPF landing page on GitHub Pages", story: "69" do
         )
         expect(page).to have_text("/plugin marketplace add 5v3n/loop-and-ship")
         expect(page).to have_text("/plugin install loop-and-ship@loop-and-ship")
-        expect(page).to have_text('"Set up the factory for my product."')
+        expect(page).to have_text('"Set up Loop and Ship for my product."') # card 152
       end
     end
   end
