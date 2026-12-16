@@ -24,7 +24,8 @@ RSpec.describe "137 - Rename repo, landing page and README to Loop and Ship", st
         visit path
         aggregate_failures do
           expect(page.title).to include(NEW_NAME)
-          expect(page).to have_css(".brand", exact_text: NEW_NAME)
+          # since card 150 the brand is the drawn name, "loop and ship" in lower case
+          expect(page).to have_css(".brand [role=img][aria-label='#{NEW_NAME.downcase}']", visible: :all)
           # hrefs decoded (mailto subject and body included): the name hides URL-encoded there
           hrefs = all("a[href]").map { |a| CGI.unescape(a[:href].to_s) }.join(" ")
           total, bare = old_name_mentions("#{page.title} #{page.text} #{hrefs}")

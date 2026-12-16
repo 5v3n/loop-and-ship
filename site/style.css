@@ -26,6 +26,9 @@
   --paper: #F5F6FA;
   --white: #FFFFFF;
   --line: #DCE0EC;
+  --green: #0A7F45;
+  --green-dark: #086637;
+  --green-on-ink: #5BD68F;
   --blue: #2B48E0;
   --blue-dark: #1C2F9E;
   --blue-wash: #ECEFFD;
@@ -65,7 +68,9 @@ h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-stretch: 125%; }
   display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between;
 }
 .bar a { color: var(--ink); text-decoration: none; }
-.brand { font-weight: 800; font-stretch: 125%; font-size: 18px; letter-spacing: -0.01em; }
+/* Logo: the line loop and the drawn name (card 150, style guide /styleguide) */
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand svg { display: block; flex: none; }
 .bar nav { display: flex; gap: 28px; font-size: 16px; }
 
 /* Hero */
@@ -231,3 +236,93 @@ h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-stretch: 125%; }
 .soon-actions .button { font: inherit; cursor: pointer; background: none; }
 .soon-actions .button.primary { background: var(--blue); }
 @media (max-width: 600px) { .soon-note { left: 16px; right: 16px; bottom: 16px; max-width: none; } }
+
+/* Style guide page (card 150). Its colours, type and building blocks are the style
+   guide of the approved design draft, version 1797432854-b4c5. */
+.styleguide { padding-top: 48px; padding-bottom: 24px; }
+.styleguide h1 { font-weight: 700; font-size: clamp(40px, 6vw, 58px); line-height: 1; font-stretch: 112%; letter-spacing: -0.03em; }
+.sg-lead-in { margin: 24px 0 64px; max-width: 34em; font-size: 20px; color: var(--ink-soft); }
+.sg-part { border-top: 1px solid var(--ink); padding: 32px 0 72px; display: flex; flex-wrap: wrap; gap: 24px 56px; }
+.sg-intro { flex: 1 1 260px; max-width: 320px; min-width: 0; }
+.sg-intro h2 { font-weight: 700; font-size: 32px; line-height: 1.1; }
+.sg-intro p { margin: 12px 0 0; font-size: 16px; color: var(--ink-soft); }
+.sg-body { flex: 999 1 560px; min-width: 0; }
+.sg-grid { display: grid; gap: 32px 24px; }
+.sg-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sg-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sg-caption { margin: 12px 0 0; font-size: 15px; line-height: 1.4; color: var(--muted); }
+.sg-caption b { color: var(--ink); }
+.sg-rule { margin: 28px 0 0; max-width: 40em; font-size: 16px; color: var(--ink-soft); }
+.sg-rule b { color: var(--ink); }
+.sg-files { margin: 16px 0 0; font-size: 16px; color: var(--ink-soft); }
+.sg-page main a, .sg-page .foot a { color: var(--green); text-underline-offset: 4px; }
+.sg-page main a:hover, .sg-page .foot a:hover { color: var(--green-dark); }
+.sg-page a:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 4px; }
+
+.sg-stage {
+  height: 120px; background: var(--white); border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center; gap: 28px;
+}
+.sg-stage svg { display: block; flex: none; }
+.sg-stage-ink { background: var(--ink); border-color: var(--ink); }
+.sg-pair { display: flex; align-items: center; gap: 12px; }
+.sg-tab {
+  display: flex; align-items: center; gap: 8px; padding: 7px 12px;
+  border: 1px solid var(--line); border-bottom: none; border-radius: 6px 6px 0 0;
+  font-size: 13px; color: var(--ink-soft);
+}
+
+.sg-swatch { height: 72px; border: 1px solid var(--line); }
+.sg-swatch-ink { background: var(--ink); border-color: var(--ink); }
+.sg-swatch-ink-soft { background: var(--ink-soft); border-color: var(--ink-soft); }
+.sg-swatch-muted { background: var(--muted); border-color: var(--muted); }
+.sg-swatch-green { background: var(--green); border-color: var(--green); }
+.sg-swatch-green-dark { background: var(--green-dark); border-color: var(--green-dark); }
+.sg-swatch-green-on-ink { background: var(--green-on-ink); border-color: var(--green-on-ink); }
+.sg-swatch-paper { background: var(--paper); }
+.sg-swatch-white { background: var(--white); }
+.sg-swatch-line { background: var(--line); }
+.sg-colour p { margin: 10px 0 0; font-size: 15px; line-height: 1.4; }
+.sg-value { font-stretch: 75%; color: var(--muted); }
+.sg-use { color: var(--muted); }
+
+.sg-type { padding: 16px 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; }
+.sg-type + .sg-type { border-top: 1px solid var(--line); }
+.sg-type .sg-caption { margin: 0; flex: 0 0 220px; }
+.sg-type > p:last-child { margin: 0; flex: 1 1 320px; min-width: 0; }
+.sg-h1 { font-weight: 700; font-size: 58px; line-height: 1; font-stretch: 112%; letter-spacing: -0.03em; }
+.sg-h2 { font-weight: 700; font-size: 46px; line-height: 1.05; font-stretch: 125%; letter-spacing: -0.02em; }
+.sg-h3 { font-weight: 700; font-size: 22px; font-stretch: 125%; }
+.sg-lead { font-size: 20px; color: var(--ink-soft); }
+.sg-note { font-size: 15px; color: var(--muted); }
+.sg-narrow { font-size: 14px; font-stretch: 75%; color: var(--muted); }
+
+.sg-stage-button { min-height: 76px; display: flex; align-items: center; }
+.sg-stage-button.sg-stage-ink { padding: 0 20px; }
+.styleguide .sg-button {
+  display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 4px;
+  text-decoration: none; font-weight: 700; font-size: 18px; background: var(--green); color: var(--white);
+}
+.styleguide .sg-button:hover, .styleguide .sg-button.sg-hover { background: var(--green-dark); color: var(--white); }
+.styleguide .sg-button.sg-focus { outline: 3px solid var(--green); outline-offset: 3px; }
+.styleguide .sg-button.sg-off { background: var(--line); color: var(--muted); }
+.styleguide .sg-link { display: inline-flex; align-items: center; min-height: 52px; font-weight: 600; font-size: 18px; text-decoration: underline; }
+.styleguide .sg-link-ink, .styleguide .sg-link-ink:hover { color: var(--green-on-ink); }
+
+.sg-act { border-top: 1px solid var(--ink); padding-top: 12px; }
+.sg-marker { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; font-size: 14px; font-weight: 700; }
+.sg-square { width: 10px; height: 10px; flex: none; display: inline-block; }
+.sg-marker-team { color: var(--green); }
+.sg-marker-team .sg-square { background: var(--green); }
+.sg-marker-policy { color: var(--muted); }
+.sg-marker-policy .sg-square { border: 1.5px dashed var(--muted); }
+.sg-marker-claude { color: var(--ink); }
+.sg-marker-claude .sg-square { background: var(--ink); }
+.sg-said-team { font-weight: 600; }
+.sg-said-policy { color: var(--ink-soft); }
+
+@media (max-width: 800px) {
+  .sg-grid-2, .sg-grid-3 { grid-template-columns: minmax(0, 1fr); }
+  .sg-h1 { font-size: 44px; }
+  .sg-h2 { font-size: 36px; }
+}
