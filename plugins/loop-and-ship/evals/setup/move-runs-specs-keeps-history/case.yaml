@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: move-runs-specs-keeps-history
+expected_outcome: |
+  Tiny Tide was set up with the plugin under its old name, digital-product-factory, and has plain bash specs in spec/ that bin/test runs; spec/settings_spec.sh reads docs/factory.md. Mia runs the setup to move to Loop and Ship and, in the same move, raises the WIP limit in delivery from 3 to 4 cards. The move also searches the specs for the old names and rewrites spec/settings_spec.sh to read docs/loop-and-ship.md, then runs bin/test on the moved files and reports both specs green before it offers the pull request. In docs/memory/context.md it rewrites the current state to the new names but keeps the sentence that says Tiny Tide was set up with digital-product-factory 0.12.0 and /setup-factory, because that is history. The new entry in docs/memory/decisions.md says what actually changed (the WIP limit from 3 to 4 cards) instead of "No setting changed". Before it proposes a new card, it finds the open card 21 (rename the factory references to Loop and Ship) in open-issues.txt and asks Mia whether the pull request belongs to it. It names docs/flow.png as a stale export of docs/flow.html, which the move changes.
+context:
+  scaffold_script: place-files.sh

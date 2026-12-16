@@ -2,7 +2,8 @@
 # lose "factory" in their names, and a product's settings live in
 # docs/loop-and-ship.md. What `setup` does in a product that still runs on the
 # old plugin is checked by the eval cases setup/migrates-product-from-digital-product-factory
-# and setup/migration-old-plugin-and-organization-marketplace; these specs guard
+# and setup/migration-old-plugin-and-organization-marketplace (and, from card 147,
+# setup/move-runs-specs-keeps-history and setup/move-stops-on-red-spec); these specs guard
 # what the repo itself ships: names, folders, install texts and the guide.
 require "json"
 
@@ -14,7 +15,8 @@ module Card138
   OLD_SETTINGS_FILE = "docs/factory.md"
   NEW_SETTINGS_FILE = "docs/loop-and-ship.md"
   PLUGIN_DIR = File.join(ROOT, "plugins", NEW_PLUGIN)
-  MIGRATION_CASES = %w[migrates-product-from-digital-product-factory migration-old-plugin-and-organization-marketplace].freeze
+  MIGRATION_CASES = %w[migrates-product-from-digital-product-factory migration-old-plugin-and-organization-marketplace
+                       move-runs-specs-keeps-history move-stops-on-red-spec].freeze
   FORMER_NAME = /Digital Product Factory/i
   PAGES = { "landing page" => "/", "legal notice" => "/legal.html", "privacy page" => "/privacy.html" }.freeze
   # The switch, step by step. Removing a marketplace also uninstalls the plugins
@@ -122,7 +124,7 @@ RSpec.describe "138 - Plugin renamed to Loop and Ship, setup migrates products",
       end
     end
 
-    it "no other case names the old plugin, the old skill names or docs/factory.md; only the two migration cases start from them" do
+    it "no other case names the old plugin, the old skill names or docs/factory.md; only the migration cases start from them" do
       files = Card138.files_under(evals).reject do |f|
         f.include?("/results/") || Card138::MIGRATION_CASES.any? { |name| f.include?("/evals/setup/#{name}/") }
       end

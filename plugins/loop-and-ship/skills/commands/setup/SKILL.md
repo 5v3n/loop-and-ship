@@ -21,7 +21,7 @@ Before anything else, before questions, reading or writing, check that this sess
 
 ## Move from the old plugin
 
-Loop and Ship was called Digital Product Factory until version 0.19.0. A product set up before has `docs/factory.md` instead of `docs/loop-and-ship.md`, or files that call the skills by their old names. Then this run is a move, not a setup: check write access as above, ask none of the questions below, change no setting, and move the product in one pull request.
+Loop and Ship was called Digital Product Factory until version 0.19.0. A product set up before has `docs/factory.md` instead of `docs/loop-and-ship.md`, or files that call the skills by their old names. Then this run is a move, not a setup: check write access as above, ask none of the questions below, change no setting the person does not ask for, and move the product in one pull request. A setting the person asks to change in the same run (e.g. a WIP limit) goes into the same pull request and is named in the decision entry (step 4).
 
 **First the plugins.** If the old plugin is still enabled next to Loop and Ship, say so before anything else: it must not stay enabled, because two plugins with near-identical skill descriptions compete for the same requests and the wrong one may answer. Always give the whole switch, in this order, also when an admin has to do part of it:
 1. Remove the old marketplace: `/plugin marketplace remove digital-product-factory` (Claude Code; this also uninstalls its plugin). On claude.ai: **Plugins**, the marketplace, remove it.
@@ -43,23 +43,27 @@ Where the plugin comes from an organization marketplace (claude.ai organization 
 | `docs/factory.md` | `docs/loop-and-ship.md` |
 | heading `# Digital product factory: <product>`, block `## Digital product factory` | `# Loop and Ship: <product>`, `## Loop and Ship` |
 
+**History stays history.** A sentence that names an old name as what was true then (e.g. "set up on 2026-12-01 with `digital-product-factory` 0.12.0 and `/setup-factory`", "the plugin was called `digital-product-factory` until 0.19.0") keeps the old name: the map would make it false. Rewrite only what describes the current state.
+
 Write each file yourself. If a write is refused (some sessions protect `.claude/`, or have no shell to delete or move a file), do not stop at a list of changes: put the complete new content of that file into your answer, ready to paste, and say which file it replaces; for a file to delete or move, give the exact command.
 
-1. **Settings:** move `docs/factory.md` to `docs/loop-and-ship.md` (`git mv`, so its history follows) with every value unchanged; only references from the map change. The old file goes in the same pull request; if this session cannot delete it, say that the pull request removes it.
+1. **Settings:** move `docs/factory.md` to `docs/loop-and-ship.md` (`git mv`, so its history follows) with every value unchanged, apart from a setting the person asked to change; only references from the map change. The old file goes in the same pull request; if this session cannot delete it, say that the pull request removes it.
 2. **`CLAUDE.md`:** rewrite the factory block as in "Write" below; leave the rest of the file as it is.
-3. **The product's own files:** search the repo (e.g. `.claude/skills/`, `.claude/agents/`, `.claude/commands/`, docs and scripts) for the old names and rewrite each reference; change nothing else in those files.
+3. **The product's own files:** search the whole repo for the old names, specs and tests included (e.g. `.claude/skills/`, `.claude/agents/`, `.claude/commands/`, docs, scripts, `spec/`, `test/`): a spec that reads `docs/factory.md` breaks after the move. Rewrite each reference; change nothing else in those files. An export of a file you changed (e.g. a `.pdf` or `.png` next to an `.html`, a rendered diagram) cannot be rewritten: leave it and list it as stale for the pull request, so someone exports it again.
 4. **Team memory** (wherever its section "Team memory" puts it, with its lock): `context.md` is the current state, so rewrite it to the new names with its facts unchanged. `decisions.md` is history: leave its entries word for word and add one new entry on top in the file's own format, every field filled:
 
    ```
    ## <date> · Moved to Loop and Ship
    - Who: <the person>
-   - Decision: the plugin `digital-product-factory` is now `loop-and-ship`; the settings live in `docs/loop-and-ship.md`, formerly `docs/factory.md`. No setting changed.
+   - Decision: the plugin `digital-product-factory` is now `loop-and-ship`; the settings live in `docs/loop-and-ship.md`, formerly `docs/factory.md`. <what changed in the settings>
    - Why: the plugin was renamed to Loop and Ship (0.20.0); the old skill names and settings file no longer load.
    - Status: in force
-   ``` Leave `open-questions.md` alone.
-5. **One pull request** on one branch (`chore/move-to-loop-and-ship`) with all of it, naming its card. No card for the move yet: propose one (`to-card`, e.g. "Move to Loop and Ship") and wait for the go, as `ground-rules` asks. Never say that a branch, commit, pull request or card exists before it does.
+   ```
+   Write <what changed in the settings> from what really changed: "No setting changed." only when that is true; otherwise each changed setting with its old and new value (e.g. "WIP limit in delivery raised from 3 to 4 cards."), in this one entry. Leave `open-questions.md` alone.
+5. **Run the specs** once every file is written: the product's test command (from `CLAUDE.md`, the README, `package.json`, `bin/` or the stack skills). Green: say which specs ran on the moved files. Red, also when a spec was red before the move: stop there. Name each failing spec and what it misses, say that the pull request is not opened while a spec is red, and propose how to go on (e.g. fix it first under its own card). Never change a failing spec or the product's code to make it pass; that is not part of the move. No shell to run them: say so, and ask the person to run them before the pull request.
+6. **One pull request** on one branch (`chore/move-to-loop-and-ship`) with all of it, naming its card. No card for the move yet: first look for an open card that already covers the rename (in the tracker, or in what this session's checks returned). Found: ask whether the pull request belongs to it, as one question a plain yes answers (e.g. "Does the pull request belong to 21 (rename the factory references)?"). None: propose one (`to-card`, e.g. "Move to Loop and Ship") and wait for the go, as `ground-rules` asks. Never say that a branch, commit, pull request or card exists before it does.
 
-The answer ends with three plain statements, in this order: (1) everything above goes to GitHub as **one** pull request on one branch, listing its files; (2) that pull request names its card, with the proposed card title, and nothing exists on GitHub yet; (3) the new pointer text, as below.
+The answer ends with three plain statements, in this order: (1) everything above goes to GitHub as **one** pull request on one branch, listing its files, the stale exports and the spec result (with a red spec: the pull request waits until it is green); (2) that pull request names its card: the open card you ask about, or the proposed card title; nothing exists on GitHub yet; (3) the new pointer text, as below.
 
 Finish as below: the person gets the new pointer text for the claude.ai project instruction and replaces the old one themselves, because Claude cannot change it.
 

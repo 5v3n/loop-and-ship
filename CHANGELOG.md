@@ -2,6 +2,12 @@
 
 All notable changes to the `loop-and-ship` plugin (called `digital-product-factory` until 0.19.0). Versions match `plugins/loop-and-ship/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.21.0 (2026-12-16)
+
+- **Moving a product keeps its specs green and its texts true** (`setup`): the move searches specs and tests for the old names too, and runs the product's specs once every file is written. A red spec, also one that was red before, stops the move: Claude names it and what it misses, and the pull request waits until it is green; it never bends the spec or the product's code. Sentences that name an old name as history ("set up with `digital-product-factory` 0.12.0") keep it. A setting the person changes in the same run goes into the move's decision entry with old and new value instead of the fixed "No setting changed". Before proposing a card, setup looks for an open card that covers the rename and asks whether the pull request belongs to it. Exports of a changed file (e.g. a `.png` next to an `.html`) are listed as stale.
+- Evals: `setup/move-runs-specs-keeps-history` and `setup/move-stops-on-red-spec`. Red on 0.20.0 for the decision entry, the open card and the red stop; spec search, spec run, history line and stale export were already green there and stay as regression guards (Sven, 2026-12-16).
+- Refs #147. Source: acceptance test of 138 (PR 146, the factory moved itself), kaizen evidence on 138, Sven Kräuter with Claude, 2026-12-15.
+
 ## 0.20.0 (2026-12-15)
 
 Breaking release before 1.0: the factory gets its public name. Version 1.0.0 is kept for the public launch (Sven, 2026-12-15).
