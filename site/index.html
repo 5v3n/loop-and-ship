@@ -27,7 +27,7 @@
     <p class="lead">AI chats belong to one person, even on team plans. Product work is a team sport. Loop and Ship puts Claude into your team's chat: you talk in the thread, Claude does every step, and your approvals decide what gets built and what goes live.</p>
     <div class="actions">
       <a class="button primary" href="#start">Set up the factory</a>
-      <a class="button secondary" href="https://github.com/5v3n/loop-and-ship" data-coming-soon="hero-repository">Open the repository</a>
+      <a class="link-action" href="https://github.com/5v3n/loop-and-ship" data-coming-soon="hero-repository">Open the repository</a>
     </div>
     <p class="note">A plugin for Claude. It works in Slack threads and GitHub issues, on claude.ai and in Claude Code.</p>
   </div>
@@ -42,7 +42,7 @@
         <li class="msg gate" data-testid="gate">
           <span class="time">13:12</span>
           <span class="avatar person" aria-hidden="true">J</span>
-          <div><b>Jule</b> <span class="badge">takes it on</span><br>Late joiners keep asking what they missed. <span class="quote">Can we turn this thread into a story?</span></div>
+          <div><b>Jule</b> <span class="badge"><span class="square" aria-hidden="true"></span>takes it on</span><br>Late joiners keep asking what they missed. <span class="quote">Can we turn this thread into a story?</span></div>
         </li>
         <li class="msg claude">
           <span class="time">13:14</span>
@@ -57,7 +57,7 @@
         <li class="msg gate" data-testid="gate">
           <span class="time">14:20</span>
           <span class="avatar owner" aria-hidden="true">S</span>
-          <div><b>Sven</b> <span class="badge">approves the spec</span><br><span class="quote">Spec looks good, go build it.</span></div>
+          <div><b>Sven</b> <span class="badge"><span class="square" aria-hidden="true"></span>approves the spec</span><br><span class="quote">Spec looks good, go build it.</span></div>
         </li>
         <li class="msg claude">
           <span class="time">15:47</span>
@@ -67,7 +67,7 @@
         <li class="msg gate" data-testid="gate">
           <span class="time">17:05</span>
           <span class="avatar person" aria-hidden="true">J</span>
-          <div><b>Jule</b> <span class="badge">gives the go</span><br><span class="quote">We all approve what we tested, ship it!</span></div>
+          <div><b>Jule</b> <span class="badge"><span class="square" aria-hidden="true"></span>gives the go</span><br><span class="quote">We all approve what we tested, ship it!</span></div>
         </li>
         <li class="msg claude">
           <span class="time">17:09</span>
@@ -87,28 +87,28 @@
     <ol class="steps">
       <li>
         <span class="step-name" data-testid="step-name">1 Refine</span>
-        <span class="lane team decides" data-testid="decision"><small>Team decides</small>"Turn this group chat into a story"</span>
-        <span class="lane claude"><small>Claude</small><b>/to-card</b><br>Writes the card with an acceptance criterion and puts it on the map and in the tracker.</span>
+        <span class="lane team decides" data-testid="decision"><small><span class="square" aria-hidden="true"></span>Team decides</small>"Turn this group chat into a story"</span>
+        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small><b>/to-card</b><br>Writes the card with an acceptance criterion and puts it on the map and in the tracker.</span>
       </li>
       <li>
         <span class="step-name" data-testid="step-name">2 Spec</span>
-        <span class="lane team policy" data-testid="policy"><small>Policy</small>Next card, max 2 from spec to live</span>
-        <span class="lane claude"><small>Claude</small><b>/to-spec</b><br>Turns the acceptance criterion into failing tests and posts them for approval.</span>
+        <span class="lane team policy" data-testid="policy"><small><span class="square" aria-hidden="true"></span>Policy</small>Next card, max 2 from spec to live</span>
+        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small><b>/to-spec</b><br>Turns the acceptance criterion into failing tests and posts them for approval.</span>
       </li>
       <li>
         <span class="step-name" data-testid="step-name">3 Build</span>
-        <span class="lane team decides" data-testid="decision"><small>Team decides</small>"Spec looks good, go build it"</span>
-        <span class="lane claude"><small>Claude</small><b>/implement</b><br>Makes the tests pass and opens the pull request.</span>
+        <span class="lane team decides" data-testid="decision"><small><span class="square" aria-hidden="true"></span>Team decides</small>"Spec looks good, go build it"</span>
+        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small><b>/implement</b><br>Makes the tests pass and opens the pull request.</span>
       </li>
       <li>
         <span class="step-name" data-testid="step-name">4 Staging</span>
-        <span class="lane team policy" data-testid="policy"><small>Policy</small>Green CI, max 3 waiting on staging</span>
-        <span class="lane claude"><small>Claude</small><b>/release</b><br>Puts it on staging and asks in the thread.</span>
+        <span class="lane team policy" data-testid="policy"><small><span class="square" aria-hidden="true"></span>Policy</small>Green CI, max 3 waiting on staging</span>
+        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small><b>/release</b><br>Puts it on staging and asks in the thread.</span>
       </li>
       <li>
         <span class="step-name" data-testid="step-name">5 Live</span>
-        <span class="lane team decides" data-testid="decision"><small>Team decides</small>"We all approve what we tested, ship it!"</span>
-        <span class="lane claude"><small>Claude</small><b>/release</b><br>Releases, reports in the thread and closes the card.</span>
+        <span class="lane team decides" data-testid="decision"><small><span class="square" aria-hidden="true"></span>Team decides</small>"We all approve what we tested, ship it!"</span>
+        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small><b>/release</b><br>Releases, reports in the thread and closes the card.</span>
       </li>
     </ol>
   </div>
@@ -169,7 +169,7 @@
 <div class="soon-note" data-testid="coming-soon" role="dialog" aria-modal="false" aria-labelledby="soon-title" hidden>
   <p class="soon-title" id="soon-title">Coming soon</p>
   <p>The repository opens to the public soon. Want to know when?</p>
-  <p class="soon-actions"><a class="button primary" href="mailto:hello@loopandship.com?subject=Keep%20me%20posted%3A%20Loop%20and%20Ship&amp;body=Hi%20Sven%2C%20please%20let%20me%20know%20when%20Loop%20and%20Ship%20opens%20to%20the%20public." data-keep-posted="note">Keep me posted</a><button type="button" class="button secondary" data-soon-close>Close</button></p>
+  <p class="soon-actions"><a class="button primary" href="mailto:hello@loopandship.com?subject=Keep%20me%20posted%3A%20Loop%20and%20Ship&amp;body=Hi%20Sven%2C%20please%20let%20me%20know%20when%20Loop%20and%20Ship%20opens%20to%20the%20public." data-keep-posted="note">Keep me posted</a><button type="button" class="link-action" data-soon-close>Close</button></p>
 </div>
 
 <script src="posthog-1.458.9.js"></script>
