@@ -1,4 +1,5 @@
-/* DPF landing page (card 69). Look from the approved design draft, version 1797009067-1fb3.
+/* Loop and Ship pages (card 69). Look from the style guide /styleguide (cards 150 and 151),
+   design draft version 1797432854-b4c5.
    Archivo (SIL Open Font License, see fonts/OFL.txt) is served from this folder: no other host. */
 
 @font-face {
@@ -22,20 +23,12 @@
   --ink: #141B34;
   --ink-soft: #2A3250;
   --muted: #545D7A;
-  --status: #3B4569;
   --paper: #F5F6FA;
   --white: #FFFFFF;
   --line: #DCE0EC;
   --green: #0A7F45;
   --green-dark: #086637;
   --green-on-ink: #5BD68F;
-  --blue: #2B48E0;
-  --blue-dark: #1C2F9E;
-  --blue-wash: #ECEFFD;
-  --rust: #B5441A;
-  --rust-wash: #FBEDE6;
-  --on-dark: #F5F6FA;
-  --on-dark-soft: #C9CEE0;
 }
 
 * { box-sizing: border-box; }
@@ -51,13 +44,13 @@ body {
   line-height: 1.55;
 }
 
-a { color: var(--blue); }
-a:hover { color: var(--blue-dark); }
-a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+a { color: var(--green); text-underline-offset: 4px; }
+a:hover { color: var(--green-dark); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
 code { font-size: 0.89em; }
 
-h1, h2 { margin: 0; font-weight: 800; letter-spacing: -0.02em; }
-h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-stretch: 125%; }
+h1, h2 { margin: 0; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.05; font-stretch: 125%; }
 
 .wrap { max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; }
 .section { padding-top: 96px; padding-bottom: 96px; }
@@ -79,35 +72,42 @@ h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-stretch: 125%; }
   display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start;
 }
 .hero-text { flex: 1 1 500px; min-width: 0; padding-top: 24px; }
-.hero h1 { font-size: clamp(42px, 4.6vw, 62px); line-height: 1; font-stretch: 112%; letter-spacing: -0.03em; }
+.hero h1 { font-size: clamp(42px, 4.6vw, 58px); line-height: 1; font-stretch: 112%; letter-spacing: -0.03em; }
 .lead { margin: 32px 0 0; max-width: 34em; font-size: 20px; color: var(--ink-soft); }
-.actions { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; }
+.actions { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+/* Building blocks of the style guide (card 150, /styleguide): one green main button,
+   everything else a green, underlined link. No outlined buttons, no pills (card 151). */
 .button {
-  display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px;
-  border-radius: 999px; text-decoration: none;
+  display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px;
+  border-radius: 4px; text-decoration: none; font-size: 18px;
 }
-.button.primary { background: var(--blue); color: var(--white); font-weight: 700; }
-.button.primary:hover { background: var(--blue-dark); color: var(--white); }
-.button.secondary { border: 1.5px solid var(--ink); color: var(--ink); font-weight: 600; }
+.button.primary { background: var(--green); color: var(--white); font-weight: 700; }
+.button.primary:hover { background: var(--green-dark); color: var(--white); }
+.link-action {
+  display: inline-flex; align-items: center; min-height: 52px; padding: 0;
+  font: inherit; font-size: 18px; font-weight: 600; color: var(--green);
+  text-decoration: underline; text-underline-offset: 4px;
+  background: none; border: 0; cursor: pointer;
+}
+.link-action:hover { color: var(--green-dark); }
 .note { margin: 24px 0 0; font-size: 15px; color: var(--muted); }
 
 /* Example thread */
 .thread-figure { flex: 1 1 500px; min-width: 0; margin: 0; }
-.thread { background: var(--white); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.thread { background: var(--white); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
 .thread-head {
-  padding: 16px 20px; border-bottom: 1px solid var(--line);
+  padding: 16px 20px; border-bottom: 1px solid var(--ink);
   display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline;
 }
 .channel { font-size: 14px; color: var(--muted); font-stretch: 75%; }
 .thread-title { font-weight: 700; font-size: 16px; }
-.messages { list-style: none; margin: 0; padding: 8px 0; }
+.messages { list-style: none; margin: 0; padding: 0; }
 .msg {
   display: grid; grid-template-columns: 56px 36px minmax(0, 1fr); gap: 12px;
   padding: 12px 20px 12px 8px;
   animation: arrive .5s ease-out both;
 }
-.msg.claude { background: var(--blue-wash); }
-.msg.gate { background: var(--rust-wash); }
+.msg + .msg { border-top: 1px solid var(--line); }
 .msg:nth-child(2) { animation-delay: .5s; }
 .msg:nth-child(3) { animation-delay: 1s; }
 .msg:nth-child(4) { animation-delay: 1.5s; }
@@ -121,18 +121,21 @@ h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-stretch: 125%; }
 .avatar {
   width: 36px; height: 36px; border-radius: 50%;
   display: grid; place-items: center;
-  color: var(--white); font-weight: 700; font-size: 15px;
+  font-weight: 700; font-size: 15px;
 }
-.avatar.person { background: #5A6380; }
-.avatar.claude { background: var(--blue); }
-.avatar.owner { background: var(--ink); }
-.status { font-size: 14px; color: var(--status); font-stretch: 75%; }
+/* People in a ring, Claude in ink. */
+.avatar.person, .avatar.owner { background: var(--white); color: var(--ink); border: 1.5px solid var(--ink); }
+.avatar.claude { background: var(--ink); color: var(--white); }
+.status { font-size: 14px; font-style: normal; color: var(--muted); font-stretch: 75%; }
+/* A person decides: green square, green label. */
 .badge {
-  margin-left: 6px; padding: 2px 10px; border-radius: 999px;
-  background: var(--rust); color: var(--white);
-  font-size: 13px; font-weight: 700; font-stretch: 75%;
+  display: inline-flex; align-items: center; gap: 6px; margin-left: 6px;
+  font-size: 14px; font-weight: 700; color: var(--green);
 }
 .quote { font-size: 20px; font-weight: 600; }
+.square { width: 10px; height: 10px; flex: none; display: inline-block; background: var(--ink); }
+.badge .square, .lane.team.decides .square { background: var(--green); }
+.lane.team.policy .square { background: none; border: 1.5px dashed var(--muted); }
 .thread-figure figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 
 /* How a card moves */
@@ -141,22 +144,22 @@ h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-stretch: 125%; }
 .intro { margin: 20px 0 0; max-width: 40em; color: var(--ink-soft); }
 .steps {
   list-style: none; margin: 56px 0 0; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 16px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 32px 24px;
 }
-/* Each step spans three rows (name, team, Claude), so the team and Claude boxes line up across steps. */
-.steps li { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 12px; }
-.step-name { font-weight: 800; font-stretch: 125%; font-size: 22px; }
-.lane { padding: 14px 16px; border-radius: 12px; }
+/* Each step spans three rows (name, team, Claude), so the team and Claude parts line up across steps. */
+.steps li { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 0; }
+.step-name { font-weight: 700; font-stretch: 125%; font-size: 22px; padding-bottom: 12px; }
+.lane { padding: 12px 0 16px; }
 .lane small {
-  display: block; margin-bottom: 4px;
-  font-size: 12px; font-weight: 700; font-stretch: 75%; letter-spacing: .06em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 7px; margin-bottom: 4px;
+  font-size: 14px; font-weight: 700;
 }
-.lane.team { background: var(--paper); border: 1px solid var(--line); }
+.lane.team { border-top: 1px solid var(--ink); }
 .lane.team small { color: var(--muted); }
-.lane.team.decides { background: var(--rust-wash); border: 1.5px solid var(--rust); font-weight: 600; }
-.lane.team.decides small { color: var(--rust); }
-.lane.claude { background: var(--blue-wash); font-size: 16px; }
-.lane.claude small { color: var(--blue); }
+.lane.team.decides { font-weight: 600; }
+.lane.team.decides small { color: var(--green); }
+.lane.claude { border-top: 1px solid var(--line); padding-bottom: 0; font-size: 16px; }
+.lane.claude small { color: var(--ink); }
 .lane.claude b { font-stretch: 75%; }
 .lane.none { padding: 0; }
 
@@ -168,24 +171,27 @@ h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-stretch: 125%; }
 .split-text code { font-size: 16px; }
 .options {
   flex: 1 1 420px; min-width: 0; list-style: none; margin: 0; padding: 0;
-  display: flex; flex-direction: column; gap: 12px;
+  display: flex; flex-direction: column;
 }
-.options li { padding: 20px 24px; border-radius: 14px; background: var(--white); border: 1px solid var(--line); }
+.options li { padding: 16px 0; border-top: 1px solid var(--line); }
+.options li:first-child { border-top-color: var(--ink); }
 
 /* Get started */
-.dark { background: var(--ink); color: var(--on-dark); }
+.dark { background: var(--ink); color: var(--paper); }
+.dark a { color: var(--green-on-ink); }
+.dark a:hover { color: var(--green-on-ink); }
 .installs {
   margin-top: 48px;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px;
 }
 .installs h3 { margin: 0; font-size: 20px; }
-.installs p { margin: 8px 0 0; color: var(--on-dark-soft); font-size: 16px; }
+.installs p { margin: 8px 0 0; color: var(--line); font-size: 16px; }
 .installs .commands { font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
-.then { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--status); }
-.then p { margin: 16px 0 0; max-width: 40em; color: var(--on-dark-soft); font-size: 16px; }
+.then { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--muted); }
+.then p { margin: 16px 0 0; max-width: 40em; color: var(--line); font-size: 16px; }
 .then p:first-child { margin-top: 0; }
 .then .ask {
-  margin-top: 8px; max-width: none; color: var(--on-dark);
+  margin-top: 8px; max-width: none; color: var(--paper);
   font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; font-weight: 700; font-stretch: 112%;
 }
 
@@ -221,20 +227,19 @@ h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.05; font-stretch: 125%; }
 .legal .updated { margin-top: 16px; font-size: 14px; color: var(--muted); }
 
 /* Policy boxes and the coming-soon note (card 75) */
-.lane.team.policy { background: transparent; border: 1.5px dashed var(--muted); color: var(--ink-soft); }
-.soon { margin: 32px 0 0; color: var(--on-dark-soft); }
-.soon a { color: var(--on-dark); font-weight: 700; }
+.lane.team.policy { color: var(--ink-soft); }
+.soon { margin: 32px 0 0; color: var(--line); }
+.soon a { font-weight: 700; }
 .soon-note {
   position: fixed; right: 24px; bottom: 24px; z-index: 10; max-width: 360px;
-  background: var(--white); border: 1px solid var(--line); border-radius: 16px;
-  padding: 20px 24px; box-shadow: 0 12px 40px rgba(20, 27, 52, 0.18);
+  background: var(--white); border: 1px solid var(--ink); border-radius: 4px;
+  padding: 20px 24px;
 }
 .soon-note[hidden] { display: none; }
 .soon-note p { margin: 8px 0 0; color: var(--ink-soft); }
-.soon-title { margin: 0; font-weight: 800; font-stretch: 125%; font-size: 22px; color: var(--ink); }
-.soon-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px !important; }
-.soon-actions .button { font: inherit; cursor: pointer; background: none; }
-.soon-actions .button.primary { background: var(--blue); }
+.soon-title { margin: 0; font-weight: 700; font-stretch: 125%; font-size: 22px; color: var(--ink); }
+.soon-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 16px !important; }
+.soon-actions .button { font: inherit; font-weight: 700; }
 @media (max-width: 600px) { .soon-note { left: 16px; right: 16px; bottom: 16px; max-width: none; } }
 
 /* Style guide page (card 150). Its colours, type and building blocks are the style
