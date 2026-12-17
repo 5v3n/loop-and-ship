@@ -91,6 +91,18 @@ h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.05; font-stretch: 125%; }
 }
 .link-action:hover { color: var(--green-dark); }
 .note { margin: 24px 0 0; font-size: 15px; color: var(--muted); }
+/* The loop in the hero (card 105): build, measure, learn as the mark, lying down on a
+   desktop and upright on a phone. Team decides in green, a policy dashed. */
+.loop { margin: 56px 0 0; max-width: 520px; }
+.loop svg { display: block; width: 100%; height: auto; overflow: visible; }
+.loop .loop-tall { display: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; font-size: 14px; font-weight: 700; }
+.legend > span { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); }
+.legend .key { width: 12px; height: 12px; flex: none; display: inline-block; box-sizing: border-box; border-radius: 2px; }
+.legend .key-team { color: var(--green); }
+.legend .key-team .key { background: var(--green); }
+.legend .key-policy .key { background: var(--white); border: 1.5px dashed var(--ink); }
+.loop figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
 
 /* Example thread */
 .thread-figure { flex: 1 1 500px; min-width: 0; margin: 0; }
@@ -215,6 +227,9 @@ h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.05; font-stretch: 125%; }
   .steps { gap: 32px; }
   .steps li { display: flex; flex-direction: column; grid-row: auto; }
   .lane.none { display: none; }
+  .loop { margin-top: 40px; max-width: 300px; }
+  .loop .loop-wide { display: none; }
+  .loop .loop-tall { display: block; }
 }
 
 /* Legal notice and privacy (card 76) */

@@ -69,10 +69,14 @@ module SiteStyles
     end
   end
 
+  # Card 105: the legend of the loop in the hero marks the team's decisions too
+  # (data-decides="team"), in the same green as the steps below.
+  def team_decides?(node) = %w[gate decision].include?(node["data-testid"]) || node["data-decides"] == "team"
+
   def acts_here?(node)
     %w[a button].include?(node.name) ||
-      node.ancestors.any? { |a| a.respond_to?(:[]) && %w[gate decision].include?(a["data-testid"]) } ||
-      %w[gate decision].include?(node["data-testid"])
+      node.ancestors.any? { |a| a.respond_to?(:[]) && team_decides?(a) } ||
+      team_decides?(node)
   end
 end
 
