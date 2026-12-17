@@ -1,8 +1,10 @@
 # Card 105: the hero shows how Loop and Ship works as one figure, build, measure,
 # learn, drawn as the two loops of the mark, with the steps of "How a card moves"
 # on them. The drawings in spec/fixtures/files/105 are copied from the approved
-# design draft, version 1797528586-5c7c, artboards "105 - Draft 9 (desktop)" and
-# "105 - Draft 9 (phone)": https://claude.ai/artifact/3sDkU6A8m7ppRmuHvqBwW6
+# design draft 11, version 1797530446-2931, artboards "105 - Draft 11: two arrows
+# per crossing line" (desktop and phone): draft 9 (version 1797528586-5c7c) with
+# two arrows instead of three on Refine to Spec and on Staging to Live.
+# https://claude.ai/artifact/3sDkU6A8m7ppRmuHvqBwW6
 #
 # The page is read without a browser: the specs check the drawing, its words and
 # which drawing the stylesheet shows at which width. How it looks on a real screen
