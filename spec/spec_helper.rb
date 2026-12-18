@@ -29,8 +29,32 @@ Capybara.app = Rack::Builder.new do
 end
 Capybara.default_driver = :rack_test
 
+# Layout only a browser shows (card 166): examples tagged `browser: true` open the
+# page in headless Chrome, straight from site/ as a file (the page loads everything
+# by relative paths), at the window size the example sets.
+require "capybara/cuprite"
+Capybara.register_driver(:cuprite) do |app|
+  Capybara::Cuprite::Driver.new(app, window_size: [1280, 900], headless: true, process_timeout: 30,
+                                     browser_options: { "no-sandbox" => nil })
+end
+
+# A session of its own, without Capybara.app, so Capybara starts no server for it;
+# one Chrome for all browser examples.
+module BrowserPage
+  def self.session = @session ||= Capybara::Session.new(:cuprite)
+
+  def browser = BrowserPage.session
+
+  def open_page_at(width, height)
+    browser.current_window.resize_to(width, height)
+    browser.driver.visit("file://#{File.join(SITE, "index.html")}")
+    browser.driver.evaluate_async_script("document.fonts.ready.then(() => arguments[0](true))")
+  end
+end
+
 RSpec.configure do |config|
   config.include Capybara::DSL
+  config.include BrowserPage, browser: true
   config.disable_monkey_patching!
   config.order = :defined
 end

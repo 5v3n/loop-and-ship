@@ -70,6 +70,7 @@ h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.05; font-stretch: 125%; }
 .hero {
   padding-top: 48px; padding-bottom: 96px;
   display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start;
+  container: hero / inline-size;
 }
 .hero-text { flex: 1 1 500px; min-width: 0; padding-top: 24px; }
 .hero h1 { font-size: clamp(42px, 4.6vw, 58px); line-height: 1; font-stretch: 112%; letter-spacing: -0.03em; }
@@ -103,6 +104,9 @@ h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.05; font-stretch: 125%; }
 .legend .key-team .key { background: var(--green); }
 .legend .key-policy .key { background: var(--white); border: 1.5px dashed var(--ink); }
 .loop figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+/* Once the hero is one column (narrower than its two 500 px columns and the gap),
+   the loop sits centered under the intro; its text stays left-aligned (card 166). */
+@container hero (width < 1056px) { .loop { margin-left: auto; margin-right: auto; } }
 
 /* Example thread */
 .thread-figure { flex: 1 1 500px; min-width: 0; margin: 0; }
