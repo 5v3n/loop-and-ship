@@ -1,0 +1,21 @@
+# Attaches Loop and Ship as .zip files to every published release (card 24):
+# loop-and-ship.zip and one <skill>.zip per skill, built from the release's tag.
+# Their download_count (GitHub API, release assets) shows how many install this way.
+name: Release zips
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zips:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bin/build-zips ${{ github.event.release.tag_name }} zips
+      - run: gh release upload ${{ github.event.release.tag_name }} zips/*.zip --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
