@@ -4,9 +4,10 @@
 #
 #   bin/build-zips <ref> <out-dir>
 #
-# <out-dir>/loop-and-ship.zip  the plugin as a small marketplace: loop-and-ship/ with
-#                              .claude-plugin/marketplace.json, plugins/loop-and-ship/
-#                              (without evals/) and LICENSE
+# <out-dir>/loop-and-ship.zip  the plugin in one top folder loop-and-ship/: .claude-plugin/
+#                              plugin.json, skills/ (no evals/) and LICENSE, as claude.ai
+#                              takes it for an upload; .claude-plugin/marketplace.json lists
+#                              that folder as its plugin ("source": "./") for Claude Code
 # <out-dir>/<skill>.zip        one per skill in plugin.json: <skill>/SKILL.md on top,
 #                              the skill's other files and LICENSE (claude.ai upload)
 #
@@ -31,9 +32,13 @@ mkdir -p "$work/tree"
 git -C "$root" archive --format=tar "$ref" -- LICENSE .claude-plugin "plugins/$plugin" | tar -x -C "$work/tree"
 rm -rf "$work/tree/plugins/$plugin/evals"
 
-# The plugin, as a marketplace folder Claude Code adds with /plugin marketplace add.
+# The plugin in one top folder (claude.ai upload), which is also a marketplace whose one
+# plugin is the folder itself (Claude Code: /plugin marketplace add ./loop-and-ship).
 mkdir -p "$work/plugin"
-cp -R "$work/tree" "$work/plugin/$plugin"
+cp -R "$work/tree/plugins/$plugin" "$work/plugin/$plugin"
+cp "$work/tree/LICENSE" "$work/plugin/$plugin/LICENSE"
+jq --arg name "$plugin" '.plugins |= map(select(.name == $name) | .source = "./")' \
+  "$work/tree/.claude-plugin/marketplace.json" > "$work/plugin/$plugin/.claude-plugin/marketplace.json"
 rm -f "$out/$plugin.zip"
 (cd "$work/plugin" && zip -qrX "$out/$plugin.zip" "$plugin")
 
