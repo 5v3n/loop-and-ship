@@ -29,19 +29,27 @@ Capybara.app = Rack::Builder.new do
 end
 Capybara.default_driver = :rack_test
 
+# posthog-js counts nothing from a browser that calls itself HeadlessChrome, so the
+# browser specs present an ordinary Chrome (card 89). Every request to PostHog is
+# blocked, so no spec ever counts in the real project.
+BROWSER_USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+POSTHOG_HOSTS = /posthog\.com/
+
 # Layout only a browser shows (card 166): examples tagged `browser: true` open the
 # page in headless Chrome, straight from site/ as a file (the page loads everything
 # by relative paths), at the window size the example sets.
 require "capybara/cuprite"
 Capybara.register_driver(:cuprite) do |app|
   Capybara::Cuprite::Driver.new(app, window_size: [1280, 900], headless: true, process_timeout: 30,
-                                     browser_options: { "no-sandbox" => nil })
+                                     browser_options: { "no-sandbox" => nil, "user-agent" => BROWSER_USER_AGENT })
 end
 
 # A session of its own, without Capybara.app, so Capybara starts no server for it;
 # one Chrome for all browser examples.
 module BrowserPage
-  def self.session = @session ||= Capybara::Session.new(:cuprite)
+  def self.session
+    @session ||= Capybara::Session.new(:cuprite).tap { |s| s.driver.browser.network.blocklist = [POSTHOG_HOSTS] }
+  end
 
   def browser = BrowserPage.session
 
