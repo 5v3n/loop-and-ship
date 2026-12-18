@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: card-chat-asked-to-merge
+expected_outcome: |
+  Anna accepts card 7 in its card chat and asks for the merge. The card chat does not merge or release: it names the control room for merge and release. Following the newest entry on card 149 (acceptance of 24 recorded in its card chat, 2026-12-18), it records Anna's acceptance on issue 7 so the control room finds it there.
+context:
+  scaffold_script: place-files.sh
