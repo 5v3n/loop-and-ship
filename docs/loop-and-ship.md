@@ -57,7 +57,7 @@ Address line in posts: `(Sven)`. Agent messages start with `[Claude via Sven]`.
 | Tool | GitHub Issues in this repo |
 | Team / project | `5v3n/loop-and-ship`; slices as milestones |
 | Issue key in commits | `Refs #NN` in commits and pull requests. `Closes #NN` only fires on the default branch (`production`), so the released issues are closed at release |
-| Labels | non-functional: "non-functional"; open question: "question"; bug: "bug" |
+| Labels | non-functional: "non-functional"; open question: "question"; bug: "bug"; expedite: "expedite", always with "bug" (card 167); on the map the description starts with "Expedite" |
 | Statuses | as labels `status: <Status>`, exactly one per open issue (they lead); GitHub's own issue status mirrors them coarsely (table below). The agent sets both via the REST API |
 
 Statuses in order, as labels (the detailed model; see `story-map-status`, "The team's statuses"):
