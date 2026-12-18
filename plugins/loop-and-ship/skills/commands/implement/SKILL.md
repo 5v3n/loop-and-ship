@@ -26,6 +26,8 @@ Command: runs only when a person asks for it. Load `ground-rules`, `story-map-st
 3. **Whole suite green.**
 4. **Counter-check:** save the working state first, preferably as a commit you may still amend (a stash cannot be re-applied while local-only files, e.g. a temporary `.ruby-version`, are changed, and the working state is lost), then break the code on purpose in two or three targeted places (remove the owner check, shift a limit). The spec must turn red each time. Go back to the saved state.
 5. **Refactor** with the suite green; behaviour and specs stay unchanged.
+
+With card chats and a control room, an approved design that does not fit while building (a text too long, too little room on a phone) stops the build: hand the card to the control room for a new version (`ground-rules`, section 6).
 6. **Second commit** with only the implementation: `NN - Card title`, with the card and issue lines.
 
 ## Pull request
@@ -39,6 +41,7 @@ Command: runs only when a person asks for it. Load `ground-rules`, `story-map-st
 
 - In the spec thread, gist first: pull request link and suite result, then anything that must happen before the merge (e.g. variables to fill on staging), then two or three sentences on what to accept.
 - Attach the pull request to the issue. **Ready for Review** means the change can be accepted, so set it only when it is on staging (or a preview): card "Ready for Review since <date>" with the link. Without a status for it in the team's status table, the issue keeps its status and the thread reply names `*Ready for Review*` with the staging or preview link.
+- **With card chats and a control room**, end with the hand-over in `ground-rules`, section 6: its line closes the answer in the chat, and nobody is asked for the acceptance or a go.
 - **Stop.** Merging and release belong to `release`, after a go. If `docs/loop-and-ship.md` sets "Merge to staging: on green CI", that setting is the team's standing go: continue with `release` part 1 once CI is green, within its guardrails.
 
 ## Never

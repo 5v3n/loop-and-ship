@@ -7,6 +7,8 @@ description: "Use when the person with the release role gives the go in a card's
 
 Command: runs only on a go from the person who has the role "gives the go to merge and release" in `docs/loop-and-ship.md`. Load `ground-rules`, `story-map-status` and the hosting skill named there first (e.g. `rails-render-hosting`).
 
+With card chats and a control room, `release` runs only in the control room; asked in a card chat ("accepted, merge it"), follow `ground-rules`, section 6: no status, no merge, name the control room.
+
 There are two gos, one for each part. A go for the merge is not a go for production.
 
 Status names here are those of the detailed model; with a status table in `docs/loop-and-ship.md`, set the team's status for each, as in `story-map-status` ("The team's statuses"): Done is the delivery point.
