@@ -1,6 +1,6 @@
 # The page is published from site/ by a GitHub Actions workflow on production,
 # and its specs run in CI (card 69, acceptance criterion 2).
-RSpec.describe "69 - DPF landing page on GitHub Pages: publishing", story: "69" do
+RSpec.describe "69 - Landing page on GitHub Pages: publishing", story: "69" do
   def workflow(name)
     path = File.join(ROOT, ".github/workflows", name)
     expect(File).to exist(path), "#{path} is missing"

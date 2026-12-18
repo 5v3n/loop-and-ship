@@ -100,7 +100,7 @@ The skills' specs are evals in [`plugins/loop-and-ship/evals/`](plugins/loop-and
 bin/eval 52 feature/52-kaizen --runs 2
 ```
 
-`bin/eval` checks the branch out at its pushed commit in a git worktree of its own next to the repo (`../worktrees/<name>`, or `$DPF_WORKTREES`), so the checkout you work in never switches under a running eval. It first makes a free validation run of every case and stops at an invalid one, then runs `claude plugin eval ./plugins/loop-and-ship --scaffold --allow-tools Write` with your flags.
+`bin/eval` checks the branch out at its pushed commit in a git worktree of its own next to the repo (`../worktrees/<name>`, or `$LOOP_AND_SHIP_WORKTREES`), so the checkout you work in never switches under a running eval. It first makes a free validation run of every case and stops at an invalid one, then runs `claude plugin eval ./plugins/loop-and-ship --scaffold --allow-tools Write` with your flags.
 
 Each case runs with and without the plugin and reports the difference. `--scaffold` places each case's input files (scripts written in this repo); every run is a real, billed model call (`--max-cost-usd` sets a ceiling). Reports land in `evals/results/`, which git ignores.
 

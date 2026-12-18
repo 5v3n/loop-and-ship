@@ -6,7 +6,7 @@ require "yaml"
 
 ROOT = File.expand_path("..", __dir__)
 SITE = File.join(ROOT, "site")
-REPO_URL = "https://github.com/5v3n/loop-and-ship" # card 137; was digital-product-factory
+REPO_URL = "https://github.com/5v3n/loop-and-ship" # card 137
 
 # GitHub Pages serves a page under its name without ".html" (/styleguide gives
 # styleguide.html); the specs visit pages the way visitors type them (card 150).

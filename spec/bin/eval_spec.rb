@@ -112,11 +112,21 @@ RSpec.describe "bin/eval runs evals in a worktree per card", story: "52" do
   end
 
   context "when someone keeps worktrees elsewhere" do
-    it "uses DPF_WORKTREES" do
+    it "uses LOOP_AND_SHIP_WORKTREES", story: "161" do
       elsewhere = File.join(@tmp, "elsewhere")
-      _, status = run_eval("7", "feature/7-card", env: { "DPF_WORKTREES" => elsewhere })
+      _, status = run_eval("7", "feature/7-card", env: { "LOOP_AND_SHIP_WORKTREES" => elsewhere })
       expect(status).to be_success
       expect(calls.first).to start_with(File.realpath(File.join(elsewhere, "7")))
+    end
+
+    it "still reads the old DPF_WORKTREES, with a note to rename it", story: "161" do
+      elsewhere = File.join(@tmp, "elsewhere")
+      out, status = run_eval("7", "feature/7-card", env: { "DPF_WORKTREES" => elsewhere })
+      aggregate_failures do
+        expect(status).to be_success
+        expect(calls.first).to start_with(File.realpath(File.join(elsewhere, "7")))
+        expect(out).to include("DPF_WORKTREES").and include("LOOP_AND_SHIP_WORKTREES")
+      end
     end
   end
 

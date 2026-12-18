@@ -3,7 +3,7 @@
 #
 # Runs the plugin's evals for a card in a git worktree of its own, at the
 # commit pushed to <branch>, never in the checkout you work in. Worktrees live
-# next to the repo in ../worktrees/<card> (or in $DPF_WORKTREES/<card>).
+# next to the repo in ../worktrees/<card> (or in $LOOP_AND_SHIP_WORKTREES/<card>).
 # First a free validation run loads every case and stops before the first paid
 # run; an invalid case stops everything. Then the paid run, with your flags.
 #
@@ -19,7 +19,12 @@ card=$1 branch=$2
 shift 2
 
 root=$(git -C "$(dirname "$0")/.." rev-parse --show-toplevel)
-base=${DPF_WORKTREES:-$(dirname "$root")/worktrees}
+if [ -z "${LOOP_AND_SHIP_WORKTREES:-}" ] && [ -n "${DPF_WORKTREES:-}" ]; then
+  # The variable's old name (card 161): still read, with a note.
+  echo "note: DPF_WORKTREES is the old name, please rename it to LOOP_AND_SHIP_WORKTREES" >&2
+  LOOP_AND_SHIP_WORKTREES=$DPF_WORKTREES
+fi
+base=${LOOP_AND_SHIP_WORKTREES:-$(dirname "$root")/worktrees}
 worktree=$base/$card
 plugin=./plugins/loop-and-ship
 
