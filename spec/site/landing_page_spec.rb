@@ -54,8 +54,9 @@ RSpec.describe "69 - Landing page on GitHub Pages", story: "69" do
   end
 
   context "when someone wants proof" do
-    it "links to this page's own card" do
-      expect(page).to have_link("Read card 69 on GitHub", href: "#{REPO_URL}/issues/69")
+    # Card 164: the proof is card 105 (the loop in the hero) since 2026-12-18.
+    it "links to the card that shows how this page was built" do
+      expect(page).to have_link("Read card 105 on GitHub", href: "#{REPO_URL}/issues/105")
     end
   end
 
