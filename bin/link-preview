@@ -1,0 +1,21 @@
+#!/usr/bin/env ruby
+# Renders the link preview picture (card 159) from design/link-preview-g.html to
+# site/link-preview.png, 1200 x 630, in headless Chrome with the site's own font.
+# Run again after the draft changes: bundle exec bin/link-preview
+require "ferrum"
+
+root = File.expand_path("..", __dir__)
+source = File.join(root, "design", "link-preview-g.html")
+target = File.join(root, "site", "link-preview.png")
+
+browser = Ferrum::Browser.new(headless: true, window_size: [1200, 630], browser_options: { "no-sandbox" => nil })
+begin
+  browser.resize(width: 1200, height: 630)
+  browser.go_to("file://#{source}")
+  # Wait until the font has loaded, so the picture is set in Archivo.
+  sleep 0.1 until browser.evaluate("document.fonts.status") == "loaded"
+  browser.screenshot(path: target, format: "png", selector: "body > div")
+ensure
+  browser.quit
+end
+puts "#{target}: #{File.size(target) / 1024} KB"
