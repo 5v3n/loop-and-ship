@@ -1,4 +1,4 @@
-RSpec.describe "69 - DPF landing page on GitHub Pages", story: "69" do
+RSpec.describe "69 - Landing page on GitHub Pages", story: "69" do
   before { visit "/" }
 
   context "when someone opens the page" do

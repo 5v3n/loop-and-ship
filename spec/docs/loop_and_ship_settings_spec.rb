@@ -1,8 +1,8 @@
-# Card 83: the DPF's own settings for `/flow-dashboard` live in docs/loop-and-ship.md.
+# Card 83: Loop and Ship's own settings for `/flow-dashboard` live in docs/loop-and-ship.md.
 # The section must have every row the setup template has, with the
-# values agreed for the DPF dashboard.
-FACTORY_MD = File.join(ROOT, "docs/loop-and-ship.md")
-FACTORY_TEMPLATE = File.join(ROOT, "plugins/loop-and-ship/skills/commands/setup/factory-template.md")
+# values agreed for its own dashboard.
+FLOW_SETTINGS_MD = File.join(ROOT, "docs/loop-and-ship.md")
+SETUP_TEMPLATE = File.join(ROOT, "plugins/loop-and-ship/skills/commands/setup/factory-template.md")
 
 # Rows of the two-column table in the section "## <heading>", as { label => value }.
 def settings_rows(file, heading)
@@ -14,17 +14,17 @@ def settings_rows(file, heading)
          .to_h
 end
 
-RSpec.describe "83 - DPF flow dashboard: settings section in docs/loop-and-ship.md", story: "83" do
-  let(:settings) { settings_rows(FACTORY_MD, "Flow dashboard") }
+RSpec.describe "83 - Flow dashboard: settings section in docs/loop-and-ship.md", story: "83" do
+  let(:settings) { settings_rows(FLOW_SETTINGS_MD, "Flow dashboard") }
 
-  context "when /flow-dashboard reads the DPF's settings" do
+  context "when /flow-dashboard reads Loop and Ship's own settings" do
     it "finds the section with every row the setup template has" do
-      expected = settings_rows(FACTORY_TEMPLATE, "Flow dashboard").keys
+      expected = settings_rows(SETUP_TEMPLATE, "Flow dashboard").keys
       expect(expected).not_to be_empty
       expect(settings.keys).to match_array(expected)
     end
 
-    it "finds the values agreed for the DPF dashboard" do
+    it "finds the values agreed for its own dashboard" do
       aggregate_failures do
         expect(settings["Dashboard"]).to include("https://claude.ai/artifact/7F8EB4fk4ZysRCG69e2Ne2")
         expect(settings["Cumulative flow interval"]).to start_with("15 minutes")
