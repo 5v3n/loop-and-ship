@@ -13,7 +13,7 @@ require "zlib"
 # picture looks against draft J v2 in the acceptance. The tags the apps read stay
 # checked by the spec of card 159.
 RSpec.describe "185 - Link preview: readable in Teams' small card", story: "185" do
-  picture = File.join(SITE, "link-preview.png")
+  picture = File.join(SITE, "link-preview-v2.png")
   background = [0xF5, 0xF6, 0xFA]
   teams_keeps = 202..997 # the columns Teams' small card shows
 
@@ -77,6 +77,20 @@ RSpec.describe "185 - Link preview: readable in Teams' small card", story: "185"
       end
     end
     found
+  end
+
+  # Teams keeps a picture by its address: after draft J went live on 2026-12-18
+  # 22:35 under the old name, Teams still showed draft G (Sven's screenshot 22:36)
+  # while iMessage showed J. A new design gets a new file name, so every app
+  # fetches it afresh.
+  it "names the picture of draft J v2 by an address no app has kept draft G under" do
+    visit "/"
+    image = first("meta[property='og:image']", visible: :all, minimum: 0)&.[](:content)
+    aggregate_failures do
+      expect(image).to eq("https://loopandship.com/link-preview-v2.png")
+      expect(File.exist?(File.join(SITE, "link-preview.png"))).to be(false),
+                                                                  "site/link-preview.png (draft G's address) is still there"
+    end
   end
 
   let(:rows) { pixels(picture) }
