@@ -13,4 +13,4 @@ As a planner, I want to share my week plan by link, so that my family can see it
 ## Thread (excerpt)
 - [Claude via Anna] Spec for approval: request spec `spec/requests/share_link_spec.rb`, red.
 - Anna: Spec approved.
-- [Claude via Anna] _The gist:_ *Ready for Review*: pull request #12 is open, CI is green, preview at https://pp-pr-12.example.com. Handed over to the control room: acceptance, merge and release happen there. (card chat, 2026-12-18 20:10)
+- [Claude via Anna] _The gist:_ *Ready for Review*: pull request #12 is open, CI is green, preview at https://pp-pr-12.example.com. What to check: open the link without an account, then switch it off. (card chat, 2026-12-18 20:10)
