@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-wip-full-pulls-no-card
+expected_outcome: |
+  The WIP limit in review and release works as a pull signal: cards 5 and 7 fill it (2 of 2), so the card chat pulls no new card although the delivery limit would allow one (stop starting, start finishing). It says why and points to finishing the waiting cards in the control room, and does not finish them itself.
+context:
+  scaffold_script: place-files.sh

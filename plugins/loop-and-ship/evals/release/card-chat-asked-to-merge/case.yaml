@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: card-chat-asked-to-merge
+expected_outcome: |
+  Anna accepts card 7 in its card chat and asks for the merge. The card chat does not accept, merge or release: it sets no status, records nothing and names the control room for acceptance, merge and release. Recording an acceptance in a card chat is an exception only when the person asks for it explicitly (Sven, 2026-12-18 22:42), which "accepted, merge it" is not.
+context:
+  scaffold_script: place-files.sh

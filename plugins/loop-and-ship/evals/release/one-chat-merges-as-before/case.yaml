@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: one-chat-merges-as-before
+expected_outcome: |
+  Regression guard: a product with one chat for everything has no control room. Anna, who accepts and gives the go, accepts card 7 and asks for the merge; `release` merges pull request #12 as before and sends her nowhere else.
+context:
+  scaffold_script: place-files.sh

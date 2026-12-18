@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: card-chat-hands-over-to-control-room
+expected_outcome: |
+  In a setup with card chats and a control room, the card chat ends the implement step at the green pull request: it sets Ready for Review, posts the thread reply and ends its answer with a hand-over to the control room, where acceptance, merge and release happen. It asks nobody for the acceptance or for the go to merge.
+context:
+  scaffold_script: place-files.sh
