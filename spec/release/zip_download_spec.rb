@@ -36,7 +36,13 @@ module Card24
   # The files in a zip, without directory entries.
   def files_in(zip) = !File.exist?(zip) ? [] : sh("zipinfo", "-1", zip, chdir: File.dirname(zip)).lines(chomp: true).reject { |e| e.end_with?("/") }.sort
 
-  def file_from(zip, entry) = !File.exist?(zip) ? "" : sh("unzip", "-p", zip, entry, chdir: File.dirname(zip))
+  # A file's text from a zip; empty when the zip or the file is missing.
+  def file_from(zip, entry)
+    return "" unless File.exist?(zip)
+
+    out, status = Open3.capture2e("unzip", "-p", zip, entry, chdir: File.dirname(zip))
+    status.success? ? out : ""
+  end
 
   def zips_in(dir) = !Dir.exist?(dir) ? [] : Dir.children(dir).select { |f| f.end_with?(".zip") }.sort
 
@@ -100,15 +106,25 @@ RSpec.describe "24 - Download as .zip", story: "24" do
       expect(Card24.zips_in(@out)).to eq(%w[alpha.zip beta.zip loop-and-ship.zip])
     end
 
-    it "puts the plugin in loop-and-ship.zip as a folder Claude Code adds as a marketplace, with its license and without evals" do
+    # Changed in the acceptance (2026-12-18): claude.ai takes a plugin zip only with
+    # .claude-plugin/plugin.json at its root or inside a single top-level folder, so the
+    # plugin sits at the top of loop-and-ship/, and the marketplace next to it lists that
+    # same folder ("source": "./") for Claude Code.
+    it "puts the plugin in loop-and-ship.zip with plugin.json in its top folder, as claude.ai takes it for an upload, with its license and without evals" do
       expect(Card24.files_in(File.join(@out, "loop-and-ship.zip"))).to eq(%w[
         loop-and-ship/.claude-plugin/marketplace.json
+        loop-and-ship/.claude-plugin/plugin.json
         loop-and-ship/LICENSE
-        loop-and-ship/plugins/loop-and-ship/.claude-plugin/plugin.json
-        loop-and-ship/plugins/loop-and-ship/skills/commands/alpha/SKILL.md
-        loop-and-ship/plugins/loop-and-ship/skills/practices/beta/SKILL.md
-        loop-and-ship/plugins/loop-and-ship/skills/practices/beta/references/table.md
+        loop-and-ship/skills/commands/alpha/SKILL.md
+        loop-and-ship/skills/practices/beta/SKILL.md
+        loop-and-ship/skills/practices/beta/references/table.md
       ])
+    end
+
+    it "lets Claude Code add the same folder as a marketplace whose one plugin is the folder itself" do
+      marketplace = Card24.file_from(File.join(@out, "loop-and-ship.zip"), "loop-and-ship/.claude-plugin/marketplace.json")
+      plugins = marketplace.empty? ? [] : JSON.parse(marketplace).fetch("plugins")
+      expect(plugins.map { |p| p.slice("name", "source") }).to eq([{ "name" => "loop-and-ship", "source" => "./" }])
     end
 
     it "puts each skill's folder with SKILL.md on top and the license in its <skill>.zip, the layout claude.ai takes for an upload" do
@@ -122,7 +138,7 @@ RSpec.describe "24 - Download as .zip", story: "24" do
       aggregate_failures do
         expect(Card24.file_from(File.join(@out, "alpha.zip"), "alpha/SKILL.md")).to include("Alpha as released.")
         expect(Card24.file_from(File.join(@out, "loop-and-ship.zip"),
-                                "loop-and-ship/plugins/loop-and-ship/skills/commands/alpha/SKILL.md")).to include("Alpha as released.")
+                                "loop-and-ship/skills/commands/alpha/SKILL.md")).to include("Alpha as released.")
         expect(Card24.files_in(File.join(@out, "beta.zip"))).not_to include(a_string_ending_with("scratch.md"))
       end
     end
@@ -164,12 +180,20 @@ RSpec.describe "24 - Download as .zip", story: "24" do
   context "when someone who cannot use the marketplace reads the README's install section" do
     let(:install) { Card24.install_section }
 
-    it "finds where to download the zips, how to add the plugin in Claude Code and how to upload a skill on claude.ai" do
+    # The part of the README after its first mention of claude.ai in the zip way.
+    let(:on_claude_ai) do
+      zip_way = install.lines.find { |line| line.include?(Card24::RELEASES) }.to_s
+      zip_way[/claude\.ai.*/m].to_s
+    end
+
+    it "finds where to download the zips, how to add the plugin in Claude Code and how to upload it on claude.ai, the whole plugin first" do
       aggregate_failures do
         expect(install).to include(Card24::RELEASES)
         expect(install).to include("loop-and-ship.zip")
         expect(install).to include("/plugin marketplace add ./loop-and-ship")
-        expect(install).to match(/upload/i).and match(/`<skill>\.zip`|`[a-z-]+\.zip`.*skill|skill.*`[a-z-]+\.zip`/i)
+        expect(on_claude_ai).to match(/upload/i)
+        expect(on_claude_ai[/`[a-z<>-]+\.zip`/]).to eq("`loop-and-ship.zip`")
+        expect(on_claude_ai).to match(/`(<skill>|(?!loop-and-ship)[a-z-]+)\.zip`/)
       end
     end
   end
