@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Card 24: builds the release zips from the commit <ref> names (a tag at release),
+# never from the working copy, so they cannot drift from the release.
+#
+#   bin/build-zips <ref> <out-dir>
+#
+# <out-dir>/loop-and-ship.zip  the plugin as a small marketplace: loop-and-ship/ with
+#                              .claude-plugin/marketplace.json, plugins/loop-and-ship/
+#                              (without evals/) and LICENSE
+# <out-dir>/<skill>.zip        one per skill in plugin.json: <skill>/SKILL.md on top,
+#                              the skill's other files and LICENSE (claude.ai upload)
+#
+# The workflow .github/workflows/release-zips.yml runs it when a release is published.
+set -euo pipefail
+
+if [ $# -ne 2 ]; then
+  echo "usage: bin/build-zips <ref> <out-dir>" >&2
+  exit 2
+fi
+
+ref=$1
+plugin=loop-and-ship
+root=$(git rev-parse --show-toplevel)
+mkdir -p "$2"
+out=$(cd "$2" && pwd)
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+# The tagged files only: LICENSE, the marketplace and the plugin.
+mkdir -p "$work/tree"
+git -C "$root" archive --format=tar "$ref" -- LICENSE .claude-plugin "plugins/$plugin" | tar -x -C "$work/tree"
+rm -rf "$work/tree/plugins/$plugin/evals"
+
+# The plugin, as a marketplace folder Claude Code adds with /plugin marketplace add.
+mkdir -p "$work/plugin"
+cp -R "$work/tree" "$work/plugin/$plugin"
+rm -f "$out/$plugin.zip"
+(cd "$work/plugin" && zip -qrX "$out/$plugin.zip" "$plugin")
+
+# One zip per skill the plugin lists, named after its folder.
+jq -r '.skills[]' "$work/tree/plugins/$plugin/.claude-plugin/plugin.json" | while read -r path; do
+  skill=$(basename "$path")
+  mkdir -p "$work/skills"
+  cp -R "$work/tree/plugins/$plugin/$path" "$work/skills/$skill"
+  cp "$work/tree/LICENSE" "$work/skills/$skill/LICENSE"
+  rm -f "$out/$skill.zip"
+  (cd "$work/skills" && zip -qrX "$out/$skill.zip" "$skill")
+done
+
+echo "Built from $(git -C "$root" rev-parse --short "$ref^{commit}") ($ref):"
+ls -1 "$out"/*.zip
