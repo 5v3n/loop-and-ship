@@ -64,16 +64,27 @@ RSpec.describe "159 - Landing page: link preview with a picture", story: "159" d
         end
       end
 
-      it "keeps the page's own title and description as the preview's words" do
+      # Teams builds its card from Open Graph alone and showed none without
+      # og:title (Sven, 2026-12-18 21:50); iMessage fell back to <title>.
+      it "sends the page's own title and description as Open Graph, which Teams needs for its card" do
         own_description = meta("description")
         aggregate_failures do
           expect(own_description).not_to be_nil
-          [meta("og:description"), meta("twitter:description")].compact.each do |text|
+          expect(meta("og:title")).to eq(page.title)
+          expect(meta("og:description")).to eq(own_description)
+          [meta("twitter:description")].compact.each do |text|
             expect(text).to eq(own_description), "the preview text differs from the page's description"
           end
-          [meta("og:title"), meta("twitter:title")].compact.each do |text|
+          [meta("twitter:title")].compact.each do |text|
             expect(text).to eq(page.title), "the preview title differs from the page's title"
           end
+        end
+      end
+
+      it "says it is a website named Loop and Ship" do
+        aggregate_failures do
+          expect(meta("og:type")).to eq("website")
+          expect(meta("og:site_name")).to eq("Loop and Ship")
         end
       end
     end
