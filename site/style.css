@@ -66,6 +66,23 @@ h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.05; font-stretch: 125%; }
 .brand svg { display: block; flex: none; }
 .bar nav { display: flex; gap: 28px; font-size: 16px; }
 
+/* Sticky header (card 160, design draft 1, version 1797583979-b42b): once the
+   hero's Set up your loop has scrolled away, sticky-header.js fixes the header to
+   the top with a thin line and a smaller Set up your loop. The body keeps the
+   header's space, so nothing on the page moves. Below 900px only the mark and the
+   button stay in the stuck row; the nav waits at the top of the page. */
+.site-header { background: var(--paper); }
+.header-stuck body { padding-top: var(--header-space); }
+.site-header.stuck { position: fixed; top: 0; left: 0; right: 0; z-index: 10; border-bottom: 1px solid var(--line); }
+.site-header.stuck .bar { padding-top: 12px; padding-bottom: 12px; flex-wrap: nowrap; }
+.bar .button.header-start { min-height: 40px; padding: 0 18px; font-size: 16px; }
+.bar .button.header-start[hidden] { display: none; }
+.site-header.stuck nav { margin-left: auto; }
+main section[id] { scroll-margin-top: 80px; }
+@media (max-width: 900px) {
+  .site-header.stuck .brand-name, .site-header.stuck nav { display: none; }
+}
+
 /* Hero */
 .hero {
   padding-top: 48px; padding-bottom: 96px;
