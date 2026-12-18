@@ -77,8 +77,9 @@ RSpec.describe "161 - No DPF leftovers in settings and code", story: "161" do
 
     it "finds layout notes that match the board: frame size and band positions" do
       aggregate_failures do
-        expect(map["Layout notes"]).to include("frame 3184 x 3124")
-        expect(map["Layout notes"]).to include("Public launch y 1231-1615", "Team adoption y 1646-2471", "Later y 2503-3079")
+        # Positions change whenever the map grows (182): check that they are named, not their numbers.
+        expect(map["Layout notes"]).to match(/frame 3184 x \d+/)
+        expect(map["Layout notes"]).to match(/Public launch y \d+-\d+, Team adoption y \d+-\d+, Later y \d+-\d+/)
         expect(map["Layout notes"]).to include("Live")
         expect(map["Layout notes"]).not_to include("3184 x 2048")
       end
