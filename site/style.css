@@ -290,9 +290,10 @@ main section[id], main [id=how] { scroll-margin-top: 80px; }
 .waits-bar span { display: flex; align-items: center; padding: 0 12px; font-weight: 700; flex-shrink: 1; flex-basis: 0; min-width: 0; }
 .waits-bar span + span { border-left: 2px solid var(--white); }
 .waits-bar .w-other { padding: 0; }
-.waits-bar .w-claude { flex-grow: 14; }
-.waits-bar .w-review, .waits-bar .w-release { flex-grow: 42; }
-.waits-bar .w-other { flex-grow: 2; }
+.waits-bar .w-claude { flex-grow: 11; }
+.waits-bar .w-review { flex-grow: 44; }
+.waits-bar .w-release { flex-grow: 42; }
+.waits-bar .w-other { flex-grow: 3; }
 .w-claude { background: var(--ink); color: var(--white); }
 .w-review { background: #C9E6D5; }
 .w-release { background: #E4F2EA; }
