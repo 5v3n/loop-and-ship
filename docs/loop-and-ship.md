@@ -125,7 +125,7 @@ Read by `/flow-dashboard` (card 83).
 | | |
 |---|---|
 | Repo | `5v3n/loop-and-ship` |
-| Stack skills | `skill-creator` for evals: skills are Markdown, their specs are evals (see Project rules) |
+| Stack skills | `loop-and-ship:github-pages-hosting` for the landing page in `site/` (card 67); this product uses the skill's next stage, a `production` branch that is also the default branch (see Production). `skill-creator` for evals: skills are Markdown, their specs are evals (see Project rules) |
 | Branch per card | `feature/NN-short-name` (or `docs/`, `fix/`) from `main` |
 | Merge style | merge commit |
 | Staging | none: `main` collects the merged cards and reaches nobody |
