@@ -10,7 +10,7 @@ Fixture for evals: a made-up product. No real people, boards or repositories.
 | Product owner accountability | Mia Lenz |
 | Approves specs | Mia Lenz |
 | Accepts | Tom Rauh, on the pull request; there is no staging |
-| Gives the go to merge and release | Mia Lenz |
+| Gives the go to merge, which is the release | Mia Lenz |
 | Standing go: spec | none |
 | Standing go: implement | none |
 
@@ -59,10 +59,10 @@ Statuses: GitHub's own issue statuses.
 | Stack | static site: `index.html`, `style.css` and `app.js` in the folder `site/`, no build step; specs with RSpec and Capybara |
 | Stack skills | rspec, github-pages-hosting |
 | Branch per card | `feature/NN-short-name` from `main` |
-| Staging | none: `main` collects merged cards and reaches nobody |
-| Production | branch `production`, fast-forward only; it is the live site |
-| Hosting | GitHub Pages, from the branch `production`, live at https://example.github.io/bike-swap/ |
-| Release | the person with the go fast-forwards `production` to the merge commit on `main` |
+| Staging | none: acceptance on the pull request |
+| Live | branch `main`: the merge is the release |
+| Hosting | GitHub Pages, serves `main`, live at https://example.github.io/bike-swap/ |
+| Release | after the acceptance and the go, the pull request is merged into `main` (merge commit) |
 
 ## Language
 
