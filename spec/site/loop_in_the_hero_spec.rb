@@ -93,14 +93,15 @@ RSpec.describe "105 - Landing page: the loop in the hero", story: "105" do
   let(:steps_below) { doc.css("#how [data-testid=step-name]").map { |s| s.text.sub(/\A\d+\s+/, "") } }
 
   context "when someone opens the page on a desktop" do
-    it "sees the loop in the hero's left column, under the line about the plugin and beside the example thread" do
+    # card 193 (design draft 3): the loop sits beside the intro; the example thread moved further down
+    it "sees the loop in the hero after the intro and the line about the plugin" do
       hero = doc.at("#top")
       order = hero.css(".lead, .note, figure[data-testid=loop], [data-testid=example-thread]").map do |n|
         n["data-testid"] || n["class"]
       end
       aggregate_failures do
         expect(figure).not_to be_nil, "no figure data-testid=loop in the hero text"
-        expect(order).to eq(%w[lead note loop example-thread])
+        expect(order).to eq(%w[lead note loop])
       end
     end
 
@@ -137,9 +138,9 @@ RSpec.describe "105 - Landing page: the loop in the hero", story: "105" do
   end
 
   context "when someone opens the page on a phone" do
-    it "sees the intro, then the loop, then the example thread" do
-      ids = doc.css("#top [data-testid=hero], #top figure[data-testid=loop], #top [data-testid=example-thread]").map { |n| n["data-testid"] }
-      expect(ids).to eq(%w[hero loop example-thread])
+    it "sees the intro, then the loop" do # card 193: the example thread moved out of the hero
+      ids = doc.css("#top .hero-text, #top figure[data-testid=loop], #top [data-testid=example-thread]").map { |n| n["data-testid"] || n["class"] }
+      expect(ids).to eq(%w[hero-text loop])
     end
 
     it "sees the mark standing upright, drawn like the approved draft" do

@@ -15,6 +15,13 @@ module SiteStyles
   }.freeze
   GREENS = PALETTE.values_at("green", "green dark", "green on ink").freeze
   PLAIN_GROUNDS = PALETTE.values_at("paper", "white", "ink", "green", "green dark").freeze
+  # Card 193 (design draft 3, version 1797687932-572d; Sven, 2026-12-19 15:27): three
+  # accents of the draft stay as named exceptions, every other rule holds. The line
+  # above the headline and above each lever is in capitals, "Faster decisions" in green,
+  # and the waiting bar under "84 %" shows the two waits in light greens and the rest in line grey.
+  CAPITALS_193 = /\A\.eyebrow\z/
+  GREEN_TEXT_193 = /\A\.eyebrow\.green\z/
+  WAITING_BAR_193 = { "#C9E6D5" => /\A\.w-review\z/, "#E4F2EA" => /\A\.w-release\z/, "#DCE0EC" => /\A\.w-other\z/ }.freeze
   NAMED_COLOURS = %w[black white red green blue gray grey silver orange yellow purple navy teal].freeze
   COLOUR = /#\h{3,8}\b|rgba?\([^)]*\)|hsla?\([^)]*\)|(?<![\w-])(?:#{NAMED_COLOURS.join("|")})(?![\w-])/i
 
@@ -97,12 +104,13 @@ RSpec.describe "151 - Landing page: plainer components", story: "151" do
     it "sees only the colours of the style guide: ink, paper and green, nothing else" do
       vars = variables
       used = rules.flat_map { |_, decls| decls.values.flat_map { |v| colours_in(resolve(v, vars)) } }.uniq
-      expect(used - SiteStyles::PALETTE.values).to eq([])
+      expect(used - SiteStyles::PALETTE.values - SiteStyles::WAITING_BAR_193.keys).to eq([])
     end
 
     it "sees green only where a person acts: links, buttons and the team's decisions" do
       green_elsewhere = on_page.flat_map do |sel, decls, nodes|
         green = decls.any? { |prop, v| prop !~ /\A--/ && (colours_in(v) & SiteStyles::GREENS).any? }
+        green &&= sel !~ SiteStyles::GREEN_TEXT_193
         green ? nodes.reject { |n| acts_here?(n) }.map { |n| "#{sel} on <#{n.name} class=#{n['class'].inspect}>" } : []
       end
       expect(green_elsewhere.uniq).to eq([])
@@ -111,7 +119,8 @@ RSpec.describe "151 - Landing page: plainer components", story: "151" do
     it "sees no tinted boxes: every ground is paper, white or ink, and green only on a button" do
       tinted = on_page.flat_map do |sel, decls, _|
         decls.select { |prop, _| prop =~ /\Abackground(-color)?\z/ }
-             .flat_map { |_, v| colours_in(v) - SiteStyles::PLAIN_GROUNDS }.map { |c| "#{sel}: #{c}" }
+             .flat_map { |_, v| colours_in(v) - SiteStyles::PLAIN_GROUNDS }
+             .reject { |c| SiteStyles::WAITING_BAR_193[c]&.match?(sel) }.map { |c| "#{sel}: #{c}" }
       end
       expect(tinted).to eq([])
     end
@@ -128,7 +137,8 @@ RSpec.describe "151 - Landing page: plainer components", story: "151" do
 
     it "sees no labels in capital letters and no shadows" do
       loud = on_page.filter_map do |sel, decls, _|
-        "#{sel}: #{decls.slice('text-transform', 'box-shadow')}" if decls["text-transform"] == "uppercase" || decls.key?("box-shadow")
+        capitals = decls["text-transform"] == "uppercase" && sel !~ SiteStyles::CAPITALS_193
+        "#{sel}: #{decls.slice('text-transform', 'box-shadow')}" if capitals || decls.key?("box-shadow")
       end
       expect(loud).to eq([])
     end
