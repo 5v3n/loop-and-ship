@@ -18,7 +18,7 @@ module SiteStyles
   # Card 193 (design draft 3, version 1797687932-572d; Sven, 2026-12-19 15:27): three
   # accents of the draft stay as named exceptions, every other rule holds. The line
   # above the headline and above each lever is in capitals, "Faster decisions" in green,
-  # and the waiting bar under "84 %" shows the two waits in light greens and the rest in line grey.
+  # and the waiting bar under "86 %" (card 212) shows the two waits in light greens and the rest in line grey.
   CAPITALS_193 = /\A\.eyebrow\z/
   GREEN_TEXT_193 = /\A\.eyebrow\.green\z/
   WAITING_BAR_193 = { "#C9E6D5" => /\A\.w-review\z/, "#E4F2EA" => /\A\.w-release\z/, "#DCE0EC" => /\A\.w-other\z/ }.freeze

@@ -14,13 +14,13 @@ RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, 
         expect(page).to have_text("Ready for Spec Review")
         expect(page).not_to have_text("In Spec Review")
       end
-      expect(page).to have_css("figcaption", text: "Claude's steps take minutes") # card 193
+      expect(page).to have_css("figcaption", text: "Claude posts for whoever asked it.") # card 212
     end
   end
 
   context "when someone wants to know how a card moves" do
     it "names three moments people decide" do
-      expect(page).to have_css("figcaption", text: "the hours in between are people deciding, three times") # card 193
+      expect(page).to have_css("figcaption", text: "The team decides three times in the thread") # card 212
     end
 
     it "shows each decision in the step after Claude asks for it, in the words of the README diagram" do
@@ -36,8 +36,8 @@ RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, 
 
     it "shows the policies of the README diagram in the steps where Claude carries on alone" do
       policies = all("#how .steps > li").map { |step| step.first("[data-testid=policy]", minimum: 0)&.text }
-      expect(policies[1]).to include("Next card, at most 2 between spec and live") # card 152
-      expect(policies[3]).to include("CI passes, at most 3 waiting on staging") # card 152
+      expect(policies[1]).to include("Next card; limit: 2 between spec and live") # card 212
+      expect(policies[3]).to include("CI passes; limit: 3 waiting on staging") # card 212
       expect([policies[0], policies[2], policies[4]]).to eq([nil, nil, nil])
     end
   end

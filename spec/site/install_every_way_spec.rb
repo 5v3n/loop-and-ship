@@ -26,11 +26,11 @@ module Card207
 
   # What a visitor reads in the install section outside the five ways, in order.
   OUTSIDE_THE_WAYS = [
-    "In a chat with Claude, write:",
+    "Once it's installed, setup is one sentence in a chat with Claude:", # card 212
     '"Set up Loop and Ship for my product."',
     "Claude first checks that it may write to your repository. Then it asks who decides what and where your story map, tracker and team chat live, then writes the answers to docs/loop-and-ship.md.",
     "What you need: a repository Claude may write to, your team chat or the issue comments, a story map and a tracker.",
-    "Before that, install it once. Pick the way you work:",
+    "Install it once. Pick the way you work:", # card 212
     "The longer version, with troubleshooting: install walkthrough.",
     "Coming soon: the marketplace opens together with the public repository. Keep me posted"
   ].freeze

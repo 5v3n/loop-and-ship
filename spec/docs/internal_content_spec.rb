@@ -51,7 +51,7 @@ RSpec.describe "191 - Issues checked for internal content before going public", 
 
     it "finds the review tile with a product team as its source, not a product by name" do
       aggregate_failures do
-        expect(page_text).to include("<small>A product team · November 2026</small> <b>9 → 4</b>")
+        expect(page_text).to include("<small>A product team · November 2026</small> <b>9 → 4 cards waiting for review</b>") # card 212: the big line says what fell
         expect(page_text).not_to include("Learn Deeper")
       end
     end

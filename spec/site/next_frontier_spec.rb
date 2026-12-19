@@ -11,7 +11,7 @@ module Card193
   # The page's sections, top to bottom, after the hero.
   SECTIONS = [
     "Building is no longer the slow part",
-    "49 minutes from go to live. Most of it, waiting for a person.",
+    "Claude works 11 % of the time. 86 % of the time, cards wait for a person.", # card 212
     "Routine go-aheads become rules, each with a limit",
     "Review the acceptance test, not the diff",
     "Speed works best when applied in the right direction",
@@ -25,7 +25,7 @@ module Card193
   LEVERS = [
     ["Routine go-aheads become rules, each with a limit", "22:21 → 22:24"],
     ["Review the acceptance test, not the diff", "9 → 4"],
-    ["Speed works best when applied in the right direction", "162 → 193"]
+    ["Speed works best when applied in the right direction", "7 drafts, 0 lines of code"] # card 212: no card numbers
   ].freeze
 
   # "Spec" stays only where it is a name: the step (also as a box in the loop's
@@ -85,21 +85,21 @@ RSpec.describe "193 - Landing page: the next frontier is faster decisions", stor
       within(Card193.section(page, Card193::SECTIONS[1])) do
         aggregate_failures do
           expect(page).to have_text("49 min")
-          expect(page).to have_text("84 %")
-          expect(page).to have_text("32 cards of Loop and Ship itself, 12 to 18 December 2026")
+          expect(page).to have_text("86 %") # card 212: the review of the spec counts as waiting too
+          expect(page).to have_text("33 cards of Loop and Ship itself, 12 to 18 December 2026") # card 212
           expect(page).to have_text("The project runs after work and between meetings")
           expect(page).to have_text("DORA")
         end
       end
     end
 
-    it "then sees one card in its thread, where Claude's steps take minutes and people decide in the hours between" do
+    it "then sees one card in its thread, where the team decides three times the same afternoon" do # card 212
       within(Card193.section(page, Card193::SECTIONS[1])) do
         times = all("[data-testid=example-thread] time").map(&:text)
         aggregate_failures do
           expect(times).to eq(%w[13:12 13:14 13:21 14:20 14:31 17:05 17:09])
           expect(page).to have_text("an acceptance test with two scenarios, both failing for now")
-          expect(page).to have_text("Claude's steps take minutes; the hours in between are people deciding, three times.")
+          expect(page).to have_text("The team decides three times in the thread, the same afternoon, instead of waiting for the next meeting.") # card 212
         end
       end
     end
@@ -224,8 +224,10 @@ RSpec.describe "193 - Landing page: the next frontier is faster decisions", stor
 
     it "claims faster only next to a before and after" do
       faster = all("main section").select { |s| s.text.match?(/\bfaster\b/i) }
-      expect(faster.reject { |s| s.has_css?("[data-testid=tile]", text: "→") }.map { |s| s.first("h2")&.text })
-        .to eq([])
+      # Card 212: lever 3 proves itself with a count instead of an arrow, "7 drafts, 0 lines of
+      # code" (card numbers mean nothing to visitors); it is the one named exception.
+      proof = ->(s) { ["→", "7 drafts, 0 lines of code"].any? { |text| s.has_css?("[data-testid=tile]", text: text) } }
+      expect(faster.reject(&proof).map { |s| s.first("h2")&.text }).to eq([])
     end
   end
 
