@@ -17,6 +17,7 @@ What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet 
 - [Install](#install)
   - [claude.ai on your own account (web or desktop app)](#claudeai-on-your-own-account-web-or-desktop-app)
   - [Updates](#updates)
+- [License](#license)
 
 ## Multiplayer by design
 AI chats belong to one person, even on team plans: nobody else writes in or looks at your AI chat. Product work is a team sport. The factory moves the work into the team's own chat (Slack, Teams, ...), where several people talk in one thread, share documents, and ask Claude in plain words to condense it into a feature card. Then approve, accept and ship it in the same group chat.
@@ -153,3 +154,7 @@ Until 0.19.0, Loop and Ship was the plugin `digital-product-factory`, with its s
 4. In a new chat, in each product: `/loop-and-ship:setup`. It moves `docs/factory.md` to `docs/loop-and-ship.md`, rewrites `CLAUDE.md`, the product's own skills and the team memory to the new names in one pull request, and gives you the new text for your claude.ai project instruction, which you paste yourself.
 
 Where your organization distributes the plugin (claude.ai organization settings, or managed settings in Claude Code), an admin of the organization switches the marketplace entry to `5v3n/loop-and-ship` and enables `loop-and-ship`; members then only run step 4. In Claude Code the marketplace also carries a `renames` map, so an install under the old plugin name loads as `loop-and-ship` after a marketplace update.
+
+## License
+
+Code and skills are under the [MIT License](LICENSE). The license does not cover the name Loop and Ship or the logo: a fork or a plugin built on this one needs a name and a logo of its own.
