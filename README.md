@@ -17,6 +17,7 @@ What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet 
 - [Install](#install)
   - [claude.ai on your own account (web or desktop app)](#claudeai-on-your-own-account-web-or-desktop-app)
   - [Updates](#updates)
+- [Contributing](#contributing)
 - [License](#license)
 
 ## Multiplayer by design
@@ -154,6 +155,10 @@ Until 0.19.0, Loop and Ship was the plugin `digital-product-factory`, with its s
 4. In a new chat, in each product: `/loop-and-ship:setup`. It moves `docs/factory.md` to `docs/loop-and-ship.md`, rewrites `CLAUDE.md`, the product's own skills and the team memory to the new names in one pull request, and gives you the new text for your claude.ai project instruction, which you paste yourself.
 
 Where your organization distributes the plugin (claude.ai organization settings, or managed settings in Claude Code), an admin of the organization switches the marketplace entry to `5v3n/loop-and-ship` and enables `loop-and-ship`; members then only run step 4. In Claude Code the marketplace also carries a `renames` map, so an install under the old plugin name loads as `loop-and-ship` after a marketplace update.
+
+## Contributing
+
+Ideas are welcome, pull requests are better. How to propose a change, from the first issue to the pull request, and under which license it stands: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
