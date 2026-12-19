@@ -217,21 +217,37 @@ main section[id], main [id=how] { scroll-margin-top: 80px; }
 .dark { background: var(--ink); color: var(--paper); }
 .dark a { color: var(--green-on-ink); }
 .dark a:hover { color: var(--green-on-ink); }
-.needs { margin: 20px 0 0; max-width: 40em; color: var(--line); }
-.installs {
-  margin-top: 48px;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px;
-}
-.installs h3 { margin: 0; font-size: 20px; }
-.installs p { margin: 8px 0 0; color: var(--line); font-size: 16px; }
-.installs .commands { font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
-.then { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--muted); }
-.then p { margin: 16px 0 0; max-width: 40em; color: var(--line); font-size: 16px; }
-.then p:first-child { margin-top: 0; }
-.then .ask {
+.prompt { margin-top: 36px; }
+.prompt p { margin: 16px 0 0; max-width: 40em; color: var(--line); font-size: 16px; }
+.prompt p:first-child { margin-top: 0; }
+.prompt .ask {
   margin-top: 8px; max-width: none; color: var(--paper);
   font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; font-weight: 700; font-stretch: 112%;
 }
+.needs { margin: 24px 0 0; max-width: 40em; color: var(--line); font-size: 16px; }
+.pick { margin: 48px 0 0; font-size: 20px; font-weight: 700; color: var(--paper); }
+/* Card 207: five ways to install, each folded (design draft 3). */
+.ways { margin-top: 20px; border-bottom: 1px solid var(--muted); }
+.ways details { border-top: 1px solid var(--muted); }
+.ways summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 20px 0; cursor: pointer; list-style: none;
+}
+.ways summary::-webkit-details-marker { display: none; }
+.ways summary:focus-visible { outline: 2px solid var(--green-on-ink); outline-offset: 4px; }
+.ways h3 { margin: 0; font-size: 20px; line-height: 1.3; }
+.ways .for { display: block; margin-top: 2px; font-size: 15px; font-weight: 400; color: var(--line); }
+.ways .toggle {
+  flex: none; width: 32px; height: 32px; border: 1px solid var(--green-on-ink); border-radius: 50%;
+  display: grid; place-items: center; color: var(--green-on-ink); font-size: 22px; line-height: 1;
+}
+.ways .toggle::before { content: "+"; }
+.ways details[open] .toggle::before { content: "\2212"; }
+.way-body { padding: 0 56px 24px 0; }
+.way-body p { margin: 12px 0 0; max-width: 40em; color: var(--line); font-size: 16px; }
+.way-body p:first-child { margin-top: 0; }
+.way-body .commands { font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
+.longer { margin: 24px 0 0; color: var(--line); font-size: 16px; }
 
 /* Proof and footer */
 .proof { padding-bottom: 64px; }

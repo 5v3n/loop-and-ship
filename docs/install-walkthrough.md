@@ -1,6 +1,20 @@
-# Install the factory without a terminal
+# Install Loop and Ship
 
 Draft. Screenshots follow (marked 📷). Words in **bold** are what you see on screen; check each against the screenshot when you take it, claude.ai renames things now and then.
+
+## The five ways
+
+The same five ways as on the landing page and in the README, in the same order. The parts below walk through the two claude.ai ways without a terminal; the other three are one command or one upload each.
+
+| Way | For | How | Last tried |
+|---|---|---|---|
+| Your own claude.ai account | Pro or Max, web or desktop app | Part B, then Part C | 2026-12-09 (Sven, with v0.12.0, see Updates in the README) |
+| Your team or organization on claude.ai | Team or Enterprise | Part A once, then Part C | 2026-12-09 (Sven, with v0.12.0, see Updates in the README) |
+| Claude Code | In the terminal | `/plugin marketplace add 5v3n/loop-and-ship`, then `/plugin install loop-and-ship@loop-and-ship` | 2026-12-09 (Sven, with v0.12.0, see Updates in the README) |
+| Any other agent | Codex, Cursor, Copilot and many more, through the skills CLI | `npx skills add 5v3n/loop-and-ship` | 2026-12-19 (Claude, card 207: `--list` showed all skills, `--skill ground-rules -a claude-code` installed it) |
+| Without a marketplace | When your organization blocks marketplaces and npx | `loop-and-ship.zip` from the [latest release](https://github.com/5v3n/loop-and-ship/releases/latest); on claude.ai: Plugins, Add, Upload plugin | 2026-12-19 (Claude, card 207: v0.22.0, the zip holds the plugin with its manifest) |
+
+While the repository is private, every way needs read access to it. All five are tried again on launch day, once the repository is public, without that access.
 
 Who does what:
 

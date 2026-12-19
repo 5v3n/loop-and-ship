@@ -339,27 +339,37 @@
 <section id="start" class="dark">
   <div class="wrap section">
     <h2>Set up your loop. And ship.</h2>
-    <p class="needs">What you need: a repository Claude may write to, your team chat or the issue comments, a story map and a tracker.</p>
-    <div class="installs">
-      <div>
-        <h3>Your organization on claude.ai</h3>
-        <p>Team or Enterprise: an owner adds the repository once as an organization marketplace under Organization settings, Plugins &amp; skills. Default access decides who gets it.</p>
-      </div>
-      <div>
-        <h3>Your own claude.ai account</h3>
-        <p>Open Plugins, Add, Add marketplace, and enter <code>5v3n/loop-and-ship</code>. Then add loop-and-ship with the plus sign.</p>
-      </div>
-      <div>
-        <h3>Claude Code</h3>
-        <p class="commands"><code>/plugin marketplace add 5v3n/loop-and-ship</code><br><code>/plugin install loop-and-ship@loop-and-ship</code></p>
-      </div>
-    </div>
-    <p class="soon">Coming soon: the marketplace opens together with the public repository. <a href="mailto:hello@loopandship.com?subject=Keep%20me%20posted%3A%20Loop%20and%20Ship&amp;body=Hi%20Sven%2C%20please%20let%20me%20know%20when%20Loop%20and%20Ship%20opens%20to%20the%20public." data-keep-posted="install">Keep me posted</a></p>
-    <div class="then">
-      <p>Then, in a new chat:</p>
+    <div class="prompt">
+      <p>In a chat with Claude, write:</p>
       <p class="ask">"Set up Loop and Ship for my product."</p>
       <p>Claude first checks that it may write to your repository. Then it asks who decides what and where your story map, tracker and team chat live, then writes the answers to <code>docs/loop-and-ship.md</code>.</p>
     </div>
+    <p class="needs">What you need: a repository Claude may write to, your team chat or the issue comments, a story map and a tracker.</p>
+    <p class="pick">Before that, install it once. Pick the way you work:</p>
+    <div class="ways">
+      <details data-install-way="claude-ai-account">
+        <summary><h3><span data-testid="way-name">Your own claude.ai account</span><span class="for" data-testid="way-for">Pro or Max, web or desktop app</span></h3><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="way-body"><p>Open Plugins, Add, Add marketplace, and enter <code>5v3n/loop-and-ship</code>. Then add loop-and-ship with the plus sign.</p></div>
+      </details>
+      <details data-install-way="claude-ai-organization">
+        <summary><h3><span data-testid="way-name">Your team or organization on claude.ai</span><span class="for" data-testid="way-for">Team or Enterprise</span></h3><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="way-body"><p>An owner adds the repository once as an organization marketplace under Organization settings, Plugins &amp; skills. Default access decides who gets it.</p></div>
+      </details>
+      <details data-install-way="claude-code">
+        <summary><h3><span data-testid="way-name">Claude Code</span><span class="for" data-testid="way-for">In the terminal</span></h3><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="way-body"><p class="commands"><code>/plugin marketplace add 5v3n/loop-and-ship</code><br><code>/plugin install loop-and-ship@loop-and-ship</code></p></div>
+      </details>
+      <details data-install-way="skills-cli">
+        <summary><h3><span data-testid="way-name">Any other agent</span><span class="for" data-testid="way-for">Codex, Cursor, Copilot and many more, through the skills CLI</span></h3><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="way-body"><p class="commands"><code>npx skills add 5v3n/loop-and-ship</code></p><p>It finds the skills and asks which to install and for which agents.</p></div>
+      </details>
+      <details data-install-way="zip">
+        <summary><h3><span data-testid="way-name">Without a marketplace</span><span class="for" data-testid="way-for">When your organization blocks marketplaces and npx</span></h3><span class="toggle" aria-hidden="true"></span></summary>
+        <div class="way-body"><p>Every release carries zips. Download <code>loop-and-ship.zip</code> from the <a href="https://github.com/5v3n/loop-and-ship/releases/latest" data-coming-soon="install-zip">latest release</a>. On claude.ai: Plugins, Add, Upload plugin.</p></div>
+      </details>
+    </div>
+    <p class="longer">The longer version, with troubleshooting: <a href="https://github.com/5v3n/loop-and-ship/blob/production/docs/install-walkthrough.md" data-coming-soon="install-walkthrough">install walkthrough</a>.</p>
+    <p class="soon">Coming soon: the marketplace opens together with the public repository. <a href="mailto:hello@loopandship.com?subject=Keep%20me%20posted%3A%20Loop%20and%20Ship&amp;body=Hi%20Sven%2C%20please%20let%20me%20know%20when%20Loop%20and%20Ship%20opens%20to%20the%20public." data-keep-posted="install">Keep me posted</a></p>
   </div>
 </section>
 </main>

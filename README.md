@@ -111,13 +111,17 @@ Every change to a skill raises the version in `plugins/loop-and-ship/.claude-plu
 
 ## Install
 
-- **Claude Code:** `/plugin marketplace add 5v3n/loop-and-ship`, then `/plugin install loop-and-ship@loop-and-ship`.
-- **claude.ai, Team or Enterprise:** an owner adds this repo once as an organization marketplace (Organization settings → Plugins & skills → sync from GitHub); default access decides who gets it.
-- **claude.ai, Pro or Max (or any account outside an organization that has it):** each person adds it once, see below.
-- **Any agent with the [skills CLI](https://skills.sh/docs/cli)** (Claude Code, Codex, Cursor, Copilot and many more): `npx skills add 5v3n/loop-and-ship`. It finds all 13 skills and asks which to install and for which agents; `--list` only shows them, `--skill <name>` picks single ones, `-a claude-code` picks the agent, `-g` installs for your user instead of the project. While the repo is private, the CLI uses your Git login (credential helper, GitHub CLI or SSH).
-- **Without the marketplace, plugin settings or npx** (e.g. your organization blocks them): every release carries zips, see the [latest release](https://github.com/5v3n/loop-and-ship/releases/latest). For Claude Code, unzip `loop-and-ship.zip` in the folder where you start Claude, then run `/plugin marketplace add ./loop-and-ship` and `/plugin install loop-and-ship@loop-and-ship`. For claude.ai, open **Plugins** in the sidebar, click **Add**, then **Upload plugin**, and upload `loop-and-ship.zip`: that brings every skill. To pick single skills instead, each one also comes as its own `<skill>.zip` (e.g. `ground-rules.zip`); every command needs `ground-rules` and `story-map-status`.
+In a chat with Claude, write: "Set up Loop and Ship for my product." Before that, install it once. Pick the way you work:
 
-### claude.ai on your own account (web or desktop app)
+- **Your own claude.ai account** (Pro or Max, web or desktop app, or any account outside an organization that has it): each person adds it once, see below.
+- **Your team or organization on claude.ai** (Team or Enterprise): an owner adds this repo once as an organization marketplace (Organization settings → Plugins & skills → sync from GitHub); default access decides who gets it.
+- **Claude Code** (in the terminal): `/plugin marketplace add 5v3n/loop-and-ship`, then `/plugin install loop-and-ship@loop-and-ship`.
+- **Any other agent** (Codex, Cursor, Copilot and many more, through the [skills CLI](https://skills.sh/docs/cli)): `npx skills add 5v3n/loop-and-ship`. It finds all 13 skills and asks which to install and for which agents; `--list` only shows them, `--skill <name>` picks single ones, `-a claude-code` picks the agent, `-g` installs for your user instead of the project. While the repo is private, the CLI uses your Git login (credential helper, GitHub CLI or SSH).
+- **Without a marketplace** (when your organization blocks marketplaces and npx): every release carries zips, see the [latest release](https://github.com/5v3n/loop-and-ship/releases/latest). On claude.ai, open **Plugins** in the sidebar, click **Add**, then **Upload plugin**, and upload `loop-and-ship.zip`: that brings every skill. For Claude Code, unzip `loop-and-ship.zip` in the folder where you start Claude, then run `/plugin marketplace add ./loop-and-ship` and `/plugin install loop-and-ship@loop-and-ship`. To pick single skills instead, each one also comes as its own `<skill>.zip` (e.g. `ground-rules.zip`); every command needs `ground-rules` and `story-map-status`.
+
+When each way was last tried: [docs/install-walkthrough.md](docs/install-walkthrough.md#the-five-ways).
+
+### Your own claude.ai account, step by step
 
 You need a Claude account and, while this repository is private, read access to it on GitHub (ask Sven, then accept the invitation on GitHub).
 
