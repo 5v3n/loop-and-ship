@@ -44,6 +44,19 @@ RSpec.describe "191 - Issues checked for internal content before going public", 
     end
   end
 
+  context "when a visitor reads the landing page" do
+    # Sven, control room, 2026-12-19 19:08 and 19:11: the name of his other product leaves the page;
+    # the tile keeps its numbers and names its source as a product team.
+    let(:page_text) { Card191.text(File.join(ROOT, "site/index.html")) }
+
+    it "finds the review tile with a product team as its source, not a product by name" do
+      aggregate_failures do
+        expect(page_text).to include("<small>A product team · November 2026</small> <b>9 → 4</b>")
+        expect(page_text).not_to include("Learn Deeper")
+      end
+    end
+  end
+
   context "when a visitor reads the files at the front of the public repo" do
     Card191::FRONT_FILES.each do |file|
       it "finds no money amount in #{file}" do
