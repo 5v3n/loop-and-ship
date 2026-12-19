@@ -80,8 +80,10 @@ module SiteStyles
   # (data-decides="team"), in the same green as the steps below.
   def team_decides?(node) = %w[gate decision].include?(node["data-testid"]) || node["data-decides"] == "team"
 
+  # Card 207 (approved by Sven, 2026-12-19 19:24): the open/close control of a
+  # folded row (summary) is where a person acts, too.
   def acts_here?(node)
-    %w[a button].include?(node.name) ||
+    %w[a button summary].include?(node.name) || node.ancestors("summary").any? ||
       node.ancestors.any? { |a| a.respond_to?(:[]) && team_decides?(a) } ||
       team_decides?(node)
   end
@@ -125,11 +127,12 @@ RSpec.describe "151 - Landing page: plainer components", story: "151" do
       expect(tinted).to eq([])
     end
 
-    it "sees no rounded cards and no pill shapes: corners of at most 4 px, circles only for faces" do
-      rounded = on_page.filter_map do |sel, decls, _|
+    it "sees no rounded cards and no pill shapes: corners of at most 4 px, circles only for faces and the open/close control of a folded row" do
+      rounded = on_page.filter_map do |sel, decls, nodes|
         radius = decls["border-radius"] or next
         corners = radius.split
-        ok = corners.all? { |c| c == "0" || (c.end_with?("px") && c.to_f <= 4) } || (radius == "50%" && sel.include?("avatar"))
+        ok = corners.all? { |c| c == "0" || (c.end_with?("px") && c.to_f <= 4) } || (radius == "50%" && sel.include?("avatar")) ||
+             (radius == "50%" && nodes.any? && nodes.all? { |n| n.ancestors("summary").any? }) # card 207
         "#{sel}: #{radius}" unless ok
       end
       expect(rounded).to eq([])
