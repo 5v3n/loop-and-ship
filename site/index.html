@@ -31,7 +31,7 @@
     <a href="#start">Get started</a>
     <a href="https://github.com/5v3n/loop-and-ship" data-coming-soon="nav-github">GitHub</a>
   </nav>
-  <a class="button primary header-start" href="#start" hidden>Set up your loop</a>
+  <a class="button primary header-start" href="#start" data-set-up-your-loop="header" hidden>Set up your loop</a>
 </div>
 </header>
 
@@ -44,7 +44,7 @@
     <div class="hero-text">
       <p class="lead">Those hours go to a review, an approval, the go-ahead to release. Loop and Ship brings Claude into your team's chat: you decide in the thread, routine go-aheads follow rules you set, and tests written first guard the quality.</p>
       <div class="actions">
-        <a class="button primary" href="#start" data-hero-start>Set up your loop</a>
+        <a class="button primary" href="#start" data-hero-start data-set-up-your-loop="hero">Set up your loop</a>
         <a class="link-action" href="https://github.com/5v3n/loop-and-ship" data-coming-soon="hero-repository">View on GitHub</a>
       </div>
       <p class="note">A plugin for Claude. It works in Slack threads and GitHub issues, on claude.ai and in Claude Code.</p>
@@ -137,14 +137,14 @@
   </div>
 </section>
 
-<section class="band">
+<section id="slow-part" class="band">
   <div class="wrap section-top">
     <h2>Building is no longer the slow part</h2>
     <p class="intro">Anthropic's <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">AI-native SDLC playbook</a> starts from the same observation: "Code is no longer the bottleneck." With coding agents the build shrinks to hours. Planning, review, testing and deployment still move at the pace of people. Its <a href="https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start">follow-up of 17 December</a> puts it in one picture: "Code is written in minutes at Build, then waits for days at Deploy."</p>
   </div>
 </section>
 
-<section class="wrap section">
+<section id="waiting" class="wrap section">
   <h2>49 minutes from go to live. Most of it, waiting for a person.</h2>
   <div class="stats">
     <p><b>49 min</b> <span>The median card, from the go-ahead to start it until it is live. Acceptance test and build included.</span></p>
@@ -247,7 +247,7 @@
   <p class="intro after-steps">Claude's steps take minutes. Loop and Ship shortens the waits between them in three ways.</p>
 </section>
 
-<section class="band lever">
+<section id="lever-1" class="band lever">
   <div class="wrap section">
     <p class="eyebrow green" data-testid="eyebrow">Faster decisions · 1 of 3</p>
     <h2>Routine go-aheads become rules, each with a limit</h2>
@@ -269,7 +269,7 @@
   </div>
 </section>
 
-<section class="wrap section lever">
+<section id="lever-2" class="wrap section lever">
   <p class="eyebrow green" data-testid="eyebrow">Faster decisions · 2 of 3</p>
   <h2>Review the acceptance test, not the diff</h2>
   <div class="split">
@@ -284,7 +284,7 @@
   </div>
 </section>
 
-<section class="band lever">
+<section id="lever-3" class="band lever">
   <div class="wrap section">
     <p class="eyebrow green" data-testid="eyebrow">Faster decisions · 3 of 3</p>
     <h2>Speed works best when applied in the right direction</h2>
@@ -296,7 +296,7 @@
   </div>
 </section>
 
-<section class="wrap section">
+<section id="waits" class="wrap section">
   <h2>See what your cards wait for</h2>
   <p class="intro">The flow dashboard is built from your tracker's status history, so nobody fills in a timesheet. It shows lead time, flow efficiency, the ageing of the cards in work and where the work piles up, so you put the limit where cards wait. Ask for it in the thread: "Show me the flow dashboard." When something goes wrong, Claude fixes it on the spot and proposes a card with a guard, so the same slip doesn't come back.</p>
   <ul class="tiles on-paper">
@@ -305,7 +305,7 @@
   </ul>
 </section>
 
-<section class="band proof">
+<section id="proof" class="band proof">
   <div class="wrap section">
     <h2>This page was built the same way</h2>
     <p class="intro">Loop and Ship has built itself since December 2026. This page is card 105: refined in its thread, designed and approved there, then tested, built and released like every other card. <a href="https://github.com/5v3n/loop-and-ship/issues/105" data-coming-soon="proof-card">Read card 105 on GitHub</a></p>
@@ -320,7 +320,7 @@
   </div>
 </section>
 
-<section class="wrap section playbook">
+<section id="playbook" class="wrap section playbook">
   <h2>Works with Anthropic's AI-native SDLC playbook, and takes on the bottleneck it describes</h2>
   <p class="intro">The <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">playbook</a> rebuilds the development lifecycle around agents, stage by stage. Its follow-up advises to find your biggest bottleneck and fix it with one team. Loop and Ship is made for that step: it follows the same loop and adds the team around it.</p>
   <table class="compare">
@@ -333,7 +333,7 @@
     </tbody>
   </table>
   <p class="small-print">Loop and Ship is an independent open-source project. It is not affiliated with Anthropic.</p>
-  <div class="actions"><a class="button primary" href="#start">Set up your loop</a></div>
+  <div class="actions"><a class="button primary" href="#start" data-set-up-your-loop="end">Set up your loop</a></div>
 </section>
 
 <section id="start" class="dark">
