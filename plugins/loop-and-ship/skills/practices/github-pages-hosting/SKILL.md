@@ -1,6 +1,6 @@
 ---
 name: github-pages-hosting
-description: "Host a static site (HTML, CSS and scripts without a build step) on GitHub Pages: a person switches Pages on, the source that fits the site's folder, the plan limit for private repositories, looking at a change locally when there is no staging, release by fast-forwarding production, checking the Pages run and the 10-minute cache. Use whenever a static product on GitHub Pages is set up, looked at before it goes live, released or debugged."
+description: "Host a static site (HTML, CSS and scripts without a build step) on GitHub Pages: a person switches Pages on, the source that fits the site's folder, the plan limit for private repositories, looking at a change locally when there is no staging, release by fast-forwarding production, checking the Pages run and the 10-minute cache. Use whenever a static product on GitHub Pages is set up, looked at before it goes live (also when writing its Ready for Review reply), released or debugged."
 ---
 
 # GitHub Pages hosting
@@ -16,7 +16,13 @@ On GitHub Free, Pages needs a **public** repository; GitHub Pro, Team and Enterp
 
 ## Setup: a person switches Pages on
 
-Say this first, before any other hosting step: **a person with admin rights on the repository switches Pages on.** Claude cannot (the setting is not reachable through the usual connectors), so it never claims to have done it. The path: Settings → Pages → Build and deployment → Source. Which source depends on where the site lives on `production`:
+The first answer to "set up hosting" says, in this order, before any other hosting step and also when the change itself waits for its card:
+
+1. **A person with admin rights on the repository switches Pages on.** Claude cannot (the setting is not reachable through the usual connectors), so it never claims to have done it. The path: Settings → Pages → Build and deployment → Source, with the source from the table below.
+2. **The workflow** Claude adds, if the source is "GitHub Actions".
+3. **The check that follows:** once Pages is on, Claude checks that the site answers at its address, `https://<owner>.github.io/<repo>/` (or the custom domain), and says where: in the person's browser or the built-in browser when the sandbox cannot reach the site, plus the Pages run's result. A green run alone is not the check.
+
+Which source depends on where the site lives on `production`:
 
 | Site lives in | Source | Then |
 |---|---|---|
@@ -56,7 +62,7 @@ jobs:
         uses: actions/deploy-pages@v4
 ```
 
-**After switching on, check that the site answers** at `https://<owner>.github.io/<repo>/` (or the custom domain). The sandbox often cannot reach the site or the backend it calls (e.g. Supabase): then the check happens in the person's browser or the built-in browser, and the Pages run's result (below) stands in for it. Write the address into `docs/loop-and-ship.md`.
+**The check after switching on** (step 3 above): the sandbox often cannot reach the site or the backend it calls (e.g. Supabase), so the person opens the address, or the built-in browser does; the Pages run's result (below) comes on top. Write the address into `docs/loop-and-ship.md`.
 
 **Keys:** a publishable key (e.g. Supabase's anon or publishable key) may sit in the repository; secret keys and database passwords never go into the chat or the repository. Say so before asking for a key, with the direct link to where it is shown. A secret pasted into the chat is not used: ask the person to rotate it.
 
