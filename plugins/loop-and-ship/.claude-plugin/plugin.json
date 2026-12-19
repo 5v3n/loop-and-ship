@@ -2,7 +2,7 @@
   "name": "loop-and-ship",
   "displayName": "Loop and Ship",
   "description": "Loop and Ship (formerly Digital Product Factory): the workflow from story map card to live, test-first Rails development, and Rails hosting on Render.",
-  "version": "0.22.0",
+  "version": "0.23.0",
   "author": {
     "name": "Sven Kräuter",
     "url": "https://github.com/5v3n"
@@ -25,6 +25,7 @@
     "./skills/practices/story-first",
     "./skills/practices/rspec",
     "./skills/practices/rails-development",
-    "./skills/practices/rails-render-hosting"
+    "./skills/practices/rails-render-hosting",
+    "./skills/practices/github-pages-hosting"
   ]
 }

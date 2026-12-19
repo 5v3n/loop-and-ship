@@ -41,6 +41,7 @@ With card chats and a control room, an approved design that does not fit while b
 
 - In the spec thread, gist first: pull request link and suite result, then anything that must happen before the merge (e.g. variables to fill on staging), then two or three sentences on what to accept.
 - Attach the pull request to the issue. **Ready for Review** means the change can be accepted, so set it only when it is on staging (or a preview): card "Ready for Review since <date>" with the link. Without a status for it in the team's status table, the issue keeps its status and the thread reply names `*Ready for Review*` with the staging or preview link.
+- **No staging and no preview link** (acceptance on the pull request): the thread reply carries the commands to look at the change locally, ready to copy into a fresh terminal: `cd` into the repository, fetch and switch to the pull request's branch, start the app or serve the site, and the address to open. The hosting stack skill names them (e.g. `github-pages-hosting`); "open it locally" without the commands is not enough.
 - **With card chats and a control room**, end with the hand-over in `ground-rules`, section 6: its line closes the answer in the chat, and nobody is asked for the acceptance or a go.
 - **Stop.** Merging and release belong to `release`, after a go. If `docs/loop-and-ship.md` sets "Merge to staging: on green CI", that setting is the team's standing go: continue with `release` part 1 once CI is green, within its guardrails.
 

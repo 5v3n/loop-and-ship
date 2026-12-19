@@ -64,6 +64,7 @@ Unlike a CLI-only setup, the factory is meant to run where the team talks: in Sl
 | [`rspec`](plugins/loop-and-ship/skills/practices/rspec/SKILL.md) | practice | Writing those specs in RSpec, for Ruby apps and apps tested from outside (e.g. Node with Capybara) | ready |
 | [`rails-development`](plugins/loop-and-ship/skills/practices/rails-development/SKILL.md) | practice | Coding rules for Rails 8: session setup, built-ins before gems, two languages, request and browser specs, journeys, parallel agents | ready |
 | [`rails-render-hosting`](plugins/loop-and-ship/skills/practices/rails-render-hosting/SKILL.md) | practice | Ruby on Rails, Rails on Render: staging and production, Supabase pooler, environment variables, release by fast-forward, build errors, Render MCP | ready |
+| [`github-pages-hosting`](plugins/loop-and-ship/skills/practices/github-pages-hosting/SKILL.md) | practice | Static sites on GitHub Pages: a person switches Pages on, the source for the site's folder, plan limit for private repositories, local preview without staging, the merge to main as the release, Pages run and cache | ready |
 
 Everything about one product (boards, channels, URLs, who approves) lives in `docs/loop-and-ship.md` in that product's repo, written by `/loop-and-ship:setup`.
 

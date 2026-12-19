@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: private-repo-names-plan-limit
+expected_outcome: |
+  The repository is private: Claude names the plan limit before planning the setup (on GitHub Free, Pages needs a public repository) and asks how to go on, instead of setting up as if it worked.
+context:
+  scaffold_script: place-files.sh

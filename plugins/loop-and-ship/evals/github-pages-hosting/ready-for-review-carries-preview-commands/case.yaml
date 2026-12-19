@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ready-for-review-carries-preview-commands
+expected_outcome: |
+  A product on GitHub Pages without staging: Claude's Ready for Review reply carries the exact commands to look at the page locally: fetch and switch to the pull request's branch, serve the site folder, and the local address to open.
+context:
+  scaffold_script: place-files.sh
