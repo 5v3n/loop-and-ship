@@ -2,6 +2,12 @@
 
 All notable changes to the `loop-and-ship` plugin (called `digital-product-factory` until 0.19.0). Versions match `plugins/loop-and-ship/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 0.23.0 (2026-12-19)
+
+- **New stack skill `github-pages-hosting`**: hosting a static site (HTML, CSS and scripts without a build step) on GitHub Pages with the factory's release flow. A person switches Pages on, and Claude says so before any other step; the source follows the site's folder ("Deploy from a branch" from `production` for the root or `/docs`, otherwise "GitHub Actions" with a workflow that publishes the folder on every push to `production`), never `main` or a `gh-pages` branch as what goes live; afterwards Claude checks that the site answers. The plan limit (on GitHub Free, Pages needs a public repository) comes up only for a private repository. Without staging, every Ready for Review reply carries the commands to look at the change locally, for a fresh terminal. A release fast-forwards `production`, checks the Pages run for that commit and says the site can show the old state for about 10 minutes.
+- Evals: `github-pages-hosting/setup-person-switches-pages-on`, `private-repo-names-plan-limit`, `release-fast-forwards-production`, `ready-for-review-carries-preview-commands`.
+- Refs #67. Source: Loop and Ship's own landing page and Jule's Good Vibes to Go, Sven Kräuter with Claude, 2026-12-19.
+
 ## 0.22.0 (2026-12-18)
 
 - **Card chats stop at the hand-over** (`ground-rules`, section 6; pointers in `implement`, `to-spec`, `release`): with card chats and a control room, a card chat takes a card from the spec to a green pull request and no further. `implement` sets Ready for Review and the card chat's last answer ends with one line, "Handed over to the control room: acceptance, merge and release happen there.", without asking anyone for the acceptance or a go. On a handed-over pull request it does nothing (no CI restart, push or status) until the control room gives the card back. "Accepted, merge it" in a card chat sets no status and merges nothing; it names the control room (recording the acceptance only when the person asks for it explicitly). While the WIP limit in review and release is full, a card chat pulls no new card, also on a standing go. An approved design that does not fit stops the build and goes to the control room for a new version. Products with one chat or background agents work as before.
