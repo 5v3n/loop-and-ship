@@ -42,13 +42,14 @@ RSpec.describe "69 - Landing page on GitHub Pages", story: "69" do
   end
 
   context "when someone wants to start" do
-    it "shows the install for an organization, an own account and Claude Code, then how to set up a product" do
+    # Card 207: five ways, each folded up (design draft 3, 2026-12-19); the commands sit in closed ways.
+    it "shows the five ways to install and how to set up a product" do
       within("#start") do
-        expect(all("h3").map(&:text)).to eq(
-          ["Your organization on claude.ai", "Your own claude.ai account", "Claude Code"]
+        expect(all("[data-testid=way-name]", visible: :all).map { |n| n.text(:all) }).to eq(
+          ["Your own claude.ai account", "Your team or organization on claude.ai", "Claude Code", "Any other agent", "Without a marketplace"]
         )
-        expect(page).to have_text("/plugin marketplace add 5v3n/loop-and-ship")
-        expect(page).to have_text("/plugin install loop-and-ship@loop-and-ship")
+        expect(page).to have_text(:all, "/plugin marketplace add 5v3n/loop-and-ship")
+        expect(page).to have_text(:all, "/plugin install loop-and-ship@loop-and-ship")
         expect(page).to have_text('"Set up Loop and Ship for my product."') # card 152
       end
     end

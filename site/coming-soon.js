@@ -44,6 +44,30 @@
     return where;
   }
 
+  // Card 207: which way to install a visitor opens and, where the page can see
+  // it, which one they use: a copied command (Claude Code, skills CLI) or a click
+  // on the zip's download link. The two claude.ai ways count as opened only.
+  var COPYABLE = { 'claude-code': true, 'skills-cli': true };
+  function wayOf(el) { return el && el.closest ? el.closest('[data-install-way]') : null; }
+  document.addEventListener('toggle', function (e) {
+    var way = e.target;
+    if (way.matches && way.matches('[data-install-way]') && way.open) {
+      track('install_way_opened', { way: way.getAttribute('data-install-way') });
+    }
+  }, true);
+  document.addEventListener('copy', function () {
+    var node = window.getSelection && window.getSelection().anchorNode;
+    var el = node && (node.nodeType === 1 ? node : node.parentElement);
+    var way = wayOf(el);
+    if (way && el.closest('code') && COPYABLE[way.getAttribute('data-install-way')]) {
+      track('install_command_copied', { way: way.getAttribute('data-install-way') });
+    }
+  });
+  document.addEventListener('click', function (e) {
+    var way = wayOf(e.target.closest('a'));
+    if (way && way.getAttribute('data-install-way') === 'zip') track('install_download_click', { way: 'zip' });
+  }, true);
+
   var note = document.querySelector('[data-testid=coming-soon]');
   var lastLink = null;
   function open(link) {

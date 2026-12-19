@@ -201,9 +201,10 @@ RSpec.describe "193 - Landing page: the next frontier is faster decisions", stor
 
   context "when a visitor wants to set it up" do
     # A sentence of draft 3 that the first build left out (acceptance, Sven 2026-12-19 15:45).
-    it "reads what is needed, right under the heading" do
+    # Card 207 (design draft 3, 2026-12-19) puts the prompt under the heading; what is needed follows it.
+    it "reads what is needed in the install section" do
       within("#start") do
-        expect(page).to have_css("h2 + p", exact_text:
+        expect(page).to have_css("p", exact_text:
           "What you need: a repository Claude may write to, your team chat or the issue comments, a story map and a tracker.")
       end
     end
