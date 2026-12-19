@@ -184,6 +184,29 @@ RSpec.describe "193 - Landing page: the next frontier is faster decisions", stor
         end
       end
     end
+
+    # Acceptance, Sven 2026-12-19 15:45: true to the source. The playbook has
+    # auto-accept under Build ("Claude Code on auto mode"), not under Deploy.
+    it "finds auto-accept for routine work in the stage where the playbook has it, Build and test" do
+      within(Card193.section(page, Card193::SECTIONS[7])) do
+        rows = all("table tbody tr").to_h { |row| [row.first("th").text, row.all("td").first.text] }
+        aggregate_failures do
+          expect(rows["Build and test"]).to include("auto-accept for routine, low-risk work")
+          expect(rows["Deploy"]).not_to include("auto-accept")
+          expect(rows["Deploy"]).to include("Hooks that pause until a named person approves", "the agent never passes the production gate")
+        end
+      end
+    end
+  end
+
+  context "when a visitor wants to set it up" do
+    # A sentence of draft 3 that the first build left out (acceptance, Sven 2026-12-19 15:45).
+    it "reads what is needed, right under the heading" do
+      within("#start") do
+        expect(page).to have_css("h2 + p", exact_text:
+          "What you need: a repository Claude may write to, your team chat or the issue comments, a story map and a tracker.")
+      end
+    end
   end
 
   context "when someone checks the page's words" do
