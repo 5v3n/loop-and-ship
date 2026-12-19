@@ -327,8 +327,8 @@
     <thead><tr><th scope="col">Stage</th><th scope="col">In the playbook</th><th scope="col">Loop and Ship adds</th></tr></thead>
     <tbody>
       <tr><th scope="row">Plan and design</th><td><span class="cell-label">In the playbook</span><code>intent.md</code> and <code>spec.md</code>, reviewed by the product owner</td><td><span class="cell-label">Loop and Ship adds</span>Refinement in the team's thread, the card on the story map, design approval</td></tr>
-      <tr><th scope="row">Build and test</th><td><span class="cell-label">In the playbook</span>Plan mode, skills, a failing test first, evals in CI</td><td><span class="cell-label">Loop and Ship adds</span>A person approves the acceptance test, not the diff; a limit on work in progress at the bottleneck</td></tr>
-      <tr><th scope="row">Deploy</th><td><span class="cell-label">In the playbook</span>Hooks that pause until a named person approves; auto-accept for routine, low-risk work; the agent never passes the production gate</td><td><span class="cell-label">Loop and Ship adds</span>The go-ahead in the card's thread; every standing go-ahead has a limit on work in progress</td></tr>
+      <tr><th scope="row">Build and test</th><td><span class="cell-label">In the playbook</span>Plan mode, skills, a failing test first, evals in CI; auto-accept for routine, low-risk work</td><td><span class="cell-label">Loop and Ship adds</span>A person approves the acceptance test, not the diff; a limit on work in progress at the bottleneck</td></tr>
+      <tr><th scope="row">Deploy</th><td><span class="cell-label">In the playbook</span>Hooks that pause until a named person approves; the agent never passes the production gate</td><td><span class="cell-label">Loop and Ship adds</span>The go-ahead in the card's thread; every standing go-ahead has a limit on work in progress</td></tr>
       <tr><th scope="row">Maintain</th><td><span class="cell-label">In the playbook</span>Channel and commit history as the audit trail</td><td><span class="cell-label">Loop and Ship adds</span>One thread per card, lessons become cards, flow is measured</td></tr>
     </tbody>
   </table>
@@ -339,6 +339,7 @@
 <section id="start" class="dark">
   <div class="wrap section">
     <h2>Set up your loop. And ship.</h2>
+    <p class="needs">What you need: a repository Claude may write to, your team chat or the issue comments, a story map and a tracker.</p>
     <div class="installs">
       <div>
         <h3>Your organization on claude.ai</h3>

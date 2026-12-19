@@ -217,6 +217,7 @@ main section[id], main [id=how] { scroll-margin-top: 80px; }
 .dark { background: var(--ink); color: var(--paper); }
 .dark a { color: var(--green-on-ink); }
 .dark a:hover { color: var(--green-on-ink); }
+.needs { margin: 20px 0 0; max-width: 40em; color: var(--line); }
 .installs {
   margin-top: 48px;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px;
