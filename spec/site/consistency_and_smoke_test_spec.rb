@@ -14,13 +14,13 @@ RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, 
         expect(page).to have_text("Ready for Spec Review")
         expect(page).not_to have_text("In Spec Review")
       end
-      expect(page).to have_css("figcaption", text: "in one afternoon")
+      expect(page).to have_css("figcaption", text: "Claude's steps take minutes") # card 193
     end
   end
 
   context "when someone wants to know how a card moves" do
     it "names three moments people decide" do
-      expect(page).to have_text("People decide at three points") # card 152
+      expect(page).to have_css("figcaption", text: "the hours in between are people deciding, three times") # card 193
     end
 
     it "shows each decision in the step after Claude asks for it, in the words of the README diagram" do
@@ -53,13 +53,15 @@ RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, 
 
   context "when someone asks who decides" do
     it "gives the standing go for the next spec as an example, with its limit" do
-      expect(page).to have_text("start the spec for the next card") # card 152
+      # card 193 (design draft 3): lever 1 names the routine go-aheads, each with a limit
+      expect(page).to have_text("Some decisions repeat: start the next card")
+      expect(page).to have_text("Each one has a limit")
     end
   end
 
   context "when someone wants proof" do
     it "names a second product built with the factory" do
-      within(".proof") { expect(page).to have_text("Jule built a whole app") }
+      within(".proof") { expect(page).to have_text("Good Vibes to Go, a small app now used in client workshops") } # card 193
     end
   end
 

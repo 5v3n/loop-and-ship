@@ -36,15 +36,19 @@
 </header>
 
 <main>
-<section id="top" class="hero wrap">
-  <div class="hero-text" data-testid="hero">
-    <h1>Multiplayer AI for your product team</h1>
-    <p class="lead">An AI chat belongs to one person, even on a team plan. Product work is a team sport. Loop and Ship brings Claude into your team's chat: you talk in the thread, Claude does the work, and your approvals decide what gets built and what ships.</p>
-    <div class="actions">
-      <a class="button primary" href="#start" data-hero-start>Set up your loop</a>
-      <a class="link-action" href="https://github.com/5v3n/loop-and-ship" data-coming-soon="hero-repository">View on GitHub</a>
+<!-- Card 193: the story of design draft 3, version 1797687932-572d (Sven, 2026-12-19 14:45). -->
+<section id="top" class="hero wrap" data-testid="hero">
+  <p class="eyebrow" data-testid="eyebrow">Multiplayer AI for your product team</p>
+  <h1><span>Claude builds a card in minutes.</span> <span>Loop and Ship cuts the hours it waits for your team.</span></h1>
+  <div class="hero-row">
+    <div class="hero-text">
+      <p class="lead">Those hours go to a review, an approval, the go-ahead to release. Loop and Ship brings Claude into your team's chat: you decide in the thread, routine go-aheads follow rules you set, and tests written first guard the quality.</p>
+      <div class="actions">
+        <a class="button primary" href="#start" data-hero-start>Set up your loop</a>
+        <a class="link-action" href="https://github.com/5v3n/loop-and-ship" data-coming-soon="hero-repository">View on GitHub</a>
+      </div>
+      <p class="note">A plugin for Claude. It works in Slack threads and GitHub issues, on claude.ai and in Claude Code.</p>
     </div>
-    <p class="note">A plugin for Claude. It works in Slack threads and GitHub issues, on claude.ai and in Claude Code.</p>
     <!-- Build, measure, learn as the mark (card 105, design draft 11, version 1797530446-2931). The step names are those under How a card moves; a spec checks they stay the same. -->
     <figure class="loop" data-testid="loop">
     <svg class="loop-wide" data-testid="loop-wide" viewBox="-60 -150 600 300" width="100%" role="img" aria-label="Build, measure, learn, drawn as the Loop and Ship mark. Build: Spec, a policy decides; Build, the team decides; Staging, a policy decides. The card ships where the lines cross. Measure: Live, the team decides. Learn: Refine, the team decides, then back to Spec.">
@@ -131,105 +135,211 @@
       <figcaption>Build, measure, learn: every card runs the loop, and every lesson becomes a new card. The boxes are the steps under <a href="#how">How a card moves</a></figcaption>
     </figure>
   </div>
+</section>
 
-  <figure class="thread-figure">
-    <div class="thread" data-testid="example-thread">
-      <div class="thread-head">
-        <span class="channel">#product-team</span>
-        <span class="thread-title">12 - Latecomers see the results</span>
-      </div>
+<section class="band">
+  <div class="wrap section-top">
+    <h2>Building is no longer the slow part</h2>
+    <p class="intro">Anthropic's <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">AI-native SDLC playbook</a> starts from the same observation: "Code is no longer the bottleneck." With coding agents the build shrinks to hours. Planning, review, testing and deployment still move at the pace of people. Its <a href="https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start">follow-up of 17 December</a> puts it in one picture: "Code is written in minutes at Build, then waits for days at Deploy."</p>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>49 minutes from go to live. Most of it, waiting for a person.</h2>
+  <div class="stats">
+    <p><b>49 min</b> <span>The median card, from the go-ahead to start it until it is live. Acceptance test and build included.</span></p>
+    <p><b>84 %</b> <span>Of all the time these cards took, they waited for a review or for the go-ahead to release.</span></p>
+  </div>
+  <figure class="waits">
+    <div class="waits-bar" role="img" aria-label="Claude works 14 %, waiting for a review 42 %, waiting for the go-ahead to release 42 %, other steps 2 %">
+      <span class="w-claude">14 %</span><span class="w-review">42 %</span><span class="w-release">42 %</span><span class="w-other"></span>
+    </div>
+    <ul class="waits-key">
+      <li><span class="key w-claude" aria-hidden="true"></span>Claude works</li>
+      <li><span class="key w-review" aria-hidden="true"></span>Waiting for a review</li>
+      <li><span class="key w-release" aria-hidden="true"></span>Waiting for the go-ahead to release</li>
+      <li><span class="key w-other" aria-hidden="true"></span>Other steps, 2 %</li>
+    </ul>
+    <figcaption>32 cards of Loop and Ship itself, 12 to 18 December 2026. The project runs after work and between meetings, so its waits are longer than in a team that decides all day. For scale: DORA's 2024 report puts its top group at under a day from commit to production; our clock starts earlier, when the card is picked up, and our cards are small.</figcaption>
+  </figure>
+  <div class="split">
+    <div class="split-text">
+      <p>Review meetings and two-week sprints fit the pace at which people write code. When a card is built in minutes, the next meeting is what it waits for.</p>
+      <p>Here is one card of an example team, from the first question in the thread until it is live.</p>
+    </div>
+    <figure class="thread-figure">
+      <div class="thread" data-testid="example-thread">
+        <div class="thread-head">
+          <span class="channel">#product-team</span>
+          <span class="thread-title">12 - Latecomers see the results</span>
+        </div>
       <ol class="messages">
         <li class="msg gate" data-testid="gate">
-          <span class="time">13:12</span>
+          <time class="time">13:12</time>
           <span class="avatar person" aria-hidden="true">J</span>
           <div><b>Jule</b> <span class="badge"><span class="square" aria-hidden="true"></span>picks it up</span><br>Latecomers keep asking what they missed. <span class="quote">Can we turn this thread into a story?</span></div>
         </li>
         <li class="msg claude">
-          <span class="time">13:14</span>
+          <time class="time">13:14</time>
           <span class="avatar claude" aria-hidden="true">C</span>
           <div><b>Claude via Jule</b><br>Card 12 (latecomers see the results) is on the story map and in the tracker.<br><i class="status">Ready for Delivery</i></div>
         </li>
         <li class="msg claude">
-          <span class="time">14:02</span>
+          <time class="time">13:21</time>
           <span class="avatar claude" aria-hidden="true">C</span>
-          <div><b>Claude via Sven</b><br>The spec is ready for approval: two scenarios, both failing for now. Do they describe what you want?<br><i class="status">Ready for Spec Review</i></div>
+          <div><b>Claude via Sven</b><br>The spec is ready for approval: an acceptance test with two scenarios, both failing for now. Do they describe what you want?<br><i class="status">Ready for Spec Review</i></div>
         </li>
         <li class="msg gate" data-testid="gate">
-          <span class="time">14:20</span>
+          <time class="time">14:20</time>
           <span class="avatar owner" aria-hidden="true">S</span>
           <div><b>Sven</b> <span class="badge"><span class="square" aria-hidden="true"></span>approves the spec</span><br><span class="quote">Spec looks good, go build it.</span></div>
         </li>
         <li class="msg claude">
-          <span class="time">15:47</span>
+          <time class="time">14:31</time>
           <span class="avatar claude" aria-hidden="true">C</span>
           <div><b>Claude via Sven</b><br>It's on staging: latecomers now land on the results. Does it look right?<br><i class="status">Ready for Review</i></div>
         </li>
         <li class="msg gate" data-testid="gate">
-          <span class="time">17:05</span>
+          <time class="time">17:05</time>
           <span class="avatar person" aria-hidden="true">J</span>
           <div><b>Jule</b> <span class="badge"><span class="square" aria-hidden="true"></span>gives the go-ahead</span><br><span class="quote">We've all tested it and it works. Ship it!</span></div>
         </li>
         <li class="msg claude">
-          <span class="time">17:09</span>
+          <time class="time">17:09</time>
           <span class="avatar claude" aria-hidden="true">C</span>
           <div><b>Claude via Sven</b><br>Live since 17:09. Map and tracker are up to date.<br><i class="status">Done</i></div>
         </li>
       </ol>
-    </div>
-    <figcaption>An example card, from refinement to live in one afternoon.</figcaption>
-  </figure>
-</section>
-
-<section id="how" class="band">
-  <div class="wrap section">
-    <h2>How a card moves from thread to live</h2>
-    <p class="intro">People decide at three points: what the team picks up, what gets built and what goes live. In between, Claude does the work, on its own where a policy allows it, and keeps the story map, the tracker and the thread up to date.</p>
+      </div>
+      <figcaption>An example card. Claude's steps take minutes; the hours in between are people deciding, three times.</figcaption>
+    </figure>
+  </div>
+  <div id="how" class="how">
+    <h3>How a card moves from thread to live</h3>
     <ol class="steps">
       <li>
         <span class="step-name" data-testid="step-name">1 Refine</span>
         <span class="lane team decides" data-testid="decision"><small><span class="square" aria-hidden="true"></span>Team decides</small>"Turn this group chat into a story"</span>
-        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small><b>/to-card</b><br>Writes the card with an acceptance criterion and puts it on the map and in the tracker.</span>
+        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small> <b>/to-card</b><br>Writes the card with an acceptance criterion and puts it on the map and in the tracker.</span>
       </li>
       <li>
         <span class="step-name" data-testid="step-name">2 Spec</span>
         <span class="lane team policy" data-testid="policy"><small><span class="square" aria-hidden="true"></span>Policy</small>Next card, at most 2 between spec and live</span>
-        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small><b>/to-spec</b><br>Turns the acceptance criterion into failing tests and posts them for approval.</span>
+        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small> <b>/to-spec</b><br>Turns the acceptance criterion into a failing acceptance test, the spec, and posts it for approval.</span>
       </li>
       <li>
         <span class="step-name" data-testid="step-name">3 Build</span>
         <span class="lane team decides" data-testid="decision"><small><span class="square" aria-hidden="true"></span>Team decides</small>"Spec looks good, go build it"</span>
-        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small><b>/implement</b><br>Makes the tests pass and opens the pull request.</span>
+        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small> <b>/implement</b><br>Makes the acceptance test pass and opens the pull request.</span>
       </li>
       <li>
         <span class="step-name" data-testid="step-name">4 Staging</span>
         <span class="lane team policy" data-testid="policy"><small><span class="square" aria-hidden="true"></span>Policy</small>CI passes, at most 3 waiting on staging</span>
-        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small><b>/release</b><br>Puts it on staging and asks for a review in the thread.</span>
+        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small> <b>/release</b><br>Puts it on staging and asks for a review in the thread.</span>
       </li>
       <li>
         <span class="step-name" data-testid="step-name">5 Live</span>
         <span class="lane team decides" data-testid="decision"><small><span class="square" aria-hidden="true"></span>Team decides</small>"We've all tested it and it works. Ship it!"</span>
-        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small><b>/release</b><br>Releases it, reports back in the thread and closes the card.</span>
+        <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small> <b>/release</b><br>Releases it, reports back in the thread and closes the card.</span>
       </li>
     </ol>
   </div>
+  <p class="intro after-steps">Claude's steps take minutes. Loop and Ship shortens the waits between them in three ways.</p>
 </section>
 
-<section class="wrap section split">
-  <div class="split-text">
-    <h2>You set whose go-ahead counts</h2>
-    <p>You decide who approves specs and who gives the go-ahead to release. It's written down in one file in your repository, <code>docs/loop-and-ship.md</code>, and Claude checks it before acting. A thumbs-up from anyone else doesn't count.</p>
-    <p>A standing go-ahead lets Claude carry on by itself at one step, always with a limit. For example: "start the spec for the next card", with at most two cards between spec and live, or "merge to staging when CI passes", with at most three cards waiting for review.</p>
+<section class="band lever">
+  <div class="wrap section">
+    <p class="eyebrow green" data-testid="eyebrow">Faster decisions · 1 of 3</p>
+    <h2>Routine go-aheads become rules, each with a limit</h2>
+    <p class="intro">Some decisions repeat: start the next card, build what was approved, put a green build on staging. A standing go-ahead turns such a decision into a policy in your settings. Each one has a limit, so work never piles up in front of the people who review. People decide the rest.</p>
+    <div class="split">
+      <div class="split-text">
+        <h3>You set whose go-ahead counts</h3>
+        <p>You decide who approves acceptance tests and who gives the go-ahead to release. It's written down in one file in your repository, <code>docs/loop-and-ship.md</code>, and Claude checks it before acting. A thumbs-up from anyone else doesn't count.</p>
+      </div>
+      <ul class="options">
+        <li><b>One person.</b> A product owner approves; everyone else can still weigh in.</li>
+        <li><b>Several people.</b> Any one of them can give the go-ahead.</li>
+        <li><b>The whole team.</b> The go-ahead counts once the team agrees in the thread.</li>
+      </ul>
+    </div>
+    <ul class="tiles">
+      <li class="tile" data-testid="tile"><small>Loop and Ship · 18 December 2026</small> <b>22:21 → 22:24</b> <span>Acceptance test approved at 22:21, pull request ready at 22:24, tests green. The approval was the go-ahead to build.</span></li>
+    </ul>
   </div>
-  <ul class="options">
-    <li><b>One person.</b> A product owner approves; everyone else can still weigh in.</li>
-    <li><b>Several people.</b> Any one of them can give the go-ahead.</li>
-    <li><b>The whole team.</b> The go-ahead counts once the team agrees in the thread.</li>
+</section>
+
+<section class="wrap section lever">
+  <p class="eyebrow green" data-testid="eyebrow">Faster decisions · 2 of 3</p>
+  <h2>Review the acceptance test, not the diff</h2>
+  <div class="split">
+    <div class="split-text">
+      <p>A diff grows with everything Claude writes. An acceptance test stays small: a few scenarios in plain words that say when the card is done.</p>
+      <p>Claude writes it first and shows that it fails. One of you approves it in the thread. Claude builds until it passes, and CI checks the rest.</p>
+      <p>The skills are built the same way. Every rule Claude follows has a test case that fails without the skill and passes with it.</p>
+      <ul class="tiles one">
+        <li class="tile" data-testid="tile"><small>Learn Deeper · November 2026</small> <b>9 → 4</b> <span>The team swapped its review meeting for reviews in the team chat, by someone who didn't build the card. The queue fell from 9 to 4 in a day and a half.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band lever">
+  <div class="wrap section">
+    <p class="eyebrow green" data-testid="eyebrow">Faster decisions · 3 of 3</p>
+    <h2>Speed works best when applied in the right direction</h2>
+    <p class="intro">An agent builds whatever is next in the tracker. With Loop and Ship the whole team works from one story map: every card carries its rank, impact divided by effort, and the team refines it in its thread before anything is built. Speed then goes into the card everyone agreed on.</p>
+    <ul class="tiles">
+      <li class="tile" data-testid="tile"><small>Loop and Ship · story map</small> <b>01, 02, 03</b> <span>The pull order is on the map for everyone: every open card carries a sticker with its place in line.</span></li>
+      <li class="tile" data-testid="tile"><small>Loop and Ship · 19 December 2026</small> <b>162 → 193</b> <span>A landing page card went in different directions over seven design drafts. The team stopped it before any code was written and started a sharper card in its place.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>See what your cards wait for</h2>
+  <p class="intro">The flow dashboard is built from your tracker's status history, so nobody fills in a timesheet. It shows lead time, flow efficiency, the ageing of the cards in work and where the work piles up, so you put the limit where cards wait. Ask for it in the thread: "Show me the flow dashboard." When something goes wrong, Claude fixes it on the spot and proposes a card with a guard, so the same slip doesn't come back.</p>
+  <ul class="tiles on-paper">
+    <li class="tile" data-testid="tile"><small>Loop and Ship · 13 December 2026</small> <b>2 of 3 places</b> <span>Three cards with slow test runs waited for one machine. Since then at most two of the three places in delivery go to such cards, and the third stays free.</span></li>
+    <li class="tile" data-testid="tile"><small>Loop and Ship · December 2026</small> <b>8 times in a day</b> <span>One rule slipped eight times in a single day. It became a test case, because a reminder had not held.</span></li>
   </ul>
+</section>
+
+<section class="band proof">
+  <div class="wrap section">
+    <h2>This page was built the same way</h2>
+    <p class="intro">Loop and Ship has built itself since December 2026. This page is card 105: refined in its thread, designed and approved there, then tested, built and released like every other card. <a href="https://github.com/5v3n/loop-and-ship/issues/105" data-coming-soon="proof-card">Read card 105 on GitHub</a></p>
+    <div class="stats four">
+      <p><b>14</b> <span>cards for this page alone</span></p>
+      <p><b>106</b> <span>cards for Loop and Ship as a whole</span></p>
+      <p><b>88</b> <span>merged pull requests</span></p>
+      <p><b>38</b> <span>test cases for the skills</span></p>
+    </div>
+    <p class="small-print">As of 19 December 2026.</p>
+    <p class="intro">Built with it, too: Good Vibes to Go, a small app now used in client workshops.</p>
+  </div>
+</section>
+
+<section class="wrap section playbook">
+  <h2>Works with Anthropic's AI-native SDLC playbook, and takes on the bottleneck it describes</h2>
+  <p class="intro">The <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">playbook</a> rebuilds the development lifecycle around agents, stage by stage. Its follow-up advises to find your biggest bottleneck and fix it with one team. Loop and Ship is made for that step: it follows the same loop and adds the team around it.</p>
+  <table class="compare">
+    <thead><tr><th scope="col">Stage</th><th scope="col">In the playbook</th><th scope="col">Loop and Ship adds</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Plan and design</th><td><span class="cell-label">In the playbook</span><code>intent.md</code> and <code>spec.md</code>, reviewed by the product owner</td><td><span class="cell-label">Loop and Ship adds</span>Refinement in the team's thread, the card on the story map, design approval</td></tr>
+      <tr><th scope="row">Build and test</th><td><span class="cell-label">In the playbook</span>Plan mode, skills, a failing test first, evals in CI; auto-accept for routine, low-risk work</td><td><span class="cell-label">Loop and Ship adds</span>A person approves the acceptance test, not the diff; a limit on work in progress at the bottleneck</td></tr>
+      <tr><th scope="row">Deploy</th><td><span class="cell-label">In the playbook</span>Hooks that pause until a named person approves; the agent never passes the production gate</td><td><span class="cell-label">Loop and Ship adds</span>The go-ahead in the card's thread; every standing go-ahead has a limit on work in progress</td></tr>
+      <tr><th scope="row">Maintain</th><td><span class="cell-label">In the playbook</span>Channel and commit history as the audit trail</td><td><span class="cell-label">Loop and Ship adds</span>One thread per card, lessons become cards, flow is measured</td></tr>
+    </tbody>
+  </table>
+  <p class="small-print">Loop and Ship is an independent open-source project. It is not affiliated with Anthropic.</p>
+  <div class="actions"><a class="button primary" href="#start">Set up your loop</a></div>
 </section>
 
 <section id="start" class="dark">
   <div class="wrap section">
     <h2>Set up your loop. And ship.</h2>
+    <p class="needs">What you need: a repository Claude may write to, your team chat or the issue comments, a story map and a tracker.</p>
     <div class="installs">
       <div>
         <h3>Your organization on claude.ai</h3>
@@ -248,16 +358,9 @@
     <div class="then">
       <p>Then, in a new chat:</p>
       <p class="ask">"Set up Loop and Ship for my product."</p>
-      <p>Claude asks who decides what and where your story map, tracker and team chat live, then writes the answers to <code>docs/loop-and-ship.md</code>.</p>
+      <p>Claude first checks that it may write to your repository. Then it asks who decides what and where your story map, tracker and team chat live, then writes the answers to <code>docs/loop-and-ship.md</code>.</p>
     </div>
   </div>
-</section>
-
-<section class="wrap section proof">
-  <h2>This page was built the same way</h2>
-  <p>It was refined in its card's thread, designed and approved there, then specified, built and released like every other card.</p>
-  <p><a href="https://github.com/5v3n/loop-and-ship/issues/105" data-coming-soon="proof-card">Read card 105 on GitHub</a></p>
-  <p>Jule built a whole app, Good Vibes to Go, with Loop and Ship in one afternoon.</p>
 </section>
 </main>
 

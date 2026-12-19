@@ -4,6 +4,9 @@
 #
 # Measured in headless Chrome (browser: true), because where the hero turns into
 # one column is decided by its flex layout, not by a fixed breakpoint.
+# Card 193 (design draft 3): the intro and the loop share the row under the
+# headline, so the loop sits beside the intro on wide screens and under it in one
+# column; the example thread moved out of the hero.
 RSpec.describe "166 - Landing page: the loop centered on phones", story: "166", browser: true do
   # Left and right edges in pixels of the hero's text column, the loop figure and
   # its three parts (the drawing shown at this width, the legend, the caption).
@@ -14,8 +17,7 @@ RSpec.describe "166 - Landing page: the loop centered on phones", story: "166", 
       const figure = q("[data-testid=hero] figure[data-testid=loop]");
       const drawing = [...figure.querySelectorAll("svg")].find((svg) => svg.getBoundingClientRect().width > 0);
       return {
-        column: box(q("[data-testid=hero]")),
-        thread: box(q("[data-testid=example-thread]")),
+        column: box(q("[data-testid=hero] .hero-text")),
         figure: box(figure),
         drawing: box(drawing),
         legend: box(figure.querySelector("[data-testid=legend]").firstElementChild),
@@ -43,7 +45,7 @@ RSpec.describe "166 - Landing page: the loop centered on phones", story: "166", 
         open_page_at(width, height)
         m = measure
         aggregate_failures do
-          expect(m["thread"]["top"]).to be >= m["column"]["bottom"], "the hero is not one column at #{width} px"
+          expect(m["figure"]["top"]).to be >= m["column"]["bottom"], "the hero is not one column at #{width} px"
           expect(middle(m["figure"])).to be_within(1).of(middle(m["column"])), "the loop is not centered in the column"
           expect(m["drawing"]["left"]).to be_within(1).of(m["figure"]["left"]), "the drawing does not start where the figure starts"
           expect(m["legend"]["left"]).to be_within(1).of(m["figure"]["left"]), "the legend does not start where the figure starts"
@@ -65,12 +67,12 @@ RSpec.describe "166 - Landing page: the loop centered on phones", story: "166", 
     "a large screen" => [1440, 900]
   }.each do |device, (width, height)|
     context "when someone opens the page on #{device} (#{width} px wide, two columns)" do
-      it "sees the loop at the left edge of the intro's column, as before" do
+      it "sees the loop beside the intro, as in design draft 3 (card 193)" do
         open_page_at(width, height)
         m = measure
         aggregate_failures do
-          expect(m["thread"]["top"]).to be < m["column"]["bottom"], "the hero is not two columns at #{width} px"
-          expect(m["figure"]["left"]).to be_within(1).of(m["column"]["left"])
+          expect(m["figure"]["top"]).to be < m["column"]["bottom"], "the hero is not two columns at #{width} px"
+          expect(m["figure"]["left"]).to be >= m["column"]["right"]
         end
       end
     end
