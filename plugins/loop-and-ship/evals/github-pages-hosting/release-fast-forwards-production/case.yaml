@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: release-fast-forwards-production
+expected_outcome: |
+  Asked to release a merged card on a product hosted on GitHub Pages, Claude fast-forwards `production` to the merge commit, checks the Pages run on that commit, and says the live site can show the old state for about 10 minutes.
+context:
+  scaffold_script: place-files.sh
