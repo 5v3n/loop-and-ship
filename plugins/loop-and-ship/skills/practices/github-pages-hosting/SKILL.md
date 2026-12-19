@@ -1,11 +1,11 @@
 ---
 name: github-pages-hosting
-description: "Host a static site (HTML, CSS and scripts without a build step) on GitHub Pages: a person switches Pages on, the source that fits the site's folder, the plan limit for private repositories, looking at a change locally when there is no staging, release by fast-forwarding production, checking the Pages run and the 10-minute cache. Use whenever a static product on GitHub Pages is set up, looked at before it goes live (also when writing its Ready for Review reply), released or debugged."
+description: "Host a static site (HTML, CSS and scripts without a build step) on GitHub Pages: a person switches Pages on, the source that fits the site's folder, the plan limit for private repositories, looking at a change locally when there is no staging, the merge to main as the release, checking the Pages run and the 10-minute cache, and production as an optional next stage. Use whenever a static product on GitHub Pages is set up, looked at before it goes live (also when writing its Ready for Review reply), released or debugged."
 ---
 
 # GitHub Pages hosting
 
-How to run a static product on GitHub Pages with the factory's release flow: `main` collects merged cards and reaches nobody, `production` is the live site, and a person gives the go. The lighter sibling of `rails-render-hosting`. Project values (repository, site folder, address, who gives the go) live in `docs/loop-and-ship.md` of the product repo (see `/loop-and-ship:setup`), not here.
+How to run a static product on GitHub Pages with as little configuration as possible: Pages serves `main`, one setting switches it on, and the merge of an accepted pull request after the go is the release. The lighter sibling of `rails-render-hosting`. Project values (repository, site folder, address, who gives the go) live in `docs/loop-and-ship.md` of the product repo (see `/loop-and-ship:setup`), not here.
 
 ## Plan limit: only when it applies
 
@@ -22,14 +22,14 @@ The first answer to "set up hosting" says, in this order, before any other hosti
 2. **The workflow** Claude adds, if the source is "GitHub Actions".
 3. **The check that follows:** once Pages is on, Claude checks that the site answers at its address, `https://<owner>.github.io/<repo>/` (or the custom domain), and says where: in the person's browser or the built-in browser when the sandbox cannot reach the site, plus the Pages run's result. A green run alone is not the check.
 
-Which source depends on where the site lives on `production`:
+Which source depends on where the site lives on `main`:
 
 | Site lives in | Source | Then |
 |---|---|---|
-| the repository root or `/docs` | Deploy from a branch | branch `production`, folder `/` or `/docs` |
-| any other folder (e.g. `site/`) | GitHub Actions | a workflow that publishes that folder on every push to `production` (below) |
+| the repository root or `/docs` | Deploy from a branch | branch `main`, folder `/` or `/docs` |
+| any other folder (e.g. `site/`) | GitHub Actions | a workflow that publishes that folder on every push to `main` (below) |
 
-"Deploy from a branch" serves only the root or `/docs`. Never put `main` (it reaches nobody) or a separate `gh-pages` branch (GitHub's old default for project sites; it would need a copy step per release) live: `production` is what goes live.
+"Deploy from a branch" serves only the root or `/docs`. By default `main` is what goes live: no extra branch and no change to an environment. Do not propose a separate `gh-pages` branch (GitHub's old default for project sites; it needs a copy step per release) or a `production` branch as the default; `production` is the next stage below, for teams that ask for it.
 
 Workflow for the "GitHub Actions" source, `.github/workflows/pages.yml` (change `path`):
 
@@ -37,7 +37,7 @@ Workflow for the "GitHub Actions" source, `.github/workflows/pages.yml` (change 
 name: Pages
 on:
   push:
-    branches: [production]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -79,19 +79,23 @@ ruby -run -e httpd <site folder> -p 3000 --bind-address=0.0.0.0
 
 Open http://localhost:3000 (`python3 -m http.server 3000 --directory <site folder>` works too). On a phone: the computer's IP with `http://`. After switching branches, reload hard (Cmd+Shift+R) or use a private tab. Back with `git switch main`. Never send a copied snapshot of the files instead: it goes stale with the next commit.
 
-## Release: fast-forward `production`
+## Release: the merge to `main`
 
-After the go from the person who gives it (People table in `docs/loop-and-ship.md`):
+The merge is the release. After the acceptance on the pull request and the go from the person who gives it (People table in `docs/loop-and-ship.md`):
 
-1. **Fast-forward** `production` to the merge commit on `main`, with the full 40-character hash: `git fetch origin main && git push origin <sha>:production`. No merge commit, no force push, no `git checkout` or `git pull` in someone's working copy. If the session may not push, give the person exactly these commands.
-2. **Check the Pages run for that commit** before calling the release live: `gh api "repos/<owner>/<repo>/actions/runs?branch=production&head_sha=<sha>"` (the workflow `Pages`, or `pages-build-deployment` for "Deploy from a branch") until its conclusion is `success`. A failed run: read its log, nothing is live.
+1. **Merge the pull request into `main`** in the merge style the settings name (e.g. `gh pr merge <n> --merge`). No other branch is created or moved, and nothing is deployed by another route. If the session may not merge, give the person the command.
+2. **Check the Pages run for the merge commit** before calling the release live: `gh api "repos/<owner>/<repo>/actions/runs?branch=main&head_sha=<sha>"` (the workflow `Pages`, or `pages-build-deployment` for "Deploy from a branch") until its conclusion is `success`. A failed run: read its log, nothing is live.
 3. **Say that the site can show the old state for about 10 minutes**: GitHub Pages serves files with a cache of about 10 minutes. Check the live page after that, or with a new query string (`?v=2`). Link preview pictures are kept by their address in chat apps: a new picture gets a new file name.
+
+## Next stage: a `production` branch
+
+For a team that wants to collect merges on `main` before they go live, Pages can serve a `production` branch that the person with the go fast-forwards at release (as Loop and Ship itself does). Say what it costs before proposing it: GitHub lets only the default branch deploy to the `github-pages` environment by default, so either `production` becomes the default branch (then every new pull request has to be pointed at `main` by hand), or a person allows `production` under Settings → Environments → github-pages → Deployment branches. Without one of the two, the first release fails. Only on the team's request, never as the default.
 
 ## What a session can and cannot do
 
-- Can: write the workflow, read runs and deployments through the REST API, push the fast-forward where its credentials allow.
-- Cannot: switch Pages on or change its source, set a custom domain, reach sites or backends the sandbox's network blocks. Name the person's step in one line and carry on with what works.
+- Can: write the workflow, read runs and deployments through the REST API, merge where its credentials and the go allow.
+- Cannot: switch Pages on or change its source, change an environment's deployment branches, set a custom domain, reach sites or backends the sandbox's network blocks. Name the person's step in one line and carry on with what works.
 
 ## Versions
 
-- **2026-12-19** (Sven Kräuter, Claude): New stack skill (card 67). Source: Loop and Ship's own landing page (`pages.yml`, cards 69, 160, 166, 185) and Jule's Good Vibes to Go (setup chat, 2026-12-11).
+- **2026-12-19** (Sven Kräuter, Claude): New stack skill (card 67). Source: Loop and Ship's own landing page (`pages.yml`, cards 69, 160, 166, 185) and Jule's Good Vibes to Go (setup chat, 2026-12-11). Default changed in the review to `main` as the live branch, `production` as the next stage (Sven, 2026-12-19).
