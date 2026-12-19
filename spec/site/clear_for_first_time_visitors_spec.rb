@@ -28,7 +28,20 @@ module Card212
   }.freeze
   WAITING_FOR_A_PERSON = ["Waiting for a review", "Waiting for the go-ahead to release"].freeze
 
-  HEADLINE = "Claude works 11 % of the time. 86 % of the time, cards wait for a person."
+  # Points 10 to 14 (Sven, control room, 2026-12-19 23:02 and 23:05): the page says what
+  # Loop and Ship has already cut, not only the waiting that is left. The headline leads
+  # with the 49 minutes as a result; the split 11 / 3 / 86 stays in the bar and below it.
+  HEADLINE = "With Loop and Ship, the median card goes live 49 minutes after the go-ahead. " \
+             "What's left is mostly waiting for a person."
+  # After the quote "waits for days at Deploy" in "Building is no longer the slow part".
+  IN_49_MINUTES = "With Loop and Ship, the median card goes from go-ahead to live in 49 minutes."
+  # Recount of the same 33 cards: 108 waits for a person, median 3.3 minutes, 82 % of them
+  # over within 15 minutes. Two waits, each from a Sunday evening to the Tuesday evening
+  # (47 and 45 hours), are 92 of the 162 hours of delivery time.
+  TYPICAL_WAIT = "A typical wait lasts minutes; two waits of about two days each make up more than half of the total."
+  WAITS_IN_MINUTES = { all: 108, median: 3.3, longest_two_hours: 47.3 + 45.1, delivery_hours: 161.9 }.freeze
+  DORA = "For scale: DORA's 2024 report puts its top group at under a day from commit to production. " \
+         "Our 49 minutes start earlier, at the go-ahead, before the first test is written; our cards are small, though."
   BAR = "Claude works 11 %, waiting for a review 44 %, waiting for the go-ahead to release 42 %, people work 3 %"
   CAPTION = "33 cards of Loop and Ship itself, 12 to 18 December 2026."
   # Sven, project chat, 2026-12-19 22:34: refinement is not in these numbers, by design
@@ -76,7 +89,7 @@ RSpec.describe "212 - Landing page: clear for first-time visitors", story: "212"
   before { visit "/" }
 
   context "when a first-time visitor reads where the time goes" do
-    it "reads the share of waiting first: Claude works 11 % of the time, 86 % of the time cards wait for a person" do
+    it "reads the result first: the median card is live 49 minutes after the go-ahead, and what is left is waiting for a person" do
       within("#waiting") { expect(page).to have_css("h2", exact_text: Card212::HEADLINE) }
     end
 
@@ -107,7 +120,7 @@ RSpec.describe "212 - Landing page: clear for first-time visitors", story: "212"
       within("#waiting") do
         aggregate_failures do
           expect(shares.sum).to eq(100)
-          expect(find("h2").text.scan(/\d+(?= %)/).map(&:to_i)).to eq([shares[0], waiting])
+          expect(all(".stats b").map(&:text)).to include("#{waiting} %")
           expect(find(".waits-bar")["aria-label"].scan(/\d+(?= %)/).map(&:to_i)).to eq(shares)
           expect(page).to have_css("figcaption", text: Card212::CAPTION)
           expect(page).to have_css("figcaption", text: "The project runs after work and between meetings")
@@ -119,8 +132,33 @@ RSpec.describe "212 - Landing page: clear for first-time visitors", story: "212"
       expect(find("#waiting figure.waits figcaption").text).to include(Card212::CLOCK)
     end
 
+    it "learns under the bar that a typical wait lasts minutes, and what makes up most of the total" do
+      waits = Card212::WAITS_IN_MINUTES
+      aggregate_failures do
+        expect(find("#waiting figure.waits figcaption").text).to include(Card212::TYPICAL_WAIT)
+        expect(waits[:median]).to be < 60
+        expect(waits[:longest_two_hours] / waits[:delivery_hours]).to be > 0.5
+      end
+    end
+
+    it "reads the comparison with DORA without an excuse: our 49 minutes start earlier, at the go-ahead" do
+      caption = find("#waiting figure.waits figcaption").text
+      aggregate_failures do
+        expect(caption).to end_with(Card212::DORA)
+        expect(caption).not_to include("our clock starts earlier")
+      end
+    end
+
     it "reads go-ahead throughout, never \"from go to live\"" do
       expect(page.find("main").text.scan(/\b(?:from|the|a|whose|standing) go\b(?!-ahead)/i)).to eq([])
+    end
+  end
+
+  context "when a first-time visitor reads why building is no longer the slow part" do
+    it "finds, right after the quote on code waiting for days at Deploy, what Loop and Ship makes of it: 49 minutes" do
+      expect(find("#slow-part p.intro").text).to end_with(
+        "\"Code is written in minutes at Build, then waits for days at Deploy.\" #{Card212::IN_49_MINUTES}"
+      )
     end
   end
 

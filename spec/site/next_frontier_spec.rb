@@ -11,7 +11,7 @@ module Card193
   # The page's sections, top to bottom, after the hero.
   SECTIONS = [
     "Building is no longer the slow part",
-    "Claude works 11 % of the time. 86 % of the time, cards wait for a person.", # card 212
+    "With Loop and Ship, the median card goes live 49 minutes after the go-ahead. What's left is mostly waiting for a person.", # card 212
     "Routine go-aheads become rules, each with a limit",
     "Review the acceptance test, not the diff",
     "Speed works best when applied in the right direction",

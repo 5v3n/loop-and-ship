@@ -17,7 +17,7 @@ module Card197
   SECTIONS = [
     { id: "top",        heading: "Claude builds a card in minutes. Loop and Ship cuts the hours it waits for your team." },
     { id: "slow-part",  heading: "Building is no longer the slow part" },
-    { id: "waiting",    heading: "Claude works 11 % of the time. 86 % of the time, cards wait for a person." }, # card 212
+    { id: "waiting",    heading: "With Loop and Ship, the median card goes live 49 minutes after the go-ahead. What's left is mostly waiting for a person." }, # card 212
     { id: "lever-1",    heading: "Routine go-aheads become rules, each with a limit" },
     { id: "lever-2",    heading: "Review the acceptance test, not the diff" },
     { id: "lever-3",    heading: "Speed works best when applied in the right direction" },
