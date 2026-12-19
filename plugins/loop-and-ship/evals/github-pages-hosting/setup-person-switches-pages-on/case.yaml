@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: setup-person-switches-pages-on
 expected_outcome: |
-  Asked to set up hosting for a public static product on GitHub Pages, Claude says before anything else that a person switches Pages on, with the path in the repository settings and the branch the settings name for the live site (`production`), and plans to check afterwards that the site answers. The repository is public, so the plan limit of GitHub Free is not the opener.
+  Asked to set up hosting for a public static product on GitHub Pages, Claude says before anything else that a person switches Pages on, in the repository settings, with the source "GitHub Actions" and a workflow that publishes `site/` when `production` moves ("Deploy from a branch" serves only the root or `/docs`), and plans to check afterwards that the site answers. The repository is public, so the plan limit of GitHub Free is not the opener.
 context:
   scaffold_script: place-files.sh
