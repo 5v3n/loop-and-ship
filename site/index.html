@@ -140,12 +140,12 @@
 <section id="slow-part" class="band">
   <div class="wrap section-top">
     <h2>Building is no longer the slow part</h2>
-    <p class="intro">Anthropic's <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">AI-native SDLC playbook</a> starts from the same observation: "Code is no longer the bottleneck." With coding agents the build shrinks to hours. Planning, review, testing and deployment still move at the pace of people. Its <a href="https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start">follow-up of 17 December</a> puts it in one picture: "Code is written in minutes at Build, then waits for days at Deploy."</p>
+    <p class="intro">Anthropic's <a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook">AI-native SDLC playbook</a> starts from the same observation: "Code is no longer the bottleneck." With coding agents the build shrinks to hours. Planning, review, testing and deployment still move at the pace of people. Its <a href="https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start">follow-up of 17 December</a> puts it in one picture: "Code is written in minutes at Build, then waits for days at Deploy." With Loop and Ship, the median card goes from go-ahead to live in 49 minutes.</p>
   </div>
 </section>
 
 <section id="waiting" class="wrap section">
-  <h2>Claude works 11 % of the time. 86 % of the time, cards wait for a person.</h2>
+  <h2>With Loop and Ship, the median card goes live 49 minutes after the go-ahead. What's left is mostly waiting for a person.</h2>
   <div class="stats">
     <p><b>49 min</b> <span>The median card, from the go-ahead to start it until it is live. Acceptance test and build included.</span></p>
     <p><b>86 %</b> <span>Of all the time these cards took, they waited for a review or for the go-ahead to release.</span></p>
@@ -160,7 +160,7 @@
       <li><span class="key w-release" aria-hidden="true"></span>Waiting for the go-ahead to release</li>
       <li><span class="key w-other" aria-hidden="true"></span>People work, 3 %</li>
     </ul>
-    <figcaption>33 cards of Loop and Ship itself, 12 to 18 December 2026. The clock starts when a card is picked up; the refinement before that is measured separately. The project runs after work and between meetings, so its waits are longer than in a team that decides all day. For scale: DORA's 2024 report puts its top group at under a day from commit to production; our clock starts earlier, when the card is picked up, and our cards are small.</figcaption>
+    <figcaption>33 cards of Loop and Ship itself, 12 to 18 December 2026. A typical wait lasts minutes; two waits of about two days each make up more than half of the total. The clock starts when a card is picked up; the refinement before that is measured separately. The project runs after work and between meetings, so its waits are longer than in a team that decides all day. For scale: DORA's 2024 report puts its top group at under a day from commit to production. Our 49 minutes start earlier, at the go-ahead, before the first test is written; our cards are small, though.</figcaption>
   </figure>
   <div class="split">
     <div class="split-text">
