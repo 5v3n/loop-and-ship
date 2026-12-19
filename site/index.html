@@ -145,22 +145,22 @@
 </section>
 
 <section id="waiting" class="wrap section">
-  <h2>49 minutes from go to live. Most of it, waiting for a person.</h2>
+  <h2>Claude works 11 % of the time. 86 % of the time, cards wait for a person.</h2>
   <div class="stats">
     <p><b>49 min</b> <span>The median card, from the go-ahead to start it until it is live. Acceptance test and build included.</span></p>
-    <p><b>84 %</b> <span>Of all the time these cards took, they waited for a review or for the go-ahead to release.</span></p>
+    <p><b>86 %</b> <span>Of all the time these cards took, they waited for a review or for the go-ahead to release.</span></p>
   </div>
   <figure class="waits">
-    <div class="waits-bar" role="img" aria-label="Claude works 14 %, waiting for a review 42 %, waiting for the go-ahead to release 42 %, other steps 2 %">
-      <span class="w-claude">14 %</span><span class="w-review">42 %</span><span class="w-release">42 %</span><span class="w-other"></span>
+    <div class="waits-bar" role="img" aria-label="Claude works 11 %, waiting for a review 44 %, waiting for the go-ahead to release 42 %, people work 3 %">
+      <span class="w-claude">11 %</span><span class="w-review">44 %</span><span class="w-release">42 %</span><span class="w-other"></span>
     </div>
     <ul class="waits-key">
       <li><span class="key w-claude" aria-hidden="true"></span>Claude works</li>
       <li><span class="key w-review" aria-hidden="true"></span>Waiting for a review</li>
       <li><span class="key w-release" aria-hidden="true"></span>Waiting for the go-ahead to release</li>
-      <li><span class="key w-other" aria-hidden="true"></span>Other steps, 2 %</li>
+      <li><span class="key w-other" aria-hidden="true"></span>People work, 3 %</li>
     </ul>
-    <figcaption>32 cards of Loop and Ship itself, 12 to 18 December 2026. The project runs after work and between meetings, so its waits are longer than in a team that decides all day. For scale: DORA's 2024 report puts its top group at under a day from commit to production; our clock starts earlier, when the card is picked up, and our cards are small.</figcaption>
+    <figcaption>33 cards of Loop and Ship itself, 12 to 18 December 2026. The clock starts when a card is picked up; the refinement before that is measured separately. The project runs after work and between meetings, so its waits are longer than in a team that decides all day. For scale: DORA's 2024 report puts its top group at under a day from commit to production; our clock starts earlier, when the card is picked up, and our cards are small.</figcaption>
   </figure>
   <div class="split">
     <div class="split-text">
@@ -211,7 +211,7 @@
         </li>
       </ol>
       </div>
-      <figcaption>An example card. Claude's steps take minutes; the hours in between are people deciding, three times.</figcaption>
+      <figcaption>The team decides three times in the thread, the same afternoon, instead of waiting for the next meeting. Claude posts for whoever asked it.</figcaption>
     </figure>
   </div>
   <div id="how" class="how">
@@ -224,7 +224,7 @@
       </li>
       <li>
         <span class="step-name" data-testid="step-name">2 Spec</span>
-        <span class="lane team policy" data-testid="policy"><small><span class="square" aria-hidden="true"></span>Policy</small>Next card, at most 2 between spec and live</span>
+        <span class="lane team policy" data-testid="policy"><small><span class="square" aria-hidden="true"></span>Policy</small>Next card; limit: 2 between spec and live</span>
         <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small> <b>/to-spec</b><br>Turns the acceptance criterion into a failing acceptance test, the spec, and posts it for approval.</span>
       </li>
       <li>
@@ -234,7 +234,7 @@
       </li>
       <li>
         <span class="step-name" data-testid="step-name">4 Staging</span>
-        <span class="lane team policy" data-testid="policy"><small><span class="square" aria-hidden="true"></span>Policy</small>CI passes, at most 3 waiting on staging</span>
+        <span class="lane team policy" data-testid="policy"><small><span class="square" aria-hidden="true"></span>Policy</small>CI passes; limit: 3 waiting on staging</span>
         <span class="lane claude"><small><span class="square" aria-hidden="true"></span>Claude</small> <b>/release</b><br>Puts it on staging and asks for a review in the thread.</span>
       </li>
       <li>
@@ -276,9 +276,9 @@
     <div class="split-text">
       <p>A diff grows with everything Claude writes. An acceptance test stays small: a few scenarios in plain words that say when the card is done.</p>
       <p>Claude writes it first and shows that it fails. One of you approves it in the thread. Claude builds until it passes, and CI checks the rest.</p>
-      <p>The skills are built the same way. Every rule Claude follows has a test case that fails without the skill and passes with it.</p>
+      <p>Loop and Ship itself is built the same way: every rule it gives Claude has a test that fails without the rule and passes with it.</p>
       <ul class="tiles one">
-        <li class="tile" data-testid="tile"><small>A product team · November 2026</small> <b>9 → 4</b> <span>The team swapped its review meeting for reviews in the team chat, by someone who didn't build the card. The queue fell from 9 to 4 in a day and a half.</span></li>
+        <li class="tile" data-testid="tile"><small>A product team · November 2026</small> <b>9 → 4 cards waiting for review</b> <span>The team swapped its review meeting for reviews in the team chat, by someone who didn't build the card. The queue fell from 9 to 4 in a day and a half.</span></li>
       </ul>
     </div>
   </div>
@@ -291,7 +291,7 @@
     <p class="intro">An agent builds whatever is next in the tracker. With Loop and Ship the whole team works from one story map: every card carries its rank, impact divided by effort, and the team refines it in its thread before anything is built. Speed then goes into the card everyone agreed on.</p>
     <ul class="tiles">
       <li class="tile" data-testid="tile"><small>Loop and Ship · story map</small> <b>01, 02, 03</b> <span>The pull order is on the map for everyone: every open card carries a sticker with its place in line.</span></li>
-      <li class="tile" data-testid="tile"><small>Loop and Ship · 19 December 2026</small> <b>162 → 193</b> <span>A landing page card went in different directions over seven design drafts. The team stopped it before any code was written and started a sharper card in its place.</span></li>
+      <li class="tile" data-testid="tile"><small>Loop and Ship · 19 December 2026</small> <b>7 drafts, 0 lines of code</b> <span>A landing page card went in different directions over seven design drafts. The team stopped it before any code was written and started a sharper card in its place.</span></li>
     </ul>
   </div>
 </section>
@@ -300,7 +300,7 @@
   <h2>See what your cards wait for</h2>
   <p class="intro">The flow dashboard is built from your tracker's status history, so nobody fills in a timesheet. It shows lead time, flow efficiency, the ageing of the cards in work and where the work piles up, so you put the limit where cards wait. Ask for it in the thread: "Show me the flow dashboard." When something goes wrong, Claude fixes it on the spot and proposes a card with a guard, so the same slip doesn't come back.</p>
   <ul class="tiles on-paper">
-    <li class="tile" data-testid="tile"><small>Loop and Ship · 13 December 2026</small> <b>2 of 3 places</b> <span>Three cards with slow test runs waited for one machine. Since then at most two of the three places in delivery go to such cards, and the third stays free.</span></li>
+    <li class="tile" data-testid="tile"><small>Loop and Ship · 13 December 2026</small> <b>2 of 3 places</b> <span>Three cards with slow test runs waited for one machine. Since then at most two of the three places in delivery, our limit on work in progress, go to such cards, and the third stays free.</span></li>
     <li class="tile" data-testid="tile"><small>Loop and Ship · December 2026</small> <b>8 times in a day</b> <span>One rule slipped eight times in a single day. It became a test case, because a reminder had not held.</span></li>
   </ul>
 </section>
@@ -340,12 +340,12 @@
   <div class="wrap section">
     <h2>Set up your loop. And ship.</h2>
     <div class="prompt">
-      <p>In a chat with Claude, write:</p>
+      <p>Once it's installed, setup is one sentence in a chat with Claude:</p>
       <p class="ask">"Set up Loop and Ship for my product."</p>
       <p>Claude first checks that it may write to your repository. Then it asks who decides what and where your story map, tracker and team chat live, then writes the answers to <code>docs/loop-and-ship.md</code>.</p>
     </div>
     <p class="needs">What you need: a repository Claude may write to, your team chat or the issue comments, a story map and a tracker.</p>
-    <p class="pick">Before that, install it once. Pick the way you work:</p>
+    <p class="pick">Install it once. Pick the way you work:</p>
     <div class="ways">
       <details data-install-way="claude-ai-account">
         <summary><h3><span data-testid="way-name">Your own claude.ai account</span><span class="for" data-testid="way-for">Pro or Max, web or desktop app</span></h3><span class="toggle" aria-hidden="true"></span></summary>
