@@ -1,7 +1,9 @@
 # Card 89: PostHog counts clicks across the whole landing page and how far
 # visitors scroll, still without cookies. Refined with Sven in the control room on
-# 2026-12-18. The page has no form field (Keep me posted is a mail link), so
-# nothing typed can reach PostHog; a later form brings its own check (Sven, 17:45).
+# 2026-12-18. The page has no form field, so nothing typed can reach PostHog; a
+# later form brings its own check (Sven, 17:45). Since 206 (launch switch) the
+# fake door's events are gone; spec/site/launch_switch_spec.rb has the event
+# that counts a click on a repository link.
 #
 # The behaviour examples run posthog-js in headless Chrome (browser: true) and
 # read the events it captures, before they would be sent. Every request to
@@ -61,19 +63,6 @@ RSpec.describe "89 - Landing page: count clicks with PostHog autocapture", story
       end
     end
 
-    context "when someone clicks the links the launch dashboard counts" do
-      it "still sends Coming soon and Keep me posted under their names" do
-        open_and_listen
-        browser.find("[data-coming-soon]", match: :first).click
-        browser.find("[data-soon-close]", match: :first).click
-        browser.find("#start [data-keep-posted]", match: :first).click
-        aggregate_failures do
-          expect(named("coming_soon_click").first&.dig("properties", "target")).not_to be_nil
-          expect(named("keep_me_posted_click").first&.dig("properties", "from")).not_to be_nil
-        end
-      end
-    end
-
     context "while the specs run" do
       it "sends nothing to PostHog: every request is blocked" do
         open_and_listen
@@ -92,11 +81,10 @@ RSpec.describe "89 - Landing page: count clicks with PostHog autocapture", story
     it "says the page counts page views, clicks on the page and how far it is scrolled" do
       visit "/privacy.html"
       aggregate_failures do
-        expect(page).to have_text(
-          "To learn whether people want to use Loop and Ship before its repository is public, and which parts " \
-          "of the page they use, this page counts page views, clicks on the page (among them clicks on links " \
-          "that lead to the repository, which open a \"Coming soon\" note instead, and on \"Keep me posted\") " \
-          "and how far the page is scrolled. It never sends what you type into a field."
+        expect(page).to have_text( # the sentence of card 206
+          "To learn which parts of the page people use, this page counts page views, clicks on the page " \
+          "(among them clicks on links that lead to the repository) and how far the page is scrolled. " \
+          "It never sends what you type into a field."
         )
         expect(page).to have_text(
           "It counts page views, clicks and how far the page is scrolled with PostHog, without cookies (see below)."

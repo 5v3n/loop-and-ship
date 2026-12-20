@@ -38,7 +38,9 @@ RSpec.describe "137 - Rename repo, landing page and README to Loop and Ship", st
         visit path
         mails = all("a[href^='mailto:']").map { |a| a[:href][/\Amailto:([^?]+)/, 1] }
         aggregate_failures do
-          expect(mails).not_to be_empty
+          # card 206: the landing page keeps no e-mail link since "Keep me posted" is gone;
+          # the legal notice and the privacy notice still name the address
+          expect(mails).not_to be_empty unless name == "landing page"
           expect(mails).to all(eq(CONTACT))
           expect(page.html).not_to include("sven@making.io")
         end

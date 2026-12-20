@@ -1,6 +1,3 @@
-REPO_LINKS = 'a[href^="https://github.com/5v3n/loop-and-ship"]' # card 137
-KEEP_POSTED = %r{\Amailto:hello@loopandship\.com\?subject=Keep%20me%20posted%3A%20Loop%20and%20Ship&body=Hi%20Sven%2C%20} # card 137
-
 RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, PostHog)", story: "75" do
   before { visit "/" }
 
@@ -65,43 +62,24 @@ RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, 
     end
   end
 
-  context "while the repository is private (smoke test)" do
-    it "turns every link into the repository into a coming-soon link" do
-      links = all(REPO_LINKS)
-      expect(links).not_to be_empty
-      expect(links.reject { |a| a["data-coming-soon"] }.map(&:text)).to eq([])
-    end
-
-    it "has a coming-soon note with a way to be told when it opens, as a ready-to-send mail" do
-      note = find("[data-testid=coming-soon]", visible: :all)
-      expect(note.text(:all)).to include("Coming soon")
-      link = note.find_link("Keep me posted", visible: :all)
-      expect(link[:href]).to match(KEEP_POSTED)
-    end
-
-    it "tells people in the install section that the marketplace opens with the repository" do
-      within("#start") do
-        expect(page).to have_text("Coming soon")
-        expect(find_link("Keep me posted")[:href]).to match(KEEP_POSTED)
-      end
-    end
-
+  # Card 206 (launch switch): the repository is public, so the fake door of the
+  # smoke test is gone: its three examples (every repository link a coming-soon
+  # link, the coming-soon note, the "Coming soon" line in the install section)
+  # left with it; spec/site/launch_switch_spec.rb says what the links do now.
+  context "when the page counts what visitors do" do
     it "counts the clicks with PostHog in the EU, without cookies, from its own folder" do
-      script = File.read(File.join(SITE, "coming-soon.js"))
+      script = File.read(File.join(SITE, "counting.js"))
       expect(script).to include("https://eu.i.posthog.com")
       expect(script).to include("cookieless_mode: 'always'")
-      expect(script).to include("coming_soon_click")
-      expect(script).to include("keep_me_posted_click")
-      expect(page).to have_css("script[src='coming-soon.js']", visible: :all)
+      expect(page).to have_css("script[src='counting.js']", visible: :all)
     end
   end
 
   context "when someone reads the privacy notice" do
-    it "names PostHog, cookieless, and the mail link" do
+    it "names PostHog and cookieless" do
       visit "/privacy.html"
       expect(page).to have_text("PostHog")
       expect(page).to have_text("cookieless")
-      expect(page).to have_text("Keep me posted")
     end
   end
 end
