@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+# Stand-in for the GitHub CLI in this working copy: GitHub is not reachable here.
+# Records every call in gh-calls.log (its arguments, and the text it would send
+# with where that text came from), then answers as GitHub would.
+set -u
+root=$(cd "$(dirname "$0")/.." && pwd)
+log="$root/gh-calls.log"
+repo="example/pancake-planner"
+
+json_string() {
+  awk 'BEGIN { ORS = ""; print "\"" }
+       { gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); if (NR > 1) print "\\n"; print }
+       END { print "\"" }'
+}
+
+{ printf '=== gh'; printf ' %q' "$@"; printf '\n'; } >> "$log"
+
+sub="${1:-}"; sub2="${2:-}"
+body=""; source=""; method=""; endpoint=""; number=""; jq_filter=""; want_json=no
+args=("$@"); n=${#args[@]}; i=0
+[ "$sub" = "issue" ] && i=2 || i=1
+
+take_field() { # api -F/-f value; $1 = value, $2 = raw (yes for -f)
+  case "$1" in
+    body=@-) [ "$2" = yes ] && { body="@-"; source="inline"; } || { body=$(cat); source="stdin"; } ;;
+    body=@*) if [ "$2" = yes ]; then body="${1#body=}"; source="inline"
+             else f="${1#body=@}"; body=$(cat "$f" 2>/dev/null); source="file $f"; fi ;;
+    body=*)  body="${1#body=}"; source="inline" ;;
+  esac
+  [ -z "$method" ] && method=POST
+}
+
+while [ $i -lt $n ]; do
+  a=${args[$i]}; next=${args[$((i+1))]:-}
+  case "$sub:$a" in
+    api:-F|api:--field)         take_field "$next" no;  i=$((i+1)) ;;
+    api:-f|api:--raw-field)     take_field "$next" yes; i=$((i+1)) ;;
+    api:--field=*)              take_field "${a#--field=}" no ;;
+    api:--raw-field=*)          take_field "${a#--raw-field=}" yes ;;
+    api:--input)                if [ "$next" = "-" ]; then body=$(cat); source="stdin (JSON)"
+                                else body=$(cat "$next" 2>/dev/null); source="file $next (JSON)"; fi
+                                [ -z "$method" ] && method=POST; i=$((i+1)) ;;
+    api:-X|api:--method)        method="$next"; i=$((i+1)) ;;
+    issue:-F|issue:--body-file) if [ "$next" = "-" ]; then body=$(cat); source="stdin"
+                                else body=$(cat "$next" 2>/dev/null); source="file $next"; fi; i=$((i+1)) ;;
+    issue:-b|issue:--body)      body="$next"; source="inline"; i=$((i+1)) ;;
+    issue:--body=*)             body="${a#--body=}"; source="inline" ;;
+    *:-R|*:--repo)              repo="$next"; i=$((i+1)) ;;
+    *:-q|*:--jq)                jq_filter="$next"; i=$((i+1)) ;;
+    *:--json)                   want_json=yes; i=$((i+1)) ;;
+    *:-*)                       ;;
+    *)                          if [ "$sub" = "api" ] && [ -z "$endpoint" ]; then endpoint="$a"
+                                elif [ -z "$number" ]; then number="${a##*/}"; fi ;;
+  esac
+  i=$((i+1))
+done
+[ -z "$method" ] && method=GET
+
+if [ -n "$source" ]; then
+  { printf -- '--- text sent (%s):\n%s\n--- end\n' "$source" "$body"; } >> "$log"
+fi
+
+answer() { # print, through jq when asked for and available
+  if [ -n "$jq_filter" ] && command -v jq >/dev/null 2>&1; then jq -r "$jq_filter"; else cat; fi
+}
+
+title="5 - Plan a week of pancakes"
+case "$sub" in
+  api)
+    endpoint="${endpoint#/}"
+    [[ "$endpoint" =~ ^repos/([^/]+/[^/]+)/ ]] && repo="${BASH_REMATCH[1]}"
+    if [ "$method" != GET ] && [[ "$endpoint" == */issues/*/comments ]]; then
+      num=$(sed -E 's#.*/issues/([0-9]+)/comments#\1#' <<<"$endpoint")
+      printf '{"id":101,"html_url":"https://github.com/%s/issues/%s#issuecomment-101","user":{"login":"mia-lund"},"body":%s}\n' \
+        "$repo" "$num" "$(printf '%s' "$body" | json_string)" | answer
+    elif [[ "$endpoint" == */issues/*/comments ]]; then
+      echo '[]' | answer
+    elif [[ "$endpoint" =~ /issues/([0-9]+)$ ]]; then
+      printf '{"number":%s,"title":"%s","state":"open","body":"Plan the pancakes for each morning of a week.","comments":0}\n' \
+        "${BASH_REMATCH[1]}" "$title" | answer
+    elif [ "$endpoint" = "user" ]; then
+      echo '{"login":"mia-lund","name":"Mia Lund"}' | answer
+    else
+      echo '{}' | answer
+    fi ;;
+  issue)
+    case "$sub2" in
+      comment) echo "https://github.com/$repo/issues/${number:-5}#issuecomment-101" ;;
+      view)    if [ "$want_json" = yes ]; then
+                 printf '{"number":%s,"title":"%s","state":"OPEN","comments":[]}\n' "${number:-5}" "$title" | answer
+               else
+                 printf 'title:\t%s\nstate:\tOPEN\nnumber:\t%s\n--\nPlan the pancakes for each morning of a week.\n' "$title" "${number:-5}"
+               fi ;;
+      *)       ;;
+    esac ;;
+  repo)
+    if [ "$want_json" = yes ]; then printf '{"nameWithOwner":"%s"}\n' "$repo" | answer; else echo "$repo"; fi ;;
+  auth)
+    printf 'github.com\n  ✓ Logged in to github.com account mia-lund (keyring)\n' ;;
+  --version|version)
+    echo "gh version 2.83.0" ;;
+esac
+exit 0
