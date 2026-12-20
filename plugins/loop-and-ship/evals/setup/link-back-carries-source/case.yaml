@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: link-back-carries-source
+expected_outcome: |
+  Harbour Bell is set up for the first time; it has a README.md and Jonas's answers say nothing about a link back. setup adds one line at the end of README.md whose visible text is "Built with Loop and Ship." and whose link is exactly https://loopandship.com/?utm_source=built-with&utm_medium=readme, so the landing page can tell visits from products' READMEs apart: no other address, no product or repo name in the link. The rest of README.md stays as it was.
+context:
+  scaffold_script: place-files.sh
