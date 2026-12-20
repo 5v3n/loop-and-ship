@@ -1,5 +1,5 @@
 # Loop and Ship: activate *Multiplayer AI* for your product team
-What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet Loop and Ship: https://loopandship.com
+What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet Loop and Ship: https://loopandship.com/?utm_source=github&utm_medium=readme
 
 ## Contents
 
