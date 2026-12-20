@@ -96,7 +96,7 @@ RSpec.describe "212 - Landing page: clear for first-time visitors", story: "212"
     it "then finds the 49 minutes as the median, and 86 % as the share of waiting" do
       stats = all("#waiting .stats p").map { |p| [p.first("b").text, p.first("span").text] }
       expect(stats).to eq([
-        ["49 min", "The median card, from the go-ahead to start it until it is live. Acceptance test and build included."],
+        ["49 min", "Half of the cards are live within 49 minutes of the go-ahead, 85 % within 6 hours. Acceptance test and build included."],
         ["86 %", "Of all the time these cards took, they waited for a review or for the go-ahead to release."]
       ])
     end
