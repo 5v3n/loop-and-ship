@@ -2,13 +2,13 @@
 
 All notable changes to the `loop-and-ship` plugin (called `digital-product-factory` until 0.19.0). Versions match `plugins/loop-and-ship/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
-## 1.0.0 (unreleased)
+## 0.24.0 (2026-12-20)
 
 - **Skills speak for any agent** (`ground-rules`, `setup` and its template, `team-memory`): the sender line is `[<agent> via <person>]`, each agent with its own name. Claude keeps writing `[Claude via Sven]`, also in Claude Code; Codex writes `[Codex via Sven]`; the app or tool an agent runs in never takes the person's place (not `[Claude via Codex]`). Setup writes the pattern into a product's settings, never a fixed agent name, because several agents can work in one repository.
 - **Thread text through a command-line tool arrives with its line breaks** (`ground-rules`, "Talk in the chat"): the text goes into a file and the command passes the file (`-F body=@reply.md`), never the text itself, so a reply posted with `gh api` shows paragraphs instead of a literal `\n`.
 - **Commits name the agent that made them** (`ground-rules`, pointers in `to-spec` and `implement`): the author stays the person, and each commit carries `Co-authored-by: <agent> <address>` (Claude `<noreply@anthropic.com>`, Codex `<noreply@openai.com>`), so a repository where several agents work shows who did what.
 - "Claude" where any agent is meant now reads "the agent" (`ground-rules`, `kaizen`, `ask`, `setup`, `github-pages-hosting`, `story-map-status`; 13 places). Platform-specific places (install link, `.claude/`, claude.ai projects and artifacts) follow with 226 (skills on any agent's platform); version lines stay.
-- Evals: `ground-rules/sender-names-the-agent`, `ground-rules/commit-names-the-agent` and `setup/setup-writes-sender-pattern`, red on 0.23.0; the guards `ground-rules/sender-for-claude-code` and `ground-rules/thread-reply-posted-from-file`, green on 0.23.0.
+- Evals: `ground-rules/commit-names-the-agent` and `setup/setup-writes-sender-pattern`, red on 0.23.0 (read, not only scored: 0.23.0 wrote no co-author trailer and wrote `[Claude via Mia Lund]` into the settings); the guards `ground-rules/sender-names-the-agent`, `ground-rules/sender-for-claude-code` and `ground-rules/thread-reply-posted-from-file`, green on both. The first version of the Codex sender case asked Claude to play Codex and could never pass; it was rebuilt (Sven, 2026-12-20 18:13).
 - Refs #223. Source: Sven's dry runs with Codex and Claude Code in the test repository, Sven Kräuter with Claude, 2026-12-20.
 
 ## 0.23.0 (2026-12-19)
