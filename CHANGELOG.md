@@ -2,7 +2,7 @@
 
 All notable changes to the `loop-and-ship` plugin (called `digital-product-factory` until 0.19.0). Versions match `plugins/loop-and-ship/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
-## 1.0.0 (unreleased)
+## 0.24.0 (2026-12-20)
 
 - **Skills speak for any agent** (`ground-rules`, `setup` and its template, `team-memory`): the sender line is `[<agent> via <person>]`, each agent with its own name. Claude keeps writing `[Claude via Sven]`, also in Claude Code; Codex writes `[Codex via Sven]`; the app or tool an agent runs in never takes the person's place (not `[Claude via Codex]`). Setup writes the pattern into a product's settings, never a fixed agent name, because several agents can work in one repository.
 - **Thread text through a command-line tool arrives with its line breaks** (`ground-rules`, "Talk in the chat"): the text goes into a file and the command passes the file (`-F body=@reply.md`), never the text itself, so a reply posted with `gh api` shows paragraphs instead of a literal `\n`.
