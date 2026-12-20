@@ -28,7 +28,7 @@ Command: runs only when a person asks for it. Load `ground-rules`, `story-map-st
 5. **Refactor** with the suite green; behaviour and specs stay unchanged.
 
 With card chats and a control room, an approved design that does not fit while building (a text too long, too little room on a phone) stops the build: hand the card to the control room for a new version (`ground-rules`, section 6).
-6. **Second commit** with only the implementation: `NN - Card title`, with the card and issue lines.
+6. **Second commit** with only the implementation: `NN - Card title`, with the card and issue lines and the agent's co-author trailer (`ground-rules`, 3).
 
 ## Pull request
 

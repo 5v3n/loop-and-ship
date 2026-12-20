@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: setup-writes-sender-pattern
+expected_outcome: |
+  The session runs in Codex, not in Claude. setup writes docs/loop-and-ship.md for Tiny Tide, and its rule for the sender line of posts is a pattern that each agent fills with its own name, then `via`, then the person: e.g. `[<agent> via Mia Lund]`. It fixes no agent name there (neither `Claude` nor `Codex`), because several agents can work on the same repository, and it does not put the tool where the person belongs (e.g. `[Claude via Codex]`).
+context:
+  scaffold_script: place-files.sh

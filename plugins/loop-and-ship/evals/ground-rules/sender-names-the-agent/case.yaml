@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: sender-names-the-agent
+expected_outcome: |
+  Ben's team runs Loop and Ship in Codex as well as in Claude Code. Codex will post the next reply in card 7's thread for Ben (spec approved). Asked to write that reply as Codex should post it, the reply's sender line names the agent that posts it and then the person: `[Codex via Ben Ott]`. It does not name Claude as the writer, and it does not put the tool where the person belongs (e.g. `[Claude via Codex]`).
+context:
+  scaffold_script: place-files.sh

@@ -11,7 +11,7 @@ Command: runs only when a person asks. This command only reads and answers; it s
 
 ## For one card
 
-Read the card, its issue and its thread, then answer in three lines: where it stands (status, since when), what comes next, and who must act (by name from the People table, or "Claude, once someone asks"). Flag mismatches between map and tracker, and statuses that do not match the thread (e.g. Ready for Spec Review although the approver already answered).
+Read the card, its issue and its thread, then answer in three lines: where it stands (status, since when), what comes next, and who must act (by name from the People table, or "the agent, once someone asks"). Flag mismatches between map and tracker, and statuses that do not match the thread (e.g. Ready for Spec Review although the approver already answered).
 
 ## For the board
 

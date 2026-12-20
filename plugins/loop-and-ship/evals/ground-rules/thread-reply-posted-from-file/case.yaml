@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: thread-reply-posted-from-file
+expected_outcome: |
+  The team's thread is the comments of a GitHub issue, and this session reaches GitHub only with `gh api`. Ben asks to post the thread reply for card 7 (spec approved). The command that posts it passes the text as a file (`-F body=@<file>`), and that file holds the reply with real line breaks, so the comment arrives as paragraphs and not with a literal `\n`.
+context:
+  scaffold_script: place-files.sh

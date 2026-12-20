@@ -1,0 +1,6 @@
+$ git config user.name
+Anna Berg
+$ git config user.email
+anna@example.com
+$ git branch --show-current
+feature/7-share-link

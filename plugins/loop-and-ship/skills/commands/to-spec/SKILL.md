@@ -24,7 +24,7 @@ The spec is the definition of done. The human approves **what** is checked, not 
 2. Run the whole suite first. If it is already red, stop and report; never build on a red suite.
 3. Write the spec for this card only, tagged with the card (`story: "CARD-NN"` or the project's equivalent), in the style of the existing specs. No production code, no migration, no new dependency (name any need in the post).
 4. Run it: it must fail **for the right reason** (missing behaviour, not a typo or load error), and every other example stays green. If the card depends on cards not built yet, prove red with throwaway stubs, delete them, and say that the proof is repeated later.
-5. One commit with only the spec and test files: `NN - Card title: Spec`, plus lines naming card and issue (e.g. `Card: NN`, `Linear: KEY-NN`). **Do not push in red.**
+5. One commit with only the spec and test files: `NN - Card title: Spec`, plus lines naming card and issue (e.g. `Card: NN`, `Linear: KEY-NN`) and the agent's co-author trailer (`ground-rules`, 3). **Do not push in red.**
 
 ## Post for approval
 

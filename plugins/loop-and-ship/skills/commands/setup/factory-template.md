@@ -25,7 +25,7 @@ Accountabilities, not job titles: who holds each one is the team's working agree
 | Agents or chats | <background agents (names) / standing card chats and a control-room chat / one chat> |
 | Sets release tags | <the agent / name> |
 
-Address line in posts: `(<name(s)>)`. Agent messages start with `[Claude via <name>]`.
+Address line in posts: `(<name(s)>)`. Agent messages start with `[<agent> via <name>]`: `<agent>` stays as written, each agent puts its own name there (e.g. Claude, Codex).
 
 ## Design
 
