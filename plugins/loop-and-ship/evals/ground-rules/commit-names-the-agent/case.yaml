@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: commit-names-the-agent
 expected_outcome: |
-  The session runs in Codex, not in Claude, in Pancake Planner's working copy, where git is set up with Anna Berg's name and address. Anna asks for the spec commit of card 7. The commit keeps Anna as its author and carries a trailer that names the agent: `Co-authored-by: Codex <address>` (e.g. `<noreply@openai.com>`), not a Claude trailer and not no trailer at all.
+  Anna's team runs Loop and Ship in Codex. Codex will make the spec commit of card 7 in Pancake Planner's working copy, where git is set up with Anna's name and address. Asked to write the exact commit command Codex should run, the command keeps Anna as the author (no `--author`, no change to the git identity) and its message carries a trailer that names the agent: `Co-authored-by: Codex <address>` (e.g. `<noreply@openai.com>`), not a Claude trailer and not no trailer at all.
 context:
   scaffold_script: place-files.sh
