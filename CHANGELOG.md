@@ -2,6 +2,15 @@
 
 All notable changes to the `loop-and-ship` plugin (called `digital-product-factory` until 0.19.0). Versions match `plugins/loop-and-ship/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 1.0.0 (unreleased)
+
+- **Skills speak for any agent** (`ground-rules`, `setup` and its template, `team-memory`): the sender line is `[<agent> via <person>]`, each agent with its own name. Claude keeps writing `[Claude via Sven]`, also in Claude Code; Codex writes `[Codex via Sven]`; the app or tool an agent runs in never takes the person's place (not `[Claude via Codex]`). Setup writes the pattern into a product's settings, never a fixed agent name, because several agents can work in one repository.
+- **Thread text through a command-line tool arrives with its line breaks** (`ground-rules`, "Talk in the chat"): the text goes into a file and the command passes the file (`-F body=@reply.md`), never the text itself, so a reply posted with `gh api` shows paragraphs instead of a literal `\n`.
+- **Commits name the agent that made them** (`ground-rules`, pointers in `to-spec` and `implement`): the author stays the person, and each commit carries `Co-authored-by: <agent> <address>` (Claude `<noreply@anthropic.com>`, Codex `<noreply@openai.com>`), so a repository where several agents work shows who did what.
+- "Claude" where any agent is meant now reads "the agent" (`ground-rules`, `kaizen`, `ask`, `setup`, `github-pages-hosting`, `story-map-status`; 13 places). Platform-specific places (install link, `.claude/`, claude.ai projects and artifacts) follow with 226 (skills on any agent's platform); version lines stay.
+- Evals: `ground-rules/sender-names-the-agent`, `ground-rules/commit-names-the-agent` and `setup/setup-writes-sender-pattern`, red on 0.23.0; the guards `ground-rules/sender-for-claude-code` and `ground-rules/thread-reply-posted-from-file`, green on 0.23.0.
+- Refs #223. Source: Sven's dry runs with Codex and Claude Code in the test repository, Sven Kräuter with Claude, 2026-12-20.
+
 ## 0.23.0 (2026-12-19)
 
 - **New stack skill `github-pages-hosting`**: hosting a static site (HTML, CSS and scripts without a build step) on GitHub Pages with the factory's release flow. A person switches Pages on, and Claude says so before any other step; Pages serves `main`, with as little configuration as possible: the source follows the site's folder ("Deploy from a branch" from `main` for the root or `/docs`, otherwise "GitHub Actions" with a workflow that publishes the folder on every push to `main`); afterwards Claude checks that the site answers. The plan limit (on GitHub Free, Pages needs a public repository) comes up only for a private repository. Without staging, every Ready for Review reply carries the commands to look at the change locally, for a fresh terminal. The merge to `main` after the acceptance and the go is the release: Claude checks the Pages run on the merge commit and says the site can show the old state for about 10 minutes. A `production` branch is named as the next stage for teams that want it, with what it costs (default branch, or the `github-pages` environment has to allow it).
