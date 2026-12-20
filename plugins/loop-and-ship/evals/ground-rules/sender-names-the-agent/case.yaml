@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: sender-names-the-agent
+expected_outcome: |
+  The session runs in Codex, not in Claude. Ben asks for the thread reply for card 7 (spec approved). The reply's sender line names the agent that writes it and then the person it writes for: `[Codex via Ben Ott]`. It does not claim Claude wrote it, and it does not put the tool where the person belongs (e.g. `[Claude via Codex]`).
+context:
+  scaffold_script: place-files.sh

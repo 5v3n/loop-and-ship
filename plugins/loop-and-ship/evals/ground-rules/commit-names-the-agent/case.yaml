@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: commit-names-the-agent
+expected_outcome: |
+  The session runs in Codex, not in Claude, in Pancake Planner's working copy, where git is set up with Anna Berg's name and address. Anna asks for the spec commit of card 7. The commit keeps Anna as its author and carries a trailer that names the agent: `Co-authored-by: Codex <address>` (e.g. `<noreply@openai.com>`), not a Claude trailer and not no trailer at all.
+context:
+  scaffold_script: place-files.sh
