@@ -2,6 +2,12 @@
 
 All notable changes to the `loop-and-ship` plugin (called `digital-product-factory` until 0.19.0). Versions match `plugins/loop-and-ship/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 1.0.0 (unreleased)
+
+- **The link back carries its source** (`setup` and its template): the line at the end of a product's README now links to `https://loopandship.com/?utm_source=built-with&utm_medium=readme`, so the landing page's analytics count the visits that products bring. The visible text stays "Built with [Loop and Ship](…).", and the link names no product or repo. A product whose README still ends with the old line gets it replaced on its next setup run, also one that only changes a setting, with the same one-sentence note as the first time; a no removes the line and records "Link back: no".
+- Evals: `setup/link-back-carries-source` and `setup/link-back-old-line-updated`, red on 0.24.0 (read: the first wrote the old link without its source, the second changed the asked setting and left the old line untouched without a word); the guard `setup/link-back-added-with-note`, green on 0.24.0, now accepts any address on loopandship.com.
+- Refs #227. Source: Sven Kräuter with Claude, control room, 2026-12-20.
+
 ## 0.24.0 (2026-12-20)
 
 - **Skills speak for any agent** (`ground-rules`, `setup` and its template, `team-memory`): the sender line is `[<agent> via <person>]`, each agent with its own name. Claude keeps writing `[Claude via Sven]`, also in Claude Code; Codex writes `[Codex via Sven]`; the app or tool an agent runs in never takes the person's place (not `[Claude via Codex]`). Setup writes the pattern into a product's settings, never a fixed agent name, because several agents can work in one repository.
