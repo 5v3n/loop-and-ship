@@ -29,7 +29,7 @@
   <nav aria-label="Main">
     <a href="#how">How it works</a>
     <a href="#start">Get started</a>
-    <a href="https://github.com/5v3n/loop-and-ship" data-coming-soon="nav-github">GitHub</a>
+    <a href="https://github.com/5v3n/loop-and-ship" data-repository-link="nav-github">GitHub</a>
   </nav>
   <a class="button primary header-start" href="#start" data-set-up-your-loop="header" hidden>Set up your loop</a>
 </div>
@@ -45,7 +45,7 @@
       <p class="lead">Those hours go to a review, an approval, the go-ahead to release. Loop and Ship brings Claude into your team's chat: you decide in the thread, routine go-aheads follow rules you set, and tests written first guard the quality.</p>
       <div class="actions">
         <a class="button primary" href="#start" data-hero-start data-set-up-your-loop="hero">Set up your loop</a>
-        <a class="link-action" href="https://github.com/5v3n/loop-and-ship" data-coming-soon="hero-repository">View on GitHub</a>
+        <a class="link-action" href="https://github.com/5v3n/loop-and-ship" data-repository-link="hero-repository">View on GitHub</a>
       </div>
       <p class="note">A plugin for Claude. It works in Slack threads and GitHub issues, on claude.ai and in Claude Code.</p>
     </div>
@@ -308,7 +308,7 @@
 <section id="proof" class="band proof">
   <div class="wrap section">
     <h2>This page was built the same way</h2>
-    <p class="intro">Loop and Ship has built itself since December 2026. This page is card 105: refined in its thread, designed and approved there, then tested, built and released like every other card. <a href="https://github.com/5v3n/loop-and-ship/issues/105" data-coming-soon="proof-card">Read card 105 on GitHub</a></p>
+    <p class="intro">Loop and Ship has built itself since December 2026. This page is card 105: refined in its thread, designed and approved there, then tested, built and released like every other card. <a href="https://github.com/5v3n/loop-and-ship/issues/105" data-repository-link="proof-card">Read card 105 on GitHub</a></p>
     <div class="stats four">
       <p><b>14</b> <span>cards for this page alone</span></p>
       <p><b>106</b> <span>cards for Loop and Ship as a whole</span></p>
@@ -365,28 +365,21 @@
       </details>
       <details data-install-way="zip">
         <summary><h3><span data-testid="way-name">Without a marketplace</span><span class="for" data-testid="way-for">When your organization blocks marketplaces and npx</span></h3><span class="toggle" aria-hidden="true"></span></summary>
-        <div class="way-body"><p>Every release carries zips. Download <code>loop-and-ship.zip</code> from the <a href="https://github.com/5v3n/loop-and-ship/releases/latest" data-coming-soon="install-zip">latest release</a>. On claude.ai: Plugins, Add, Upload plugin.</p></div>
+        <div class="way-body"><p>Every release carries zips. Download <code>loop-and-ship.zip</code> from the <a href="https://github.com/5v3n/loop-and-ship/releases/latest" data-repository-link="install-zip">latest release</a>. On claude.ai: Plugins, Add, Upload plugin.</p></div>
       </details>
     </div>
-    <p class="longer">The longer version, with troubleshooting: <a href="https://github.com/5v3n/loop-and-ship/blob/production/docs/install-walkthrough.md" data-coming-soon="install-walkthrough">install walkthrough</a>.</p>
-    <p class="soon">Coming soon: the marketplace opens together with the public repository. <a href="mailto:hello@loopandship.com?subject=Keep%20me%20posted%3A%20Loop%20and%20Ship&amp;body=Hi%20Sven%2C%20please%20let%20me%20know%20when%20Loop%20and%20Ship%20opens%20to%20the%20public." data-keep-posted="install">Keep me posted</a></p>
+    <p class="longer">The longer version, with troubleshooting: <a href="https://github.com/5v3n/loop-and-ship/blob/production/docs/install-walkthrough.md" data-repository-link="install-walkthrough">install walkthrough</a>.</p>
   </div>
 </section>
 </main>
 
 <footer class="wrap foot">
   <span>Built with Loop and Ship. Look drafted with the frontend-design skill, copy checked with Humanizer.</span>
-  <span class="foot-links"><a href="https://github.com/5v3n/loop-and-ship" data-coming-soon="footer-repository">Repository</a><a href="https://github.com/5v3n/loop-and-ship/blob/production/CHANGELOG.md" data-coming-soon="footer-changelog">Changelog</a><a href="legal.html">Legal notice</a><a href="privacy.html">Privacy</a></span>
+  <span class="foot-links"><a href="https://github.com/5v3n/loop-and-ship" data-repository-link="footer-repository">Repository</a><a href="https://github.com/5v3n/loop-and-ship/blob/production/CHANGELOG.md" data-repository-link="footer-changelog">Changelog</a><a href="legal.html">Legal notice</a><a href="privacy.html">Privacy</a></span>
 </footer>
 
-<div class="soon-note" data-testid="coming-soon" role="dialog" aria-modal="false" aria-labelledby="soon-title" hidden>
-  <p class="soon-title" id="soon-title">Coming soon</p>
-  <p>The repository opens to the public soon. Want to know when?</p>
-  <p class="soon-actions"><a class="button primary" href="mailto:hello@loopandship.com?subject=Keep%20me%20posted%3A%20Loop%20and%20Ship&amp;body=Hi%20Sven%2C%20please%20let%20me%20know%20when%20Loop%20and%20Ship%20opens%20to%20the%20public." data-keep-posted="note">Keep me posted</a><button type="button" class="link-action" data-soon-close>Close</button></p>
-</div>
-
 <script src="posthog-1.458.9.js"></script>
-<script src="coming-soon.js"></script>
+<script src="counting.js"></script>
 <script src="sticky-header.js"></script>
 
 </body>

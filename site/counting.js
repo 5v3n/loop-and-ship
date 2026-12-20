@@ -1,9 +1,9 @@
-// Smoke test while the repository is private (card 75): links into the
-// repository open a "Coming soon" note. PostHog EU counts page views, clicks
-// anywhere on the page (autocapture) and how far it is scrolled (sent on leaving
-// the page), without cookies (card 89). posthog-1.458.9.js is posthog-js (MIT),
-// served from here. Clicks on Set up your loop also say where on the page
-// they happened (card 197).
+// What the page counts. PostHog EU counts page views, clicks anywhere on the
+// page (autocapture) and how far it is scrolled (sent on leaving the page),
+// without cookies (card 89). posthog-1.458.9.js is posthog-js (MIT), served from
+// here. Clicks on Set up your loop also say where on the page they happened
+// (card 197), and clicks on a link to the repository say which link it was
+// (card 206; the links open the repository, the script only counts).
 (function () {
   var ph = window.posthog;
   if (ph && ph.init) {
@@ -68,34 +68,11 @@
     if (way && way.getAttribute('data-install-way') === 'zip') track('install_download_click', { way: 'zip' });
   }, true);
 
-  var note = document.querySelector('[data-testid=coming-soon]');
-  var lastLink = null;
-  function open(link) {
-    lastLink = link;
-    note.hidden = false;
-    var first = note.querySelector('a, button');
-    if (first) first.focus();
-  }
-  function close() {
-    note.hidden = true;
-    if (lastLink) lastLink.focus();
-  }
-
+  // Card 206: a click on a link to the repository, under the link's own id.
   document.addEventListener('click', function (e) {
-    var link = e.target.closest('[data-coming-soon]');
-    if (link) {
-      e.preventDefault();
-      track('coming_soon_click', { target: link.getAttribute('data-coming-soon') });
-      open(link);
-      return;
-    }
+    var link = e.target.closest('[data-repository-link]');
+    if (link) track('repository_link_click', { target: link.getAttribute('data-repository-link') });
     var start = e.target.closest('[data-set-up-your-loop]');
     if (start) track('set_up_your_loop_click', whereOnThePage(start.getAttribute('data-set-up-your-loop')));
-    var keep = e.target.closest('[data-keep-posted]');
-    if (keep) track('keep_me_posted_click', { from: keep.getAttribute('data-keep-posted') });
-    if (e.target.closest('[data-soon-close]')) close();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !note.hidden) close();
   });
 })();

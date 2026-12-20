@@ -352,21 +352,8 @@ main section[id], main [id=how] { scroll-margin-top: 80px; }
 .legal address { font-style: normal; font-size: 17px; line-height: 1.6; }
 .legal .updated { margin-top: 16px; font-size: 14px; color: var(--muted); }
 
-/* Policy boxes and the coming-soon note (card 75) */
+/* Policy boxes (card 75) */
 .lane.team.policy { color: var(--ink-soft); }
-.soon { margin: 32px 0 0; color: var(--line); }
-.soon a { font-weight: 700; }
-.soon-note {
-  position: fixed; right: 24px; bottom: 24px; z-index: 10; max-width: 360px;
-  background: var(--white); border: 1px solid var(--ink); border-radius: 4px;
-  padding: 20px 24px;
-}
-.soon-note[hidden] { display: none; }
-.soon-note p { margin: 8px 0 0; color: var(--ink-soft); }
-.soon-title { margin: 0; font-weight: 700; font-stretch: 125%; font-size: 22px; color: var(--ink); }
-.soon-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 16px !important; }
-.soon-actions .button { font: inherit; font-weight: 700; }
-@media (max-width: 600px) { .soon-note { left: 16px; right: 16px; bottom: 16px; max-width: none; } }
 
 /* Style guide page (card 150). Its colours, type and building blocks are the style
    guide of the approved design draft, version 1797432854-b4c5. */
