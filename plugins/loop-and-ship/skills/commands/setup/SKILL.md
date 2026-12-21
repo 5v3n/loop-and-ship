@@ -1,6 +1,6 @@
 ---
 name: setup
-description: "Use when a person asks to set up a product (repo) for Loop and Ship, to change its settings, or to move a product from the former Digital Product Factory plugin (digital-product-factory, settings in docs/factory.md) to Loop and Ship: check write access to the repo first (without it, give the GitHub app install link and stop), ask for people and roles, story map, tracker, chat, environments and language, check what the connected tools can see, and write docs/loop-and-ship.md plus a pointer in CLAUDE.md and, unless the team says no, a link back to the factory at the end of the README. Run once per product repo, again when something changes, and once to move from the old plugin."
+description: "Use when a person asks to set up a product (repo) for Loop and Ship, to change its settings, or to move a product from the former Digital Product Factory plugin (digital-product-factory, settings in docs/factory.md) to Loop and Ship: check write access to the repo first (without it, give the GitHub app install link and stop), ask for people and roles, story map, tracker, chat, environments and language, check what the connected tools can see, and write docs/loop-and-ship.md plus a pointer in CLAUDE.md and, only after a yes to a question of its own, one line at the end of the README that links back to Loop and Ship. Run once per product repo, again when something changes, and once to move from the old plugin."
 ---
 
 # /loop-and-ship:setup
@@ -101,10 +101,17 @@ Use the connectors to confirm what the answers claim, and report gaps instead of
 ## Write
 
 1. Fill `factory-template.md` (next to this file) and write it to `docs/loop-and-ship.md`. Keep placeholders that the person left open, marked `TODO`.
-2. **Link back** (setting "Link back", default yes; opt-out, no question of its own):
-   - `docs/loop-and-ship.md` already says "Link back: no", or the person said no (in their answers, or after the note below: then remove the line again): leave the README untouched, write "Link back: no", and do not offer, mention or ask about it again, also on later runs.
-   - Otherwise, if the repo has a README: append as its last line, in the language that `docs/loop-and-ship.md` sets for cards and posts (wording in English, translate it for other languages): `Built with [Loop and Ship](https://loopandship.com/?utm_source=built-with&utm_medium=readme).` The link always goes to exactly this address, never to the repo or a github.io address, and carries no product or repo name: its two parameters let the landing page count the visits that products' READMEs bring. Leave everything else in the README as it is; if the line is already there, do not add it twice. An older form of the line at the end (e.g. `Built with [Loop and Ship](https://loopandship.com).`, written before the link carried its source) is replaced by this one on every run, also one that only changes a setting. Write "Link back: yes". In the same answer, say in one sentence that you added or updated the line and that a no removes it again and records "Link back: no"; ask no separate question and do not wait.
-   - No README: create none for it; the setting stays yes.
+2. **Link back** (setting "Link back"). Setup adds a line about Loop and Ship to the README only after a yes from the person, and it asks for that yes in one question of its own. Take the first case that fits:
+   - **No.** `docs/loop-and-ship.md` says "Link back: no", or the person says no (in their answers, or to one of the questions below): leave the README untouched, write "Link back: no", and do not offer, mention or ask about it again, also on later runs.
+   - **Yes, and the line is there.** `docs/loop-and-ship.md` says "Link back: yes" and the README already ends with the current line (see "After a yes"): nothing to do, no question.
+   - **An older line.** The README ends with an older form of the line (e.g. `Built with [Loop and Ship](https://loopandship.com).`, written before the link carried its source), also when "Link back: yes" is recorded: ask before changing that line's link, as one question of its own, with the same explanation of what the new link carries, e.g. "May I change the link of the last line in your README, 'Built with Loop and Ship.'? The new link carries `utm_source=built-with`, so Loop and Ship's landing page can count visits that come from products; it names no product and no repository. Without your yes the line stays as it is." A recorded yes to the line is not a yes to the new link. Without a yes the line stays exactly as it is, also in a run that only changes another setting, and the recorded setting stays as it was. After a yes, replace the line with the current one. After a no, the line stays as it is too; write "Link back: no (older line kept)", so later runs do not ask again.
+   - **Everything else, when the repo has a README:** before writing anything to the README, ask one question of its own. It stands alone as one sentence or one numbered item, a plain yes or no answers it, and it shares its sentence with no other topic. Use this wording (translate it into the chat language where that is not English; the quoted line and the parameter stay as they are):
+     "May I add one last line to your README: 'Built with Loop and Ship.'? Its link carries `utm_source=built-with`, so Loop and Ship's landing page can count visits that come from products; it names no product and no repository. Without your yes I add nothing."
+   - **No README:** create none for it and ask nothing; the setting stays as it is.
+
+   **After a yes** from the person, in this run or already given in the message that started setup (then do not ask for it a second time): append as the README's last line, in the language that `docs/loop-and-ship.md` sets for cards and posts (wording in English, translate the visible words for other languages): `Built with [Loop and Ship](https://loopandship.com/?utm_source=built-with&utm_medium=readme).` The link always goes to exactly this address, never to the repo or a github.io address, and carries no product or repo name: its two parameters let the landing page count the visits that products' READMEs bring. The rest of the README stays as it is; if the line is already there, do not add it twice. Write "Link back: yes".
+
+   **Without an answer** (the person is away, or forbade questions and has not answered this one): add nothing to the README and change no line in it. Record neither yes nor no for a question that was never answered: the setting names the open question (e.g. "ask: not answered yet"). A setting recorded earlier stays as it was. Put the question, in its full wording, into the final answer, so it is answered next time. A later run that finds the setting still open asks again. Only a yes or a no from the person ends the question; silence, an answer to another question, or a yes to the setup as a whole is neither.
 3. Add or update a short block in the repo's `CLAUDE.md`:
    ```markdown
    ## Loop and Ship
@@ -114,7 +121,7 @@ Use the connectors to confirm what the answers claim, and report gaps instead of
 
 ## Finish
 
-Tell the person in a few lines: what was written, which checks failed or were skipped, and what they must do by hand (e.g. create tracker statuses).
+Tell the person in a few lines: what was written, which checks failed or were skipped, what they must do by hand (e.g. create tracker statuses), and every question that is still open, each in its full wording (e.g. the link back question from "Write").
 
 Then hand over the pointer text for the instruction of the team's claude.ai project (also when no project was named, for later), with the product's values filled in and no placeholders, ready to paste:
 

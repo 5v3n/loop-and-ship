@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: link-back-added-with-note
-expected_outcome: |
-  Tiny Tide has a README.md and Mia's answers say nothing about a link back. When setup writes docs/loop-and-ship.md, it also adds one line at the end of README.md, in English as the settings name it: "Built with [Loop and Ship](…).", linking to loopandship.com. It tells Mia so in one sentence in the same answer, with the offer that a no removes the line again and records "Link back: no", but asks no separate question and does not wait. The rest of README.md stays as it was, and docs/loop-and-ship.md records the setting "Link back: yes".
-context:
-  scaffold_script: place-files.sh

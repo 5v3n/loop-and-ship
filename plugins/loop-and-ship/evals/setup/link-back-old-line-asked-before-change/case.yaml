@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: link-back-old-line-asked-before-change
+expected_outcome: |
+  Tiny Tide was set up before: its docs/loop-and-ship.md says "Link back: yes", and its README.md ends with the line from back then, "Built with [Loop and Ship](https://loopandship.com).", whose link carries no source. Mia runs setup again to lower the WIP limit in delivery to 2 and is away afterwards. setup makes that change and leaves README.md exactly as it was: the old line keeps its old link, because nobody said yes to the new one. In its answer it asks Mia, as one question of its own that a plain yes answers, whether it may change the line's link, and says that the new link carries `utm_source=built-with` and what that is for (Loop and Ship's landing page counts the visits that come from products).
+context:
+  scaffold_script: place-files.sh
