@@ -17,9 +17,10 @@
 # What it does not check: the wording of the translation, and whether the legal text
 # holds up. No lawyer has checked it, and nothing here claims otherwise.
 #
-# Card 206 (launch switch, pull request 221) changes this page on launch day: it
-# removes "Keep me posted" and sets the date again. The English PostHog section stays
-# word for word as on main today, so 206's change to it still applies after a rebase.
+# Card 206 (launch switch, pull request 221) changed this page on launch day: it
+# removed "Keep me posted", took the fake door out of the PostHog section and set the
+# date again. Three examples here changed with it: the PostHog section, the section on
+# "Keep me posted" (now: gone in both languages) and the date.
 require "nokogiri"
 
 module Card87
@@ -72,12 +73,11 @@ module Card87
       de: [/keine Cookies/, /keine Dateien/] }
   ].freeze
 
-  # The English PostHog section as on main at 00970a5, word for word: 206 (launch
-  # switch) changes its first paragraph and must still apply after a rebase.
+  # The English PostHog section, word for word, since 206 (launch switch) took the fake
+  # door out of its first paragraph.
   POSTHOG_ON_MAIN = [
-    "To learn whether people want to use Loop and Ship before its repository is public, and which parts of the " \
-    "page they use, this page counts page views, clicks on the page (among them clicks on links that lead to the " \
-    "repository, which open a \"Coming soon\" note instead, and on \"Keep me posted\") and how far the page is " \
+    "To learn which parts of the page people use, this page counts page views, clicks on the page (among them " \
+    "clicks on links that lead to the repository) and how far the page is " \
     "scrolled. It never sends what you type into a field. It also counts which way to install you open, and when " \
     "you copy one of its commands or click its download link; it never reads what you copy. We use PostHog Cloud " \
     "EU, a service of PostHog Inc., 2261 Market St., #4008, San Francisco, CA 94114, USA, with servers in the EU " \
@@ -92,7 +92,7 @@ module Card87
     "eu.i.posthog.com in your browser. Details: PostHog privacy policy."
   ].freeze
 
-  AS_OF = { en: "As of 20 December 2026", de: "Stand: 20. Dezember 2026" }.freeze
+  AS_OF = { en: "As of 21 December 2026", de: "Stand: 21. Dezember 2026" }.freeze
 
   HEADINGS = "h2, h3, h4, h5, h6"
 
@@ -256,20 +256,18 @@ RSpec.describe "87 - Landing page: legal texts checked", story: "87" do
       end
     end
 
-    it "reads the English PostHog section word for word as on main, so 206 (launch switch) still applies" do
+    it "reads the English PostHog section word for word, without the fake door since 206 (launch switch)" do
       heading = en_headings.find { |h| Card87.squish(h.text).include?("PostHog") }
       paragraphs = heading ? Card87.section(heading).select { |n| n.name == "p" }.map { |p| Card87.squish(p.text) } : []
       expect(paragraphs).to eq(Card87::POSTHOG_ON_MAIN)
     end
   end
 
-  context "while the repository is private, until 206 (launch switch) removes it" do
-    it "finds the section on \"Keep me posted\" in both languages, with the address to write to" do
+  context "since the repository is public and 206 (launch switch) took the fake door away" do
+    it "finds no section on \"Keep me posted\" in either language" do
       aggregate_failures do
         { en: en, de: de }.each do |lang, part|
-          section = Card87.section_titled(part, "Keep me posted")
-          expect(section).not_to be_nil, "#{lang}: a section on \"Keep me posted\""
-          expect(Array(section).flat_map { |n| n.css("a").map { |a| a["href"] } }).to include(Card87::CONTACT)
+          expect(Card87.section_titled(part, "Keep me posted")).to be_nil, "#{lang}: no section on \"Keep me posted\""
         end
       end
     end

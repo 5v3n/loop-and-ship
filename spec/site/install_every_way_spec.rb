@@ -4,8 +4,8 @@
 # in the same order and words. PostHog learns which way a visitor opens and,
 # where the page can see it, which one they use. Design draft 3 approved by Sven
 # on 2026-12-19 18:43, version 1797701483-1199, artboards "Install3" on the
-# design canvas; the texts come from it. Until 206 (launch switch) is live, the
-# "Coming soon" line stays, below the ways.
+# design canvas; the texts come from it. With 206 (launch switch) the "Coming
+# soon" line below the ways is gone, and the two links open the repository.
 module Card207
   # Constants stay in this module, so they do not leak into other spec files (lesson on 112).
   WAYS = [
@@ -31,8 +31,7 @@ module Card207
     "Claude first checks that it may write to your repository. Then it asks who decides what and where your story map, tracker and team chat live, then writes the answers to docs/loop-and-ship.md.",
     "What you need: a repository Claude may write to, your team chat or the issue comments, a story map and a tracker.",
     "Install it once. Pick the way you work:", # card 212
-    "The longer version, with troubleshooting: install walkthrough.",
-    "Coming soon: the marketplace opens together with the public repository. Keep me posted"
+    "The longer version, with troubleshooting: install walkthrough."
   ].freeze
 
   PRIVACY = "It also counts which way to install you open, and when you copy one of its commands or click its download link; it never reads what you copy."
@@ -82,14 +81,12 @@ RSpec.describe "207 - Install instructions for every way in", story: "207" do
       end
     end
 
-    it "links the zip to the latest release and the walkthrough to its long version, both behind the fake door until 206" do
+    it "links the zip to the latest release and the walkthrough to its long version" do
       aggregate_failures do
         release = find("#start details[data-install-way=zip] a", text: "latest release", visible: :all)
         expect(release[:href]).to eq(Card207::RELEASES)
-        expect(release["data-coming-soon"]).not_to be_nil
         walkthrough = find("#start a", text: "install walkthrough")
         expect(walkthrough[:href]).to eq(Card207::WALKTHROUGH)
-        expect(walkthrough["data-coming-soon"]).not_to be_nil
       end
     end
   end
@@ -181,9 +178,21 @@ RSpec.describe "207 - Install instructions for every way in", story: "207" do
       end
     end
 
+    # Card 206: the download link really leads to github.com now. The example keeps
+    # the browser on the page: it stops the click's navigation before any handler
+    # of the page runs, so the page still counts the click and no spec opens another site.
+    def stay_on_the_page
+      driver.execute_script(<<~JS)
+        window.addEventListener('click', (e) => {
+          if (e.target.closest && e.target.closest('a[href^="https://"]')) e.preventDefault();
+        }, true);
+      JS
+    end
+
     context "when a visitor clicks the download link" do
       it "counts the download link of the zip way" do
         open_and_listen
+        stay_on_the_page
         way("zip").find("summary").click
         way("zip").find("a", text: "latest release").click
         sleep 0.2

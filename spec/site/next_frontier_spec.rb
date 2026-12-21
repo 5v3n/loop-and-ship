@@ -162,11 +162,11 @@ RSpec.describe "193 - Landing page: the next frontier is faster decisions", stor
       within(Card193.section(page, Card193::SECTIONS[6])) do
         aggregate_failures do
           expect(page).to have_link("Read card 105 on GitHub", href: "#{REPO_URL}/issues/105")
-          expect(page).to have_text("14 cards for this page alone")
-          expect(page).to have_text("106 cards for Loop and Ship as a whole")
-          expect(page).to have_text("88 merged pull requests")
-          expect(page).to have_text("38 test cases for the skills")
-          expect(page).to have_text("As of 19 December 2026.")
+          expect(page).to have_text("17 cards for this page alone")
+          expect(page).to have_text("128 cards for Loop and Ship as a whole")
+          expect(page).to have_text("105 merged pull requests")
+          expect(page).to have_text("51 test cases for the skills")
+          expect(page).to have_text("As of 21 December 2026.")
           expect(page).to have_text("Good Vibes to Go, a small app now used in client workshops.")
         end
       end
