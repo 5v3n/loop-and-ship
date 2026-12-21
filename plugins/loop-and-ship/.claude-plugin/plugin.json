@@ -1,8 +1,8 @@
 {
   "name": "loop-and-ship",
   "displayName": "Loop and Ship",
-  "description": "Multiplayer AI for your product team: from story map card to live, test-first, with the team in the loop where it already talks. Stack skills for Rails on Render and static sites on GitHub Pages.",
-  "version": "1.1.0",
+  "description": "A multiplayer process harness for AI-powered product development: from story map card to live, test-first, with the team in the loop where it already talks. Every lesson becomes a new card, so each round improves the product and the way you build it.",
+  "version": "1.1.1",
   "author": {
     "name": "Sven Kräuter",
     "url": "https://github.com/5v3n"

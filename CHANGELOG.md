@@ -2,6 +2,11 @@
 
 All notable changes to the `loop-and-ship` plugin (called `digital-product-factory` until 0.19.0). Versions match `plugins/loop-and-ship/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 1.1.1 (2026-12-21)
+
+- **New description** in `plugin.json`, in the plugin entry and in the marketplace's own description of `marketplace.json`: Loop and Ship is "a multiplayer process harness for AI-powered product development", in the words of the landing page's hero (247). The plugin's description reads: "A multiplayer process harness for AI-powered product development: from story map card to live, test-first, with the team in the loop where it already talks. Every lesson becomes a new card, so each round improves the product and the way you build it." It no longer names the stack skills for Rails on Render and static sites on GitHub Pages, because the plugin does not depend on a stack; `rails`, `render`, `rspec` and `github-pages` stay in the keywords. No skill changed apart from the version line in `ground-rules`.
+- Refs #252. Source: Sven Kräuter with Claude, control room, 2026-12-21.
+
 ## 1.1.0 (2026-12-21)
 
 - **Setup asks before it adds the link back** (`setup` and its template): the line "Built with Loop and Ship." lands in a product's README only after a yes. Setup asks one question of its own and says what the line's link carries: `utm_source=built-with`, so the landing page can count visits that come from products; the link names no product and no repository. Without an answer it adds nothing, records neither yes nor no, and repeats the question in its final answer. A yes or a no is written to `docs/loop-and-ship.md`, and with either value setup does not ask again. The template's row "Link back" offers ask, yes and no; "yes (default)" is gone. Before, setup wrote the line by default and said so afterwards.
