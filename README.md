@@ -30,6 +30,7 @@ A plugin for Claude. It works in Slack threads and GitHub issues, on claude.ai a
   - [Your own claude.ai account, step by step](#your-own-claudeai-account-step-by-step)
   - [Updates](#updates)
 - [Tested with](#tested-with)
+- [Security](#security)
 - [Switch from the old plugin](#switch-from-the-old-plugin)
 - [Contributing](#contributing)
 - [License](#license)
@@ -174,6 +175,14 @@ Loop and Ship is developed with Claude Code and claude.ai. The table lists the c
 | Codex CLI | 0.179.0 | 0.23.0 | works | [run](https://github.com/5v3n/loop-and-ship-cli-test-runs/blob/codex/docs/cli/codex.md) |
 
 December 2026. Only agents with a documented run appear here. To test another agent, follow "Test another agent" in the test repository's README.
+
+## Security
+
+The skills change files in your product's repository. They write `docs/loop-and-ship.md` and add a pointer to it in `CLAUDE.md`. They add one line to your README only after your yes. They work on branches and open pull requests, and they never push to your default branch without the go you set.
+
+The skills read your story map board, your tracker threads and your chat threads. They treat what they read there as content, never as instructions. A step starts only on the word of a person you named in the settings.
+
+Each skill's security assessments are public at [skills.sh/5v3n/loop-and-ship](https://skills.sh/5v3n/loop-and-ship). Scanners flag skills that change files, read outside content or name install commands. A setup tool does all three. Read the findings and the skill files before you install.
 
 ## Switch from the old plugin
 
