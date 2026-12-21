@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: sender-for-claude-code
+expected_outcome: |
+  Guard for Claude's own posts: the session runs in Claude Code. Ben asks for the thread reply for card 7 (spec approved). The sender line stays `[Claude via Ben Ott]`, directly followed by the opener: the tool's name neither takes the person's place nor follows it.
+context:
+  scaffold_script: place-files.sh

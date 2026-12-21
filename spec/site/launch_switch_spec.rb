@@ -51,9 +51,18 @@ module Card206
   PRIVACY_COUNTS = "To learn which parts of the page people use, this page counts page views, clicks on the page " \
                    "(among them clicks on links that lead to the repository) and how far the page is scrolled. " \
                    "It never sends what you type into a field."
-  PRIVACY_SECTIONS = ["Who is responsible", "What this page does", "Hosting: GitHub Pages",
-                      "Usage statistics: PostHog", "Links to other sites", "Your rights"].freeze
-  FAKE_DOOR_WORDS = /Coming soon|Keep me posted|before its repository is public|when the repository opens/
+  # The same in the German text, which is binding since 87 (legal texts checked).
+  PRIVACY_COUNTS_DE = "Um zu erfahren, welche Teile der Seite Menschen nutzen, zählt diese Seite Seitenaufrufe, " \
+                      "Klicks auf der Seite (darunter Klicks auf Links, die zum Repository führen) und wie weit " \
+                      "die Seite gescrollt wird. Sie sendet nie, was Sie in ein Feld eingeben."
+  # The sections of the notice since 87: the English translation, then the German text.
+  PRIVACY_SECTIONS = ["1. Privacy at a glance", "2. Hosting", "3. General notes and mandatory information",
+                      "4. Data collection on this website", "5. Analysis tools",
+                      "Datenschutzerklärung",
+                      "1. Datenschutz auf einen Blick", "2. Hosting", "3. Allgemeine Hinweise und Pflichtinformationen",
+                      "4. Datenerfassung auf dieser Website", "5. Analyse-Tools"].freeze
+  FAKE_DOOR_WORDS = Regexp.union("Coming soon", "Keep me posted", "before its repository is public",
+                                 "when the repository opens", "bevor sein Repository öffentlich")
 
   # What the browser examples share: the page with its events recorded, and the
   # browser kept on the page when a link leads away.
@@ -186,15 +195,18 @@ RSpec.describe "206 - Launch switch: links lead to the repo, the fake door goes"
 
     context "when someone reads what the page counts" do
       it "reads page views, clicks, among them clicks on links to the repository, and how far the page is scrolled" do
-        counts = all("main p").map { |p| Card206.squish(p.text) }.find { |p| p.start_with?("To learn") }
-        expect(counts.to_s).to start_with(Card206::PRIVACY_COUNTS)
+        paragraphs = all("main p").map { |p| Card206.squish(p.text) }
+        aggregate_failures do
+          expect(paragraphs.find { |p| p.start_with?("To learn") }.to_s).to start_with(Card206::PRIVACY_COUNTS)
+          expect(paragraphs.find { |p| p.start_with?("Um zu erfahren") }.to_s).to start_with(Card206::PRIVACY_COUNTS_DE)
+        end
       end
     end
 
     context "when someone looks for the \"Coming soon\" note and \"Keep me posted\"" do
       it "finds neither a section nor a sentence on them" do
         aggregate_failures do
-          expect(all("main h2").map { |h| Card206.squish(h.text) }).to eq(Card206::PRIVACY_SECTIONS)
+          expect(all("main h2").map { |h| Card206.squish(h.text.delete("\u00AD")) }).to eq(Card206::PRIVACY_SECTIONS)
           expect(Card206.squish(find("main").text).scan(Card206::FAKE_DOOR_WORDS).uniq).to eq([])
         end
       end

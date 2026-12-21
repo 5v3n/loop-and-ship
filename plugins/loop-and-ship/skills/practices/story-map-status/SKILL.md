@@ -116,7 +116,7 @@ Flow efficiency = time in active statuses ÷ total time ("touch time ÷ time in 
 - GitHub's own issue statuses (Backlog, Todo, In progress, In review, Done, Not planned, Duplicate; public preview since 2026-11-23) are a team's statuses like any other: list them with `GET /repos/{owner}/{repo}/planning-statuses`, set one with `PATCH /repos/{owner}/{repo}/issues/{n}` and `status=<name>`, both with the header `X-GitHub-Api-Version: 2026-03-10`. No labels needed.
 - Done and Not planned close the issue: send `state=closed` with `state_reason` completed or not_planned in the same call; GitHub then sets the status itself. New issues start in Backlog.
 - GitHub sets a status by itself in a few cases (e.g. assigning someone while a linked pull request is ready for review moves the issue to In review); read the status before every change.
-- GitHub Projects' status field needs GraphQL, which Claude sessions may not use; the issue status above works with REST.
+- GitHub Projects' status field needs GraphQL, which agent sessions may not use; the issue status above works with REST.
 - Statuses as labels (`status: <name>`) only for a team that wants the detailed model on GitHub: then the labels lead and the issue status mirrors them coarsely, as the team's `docs/loop-and-ship.md` says.
 
 ## Never

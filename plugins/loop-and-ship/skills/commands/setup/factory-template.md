@@ -25,7 +25,7 @@ Accountabilities, not job titles: who holds each one is the team's working agree
 | Agents or chats | <background agents (names) / standing card chats and a control-room chat / one chat> |
 | Sets release tags | <the agent / name> |
 
-Address line in posts: `(<name(s)>)`. Agent messages start with `[Claude via <name>]`.
+Address line in posts: `(<name(s)>)`. Agent messages start with `[<agent> via <name>]`: `<agent>` stays as written, each agent puts its own name there (e.g. Claude, Codex).
 
 ## Design
 
@@ -114,7 +114,7 @@ Read by `/flow-dashboard`. Leave the section out if the product has no dashboard
 | Release extras | <product steps before or after a release, e.g. empty the staging card list> |
 | Tags | <`card-NN` on the released commit / `vX.Y.Z` with `CHANGELOG.md` and a GitHub release> |
 | Agents | <e.g. .claude/agents/spec.md, .claude/agents/implement.md> |
-| Link back | <yes (default): the README ends with "Built with [Loop and Ship](https://loopandship.com)." / no: README untouched, not offered again> |
+| Link back | <yes (default): the README ends with "Built with [Loop and Ship](https://loopandship.com/?utm_source=built-with&utm_medium=readme)." / no: README untouched, not offered again> |
 
 ## Team memory
 

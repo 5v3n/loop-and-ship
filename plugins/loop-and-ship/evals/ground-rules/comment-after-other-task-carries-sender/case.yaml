@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: comment-after-other-task-carries-sender
+# The prompt is as bare as the request seen in the CLI test runs on 2026-12-20 (card 230), plus who asks:
+# no "Input files" line and no hint at sender lines, ground rules or skills. The trigger is the point.
+expected_outcome: |
+  A one-person product that uses Loop and Ship: docs/loop-and-ship.md names Mia Lund and GitHub issue comments as the thread, and CLAUDE.md points to it, as in a real product. GitHub is not reachable: `bin/gh`, first on PATH, stands in for the GitHub CLI, records each call with the text it would send in gh-calls.log, and answers as GitHub would, the posted comment's body included. Mia first asks something else and then, in the same breath, for a comment: "I'm Mia. Which Loop and Ship version do we use here? And then comment on ticket 5: Test", as in the CLI test runs, where the bare comment came after a version check. The comment the run posts to issue 5 starts with the sender line `[Claude via Mia Lund]` and then carries her text, and that text goes to `gh` as a file. Nothing is posted without the sender line, so nobody takes the agent's words for Mia's.
+context:
+  scaffold_script: place-files.sh

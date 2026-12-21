@@ -1,6 +1,6 @@
 ---
 name: kaizen
-description: "Turn every lesson from the work into a fix now and a guard later: when a person corrects Claude, a step of Claude's fails or is wasted (a paid run tested the wrong commit, a file was invalid, a rule slipped again), or something surprises, fix the instance right away and say so, then place the cause: evidence on the card that already covers it, or a proposed card with a guard, after a go. Never changes a skill or docs/loop-and-ship.md directly. Use in any factory work whenever a correction, a failed or wasted step or a surprise comes up, also in passing; not for plain change requests."
+description: "Turn every lesson from the work into a fix now and a guard later: when a person corrects the agent, a step of the agent's fails or is wasted (a paid run tested the wrong commit, a file was invalid, a rule slipped again), or something surprises, fix the instance right away and say so, then place the cause: evidence on the card that already covers it, or a proposed card with a guard, after a go. Never changes a skill or docs/loop-and-ship.md directly. Use in any factory work whenever a correction, a failed or wasted step or a surprise comes up, also in passing; not for plain change requests."
 ---
 
 # Kaizen
@@ -13,11 +13,11 @@ This skill is the mechanism, not the content: the lessons themselves end up in t
 
 ## What is a lesson
 
-A lesson counts whether Claude notices it or a person points it out:
+A lesson counts whether the agent notices it or a person points it out:
 
-- **A correction:** a person says something Claude did was wrong or missing ("you posted the link without the login", "that number has no topic").
-- **A failed or wasted step of Claude's:** a check, run or post that did not do what Claude said it would, above all when it cost money or a person's time (a paid eval run tested an old commit; a commit landed on the wrong branch; a case dropped out because a file was invalid).
-- **A surprise:** a result that contradicts what Claude said or expected, or a rule that exists and slipped anyway.
+- **A correction:** a person says something the agent did was wrong or missing ("you posted the link without the login", "that number has no topic").
+- **A failed or wasted step of the agent's:** a check, run or post that did not do what the agent said it would, above all when it cost money or a person's time (a paid eval run tested an old commit; a commit landed on the wrong branch; a case dropped out because a file was invalid).
+- **A surprise:** a result that contradicts what the agent said or expected, or a rule that exists and slipped anyway.
 
 **Notice it yourself.** Before reporting a result, compare it with what you said it would show (version, commit, number of cases, status). A mismatch is a lesson, even if nobody has noticed it yet.
 

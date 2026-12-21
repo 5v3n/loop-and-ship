@@ -51,7 +51,7 @@ Read them by name at the start of a chat when the topic suggests it, and say whi
 
 Resolved questions are set to "resolved" with the answer, then archived at the next sync.
 
-**Origin:** a point a person raised carries their name; a point Claude raised carries "Claude via <name>". If it is unclear who you are talking to, ask.
+**Origin:** a point a person raised carries their name; a point an agent raised carries "<agent> via <name>" with its own name (e.g. "Claude via Mia", "Codex via Mia", with the real person of the product). If it is unclear who you are talking to, ask.
 
 **No scratch files:** write into the three files, not into notes like `state-of-today.md`; those stay behind and the next chat reads an outdated state.
 
