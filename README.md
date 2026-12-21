@@ -29,6 +29,7 @@ A plugin for Claude. It works in Slack threads and GitHub issues, on claude.ai a
 - [Install](#install)
   - [Your own claude.ai account, step by step](#your-own-claudeai-account-step-by-step)
   - [Updates](#updates)
+- [Tested with](#tested-with)
 - [Switch from the old plugin](#switch-from-the-old-plugin)
 - [Contributing](#contributing)
 - [License](#license)
@@ -162,6 +163,17 @@ A release reaches you differently depending on how you installed Loop and Ship (
 Check the version in a new chat: "Load ground-rules and tell me which version of Loop and Ship is installed."
 
 Plugins take effect in a new chat. Skills are called with the plugin prefix, e.g. `loop-and-ship:rails-render-hosting`; skills installed with the skills CLI are called by their plain name, e.g. `rails-render-hosting`.
+
+## Tested with
+
+Loop and Ship is developed with Claude Code and claude.ai. The table lists the coding agents it was installed and run with, each documented in the public [test repository](https://github.com/5v3n/loop-and-ship-cli-test-runs).
+
+| Agent | Version | Loop and Ship | Result | Run |
+|---|---|---|---|---|
+| Claude Code | 2.1.331 | 0.23.0 | works | [run](https://github.com/5v3n/loop-and-ship-cli-test-runs/blob/claude-code/docs/cli/claude-code.md) |
+| Codex CLI | 0.179.0 | 0.23.0 | works | [run](https://github.com/5v3n/loop-and-ship-cli-test-runs/blob/codex/docs/cli/codex.md) |
+
+December 2026. Only agents with a documented run appear here. To test another agent, follow "Test another agent" in the test repository's README.
 
 ## Switch from the old plugin
 
