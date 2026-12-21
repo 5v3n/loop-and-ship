@@ -1,13 +1,17 @@
 # Loop and Ship
-**Multiplayer AI for your product team.**
+**A multiplayer process harness for AI-powered product development.**
 
 ![Build, measure, learn, drawn as the Loop and Ship mark: Spec, Build and Staging on the build side, Live and Refine on the measure and learn side](docs/loop.svg)
 
 *Build, measure, learn: every card runs the loop, and every lesson becomes a new card.*
 
-**Claude builds a card in minutes. Loop and Ship cuts the hours it waits for your team.**
+**Build at AI speed. Stay in control without the long waits.**
 
-Those hours go to a review, an approval, the go-ahead to release. Loop and Ship brings Claude into your team's chat: you decide in the thread, routine go-aheads follow rules you set, and tests written first guard the quality.
+Loop and Ship gives your team and Claude one way of working, from the idea in your chat to the release. You decide what gets built and what goes live, and routine go-aheads follow rules you set. The median card goes live 52 minutes after the go-ahead.
+
+![A timeline of 24 hours from the go-ahead. Half of the cards are live after 52 minutes, 85 percent after 3.1 hours, 97 percent within the day. One day is the mark of the top group in DORA's 2024 report. Measured on 66 cards of two products.](docs/delivery-time.svg)
+
+An agent harness gives AI the tools, rules and feedback loops it needs to work reliably. Loop and Ship applies the same principle to your whole product development process.
 
 What if Heinemeier Hansson, Matt Pocock and Jeff Gothelf had a brainchild? Meet Loop and Ship.
 

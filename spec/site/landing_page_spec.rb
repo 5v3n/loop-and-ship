@@ -4,11 +4,11 @@ RSpec.describe "69 - Landing page on GitHub Pages", story: "69" do
   context "when someone opens the page" do
     it "says what the factory is on the first screen, with the way to start and to the repository" do
       within("[data-testid=hero]") do
-        # card 193 (design draft 3): the new headline; the old one is the line above it
-        expect(page).to have_css("h1", exact_text: "Claude builds a card in minutes. Loop and Ship cuts the hours it waits for your team.")
+        # card 247 (design version 1797870004-d528): hero variant B
+        expect(page).to have_css("h1", exact_text: "Build at AI speed. Stay in control without the long waits.")
         expect(page).to have_text(
-          "Loop and Ship brings Claude into your team's chat: you decide in the thread, " \
-          "routine go-aheads follow rules you set, and tests written first guard the quality." # card 193
+          "Loop and Ship gives your team and Claude one way of working, from the idea in your chat to the release. " \
+          "You decide what gets built and what goes live, and routine go-aheads follow rules you set." # card 247
         )
         expect(page).to have_link("Set up your loop", href: "#start") # card 152
         expect(page).to have_link("View on GitHub", href: REPO_URL) # card 152
@@ -36,7 +36,8 @@ RSpec.describe "69 - Landing page on GitHub Pages", story: "69" do
 
   context "when someone asks who decides" do
     it "says that whose go counts is a setting" do
-      expect(page).to have_css("h3", exact_text: "You set whose go-ahead counts") # card 152; under lever 1 since card 193
+      # card 152; under lever 1 since card 193; a sentence of lever 1 since card 247
+      expect(page).to have_text("You set whose go-ahead counts for the rest: one person, several people or the whole team.")
       expect(page).to have_text("docs/loop-and-ship.md")
     end
   end

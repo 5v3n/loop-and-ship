@@ -23,7 +23,7 @@ RSpec.describe "README matches the landing page", story: "234" do
     lead = landing_text_234(%r{<p class="lead">(.*?)</p>}m)
 
     aggregate_failures do
-      expect(hero).to start_with("Claude builds a card in minutes.")
+      expect(hero).to start_with("Build at AI speed.") # card 247: the hero of design version 1797870004-d528
       expect(top).to include(hero)
       expect(top).to include(lead)
     end

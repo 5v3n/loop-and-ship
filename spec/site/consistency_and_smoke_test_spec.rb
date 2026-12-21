@@ -52,7 +52,7 @@ RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, 
     it "gives the standing go for the next spec as an example, with its limit" do
       # card 193 (design draft 3): lever 1 names the routine go-aheads, each with a limit
       expect(page).to have_text("Some decisions repeat: start the next card")
-      expect(page).to have_text("Each one has a limit")
+      expect(page).to have_text("Routine go-aheads become rules, each with a limit") # card 247: the limit is in the heading
     end
   end
 

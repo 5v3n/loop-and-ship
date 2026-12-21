@@ -4,10 +4,15 @@
 // here. Clicks on Set up your loop also say where on the page they happened
 // (card 197), and clicks on a link to the repository say which link it was
 // (card 206; the links open the repository, the script only counts).
+// Card 247: every event says which hero the visitor saw (data-hero-variant on
+// the hero), so a later test of two heroes needs nothing new here.
 (function () {
   var ph = window.posthog;
+  var hero = document.querySelector('[data-hero-variant]');
+  var heroVariant = hero ? hero.getAttribute('data-hero-variant') : null;
   if (ph && ph.init) {
     ph.init('phc_wm3Vc7WmUS2UwRA76K9SCKr8wtxbY4xP6qsEioYJo8hN', {
+      loaded: function (posthog) { if (heroVariant) posthog.register({ hero_variant: heroVariant }); },
       api_host: 'https://eu.i.posthog.com',
       cookieless_mode: 'always',
       autocapture: true,

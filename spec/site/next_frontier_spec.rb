@@ -3,29 +3,36 @@
 # with quality built in. The texts and the order are those of the approved design
 # draft 3, version 1797687932-572d (Sven, 2026-12-19 14:45):
 # https://claude.ai/artifact/3sDkU6A8m7ppRmuHvqBwW6#artboard-Frontier3-desktop
+#
+# Card 247 (landing page and README: positioning and hero; design version
+# 1797870004-d528, Sven, 2026-12-21 17:12) changed the hero, the order and the three
+# levers, and took the waiting section, its numbers of 33 cards and the story tiles
+# off the page. The examples here that read them changed with it and say so; the
+# examples on the numbers and on the pull order stickers left. The new texts are
+# checked in spec/site/positioning_and_hero_spec.rb.
 module Card193
   PLAYBOOK = "https://claude.com/resources/articles/the-ai-native-sdlc-playbook"
   FOLLOW_UP = "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start"
-  HEADLINE = "Claude builds a card in minutes. Loop and Ship cuts the hours it waits for your team."
+  HEADLINE = "Build at AI speed. Stay in control without the long waits." # card 247
 
-  # The page's sections, top to bottom, after the hero.
+  # The page's sections, top to bottom, after the hero (order 7 of card 247's design).
   SECTIONS = [
     "Building is no longer the slow part",
-    "With Loop and Ship, the median card goes live 49 minutes after the go-ahead. What's left is mostly waiting for a person.", # card 212
-    "Routine go-aheads become rules, each with a limit",
-    "Review the acceptance test, not the diff",
-    "Speed works best when applied in the right direction",
+    "These meetings could have been a group chat",
+    "One card, one lap of the loop",
+    "Every iteration improves your product. And the way you build it.",
+    "Three ways your decisions get faster",
     "See what your cards wait for",
     "This page was built the same way",
     "Works with Anthropic's AI-native SDLC playbook, and takes on the bottleneck it describes",
     "Set up your loop. And ship."
   ].freeze
 
-  # Each lever: its heading and the before and after its tile shows.
+  # The headings of the three levers, side by side in one section since card 247.
   LEVERS = [
-    ["Routine go-aheads become rules, each with a limit", "22:21 → 22:24"],
-    ["Review the acceptance test, not the diff", "9 → 4"],
-    ["Speed works best when applied in the right direction", "7 drafts, 0 lines of code"] # card 212: no card numbers
+    "Routine go-aheads become rules, each with a limit",
+    "Review the acceptance test, not the diff",
+    "Speed works best when applied in the right direction"
   ].freeze
 
   # "Spec" stays only where it is a name: the step (also as a box in the loop's
@@ -48,13 +55,13 @@ RSpec.describe "193 - Landing page: the next frontier is faster decisions", stor
   before { visit "/" }
 
   context "when a visitor opens the page" do
-    it "reads the new headline under the line Multiplayer AI for your product team, next to the loop" do
+    # card 247: the headline, the line above it and the lead of hero variant B
+    it "reads the new headline under the line that says what Loop and Ship is, next to the loop" do
       within("[data-testid=hero]") do
         aggregate_failures do
           expect(page).to have_css("h1", exact_text: Card193::HEADLINE)
-          expect(page).to have_css("[data-testid=eyebrow]", exact_text: "Multiplayer AI for your product team")
-          expect(page).to have_text("Those hours go to a review, an approval, the go-ahead to release.")
-          expect(page).to have_text("tests written first guard the quality")
+          expect(page).to have_css("[data-testid=eyebrow]", exact_text: "A multiplayer process harness for AI-powered product development")
+          expect(page).to have_text("You decide what gets built and what goes live, and routine go-aheads follow rules you set.")
           expect(page).to have_link("Set up your loop", href: "#start")
           expect(page).to have_link("View on GitHub", href: REPO_URL)
           expect(page).to have_css("figure[data-testid=loop]")
@@ -62,7 +69,8 @@ RSpec.describe "193 - Landing page: the next frontier is faster decisions", stor
       end
     end
 
-    it "finds the story in this order: why, the numbers, three levers, the dashboard, the proof, the playbook, the install" do
+    # card 247: order 7 of its design
+    it "finds the story in this order: why, the chat, one card's round, the two loops, three levers, the dashboard, the proof, the playbook, the install" do
       expect(Card193.headings(page)).to eq(Card193::SECTIONS)
     end
   end
@@ -80,19 +88,7 @@ RSpec.describe "193 - Landing page: the next frontier is faster decisions", stor
     end
   end
 
-  context "when a visitor reads where the time goes" do
-    it "finds the median and the share of waiting, with what they were measured on and DORA for scale" do
-      within(Card193.section(page, Card193::SECTIONS[1])) do
-        aggregate_failures do
-          expect(page).to have_text("49 min")
-          expect(page).to have_text("86 %") # card 212: the review of the spec counts as waiting too
-          expect(page).to have_text("33 cards of Loop and Ship itself, 12 to 18 December 2026") # card 212
-          expect(page).to have_text("The project runs after work and between meetings")
-          expect(page).to have_text("DORA")
-        end
-      end
-    end
-
+  context "when a visitor reads how the team decides" do # card 247: the chat has a section of its own
     it "then sees one card in its thread, where the team decides three times the same afternoon" do # card 212
       within(Card193.section(page, Card193::SECTIONS[1])) do
         times = all("[data-testid=example-thread] time").map(&:text)
@@ -104,55 +100,41 @@ RSpec.describe "193 - Landing page: the next frontier is faster decisions", stor
       end
     end
 
-    it "and after the thread, how a card moves from thread to live in five steps" do
-      within(Card193.section(page, Card193::SECTIONS[1])) do
-        aggregate_failures do
-          expect(all("#how [data-testid=step-name]").map(&:text)).to eq(["1 Refine", "2 Spec", "3 Build", "4 Staging", "5 Live"])
-          expect(page).to have_xpath("//*[@data-testid='example-thread']/following::*[@id='how']"),
-                          "the five steps do not come after the example thread"
-          expect(page).to have_text("Loop and Ship shortens the waits between them in three ways.")
-        end
+    it "and after the thread, how a card moves in five steps" do # card 247: the steps are one card's round, in the next section
+      aggregate_failures do
+        expect(all("#how [data-testid=step-name]").map(&:text)).to eq(["1 Refine", "2 Spec", "3 Build", "4 Staging", "5 Live"])
+        expect(page).to have_xpath("//*[@data-testid='example-thread']/following::*[@id='how']"),
+                        "the five steps do not come after the example thread"
+        expect(page).to have_text("Loop and Ship shortens the waits between them in three ways.")
       end
     end
   end
 
   context "when a visitor reads the three levers" do
-    Card193::LEVERS.each_with_index do |(heading, before_after), i|
-      it "finds lever #{i + 1}, \"#{heading}\", with a tile that shows before and after: #{before_after}" do
-        within(Card193.section(page, heading)) do
+    # card 247: the three stand in one section under "Faster decisions", each counted "n of 3"; their tiles are gone
+    Card193::LEVERS.each_with_index do |heading, i|
+      it "finds lever #{i + 1}, \"#{heading}\", counted #{i + 1} of 3 under Faster decisions" do
+        within(Card193.section(page, Card193::SECTIONS[4])) do
           aggregate_failures do
-            expect(page).to have_css("[data-testid=eyebrow]", exact_text: "Faster decisions · #{i + 1} of 3")
-            expect(page).to have_css("[data-testid=tile]", text: before_after)
+            expect(page).to have_css("[data-testid=eyebrow]", exact_text: "Faster decisions")
+            expect(page).to have_css("#lever-#{i + 1} h3", exact_text: heading)
+            expect(page).to have_css("#lever-#{i + 1}", text: "#{i + 1} of 3")
           end
         end
       end
     end
 
-    it "finds whose go-ahead counts under lever 1" do
-      within(Card193.section(page, Card193::LEVERS[0][0])) do
-        aggregate_failures do
-          expect(page).to have_css("h3", exact_text: "You set whose go-ahead counts")
-          expect(page).to have_text("You decide who approves acceptance tests and who gives the go-ahead to release.")
-          expect(page).to have_text("docs/loop-and-ship.md")
-        end
-      end
-    end
-
-    it "finds the pull order stickers as the second proof of lever 3" do
-      within(Card193.section(page, Card193::LEVERS[2][0])) do
-        expect(page).to have_css("[data-testid=tile]", text: "01, 02, 03")
+    it "finds whose go-ahead counts under lever 1" do # card 247: one sentence
+      within("#lever-1") do
+        expect(page).to have_text("You set whose go-ahead counts for the rest: one person, several people or the whole team.")
       end
     end
   end
 
   context "when a visitor reads what cards wait for" do
-    it "finds the flow dashboard, how to ask for it, and the two lessons that became rules" do
+    it "finds the flow dashboard and how to ask for it" do # card 247: the two tiles are gone
       within(Card193.section(page, Card193::SECTIONS[5])) do
-        aggregate_failures do
-          expect(page).to have_text('"Show me the flow dashboard."')
-          expect(page).to have_css("[data-testid=tile]", text: "2 of 3 places")
-          expect(page).to have_css("[data-testid=tile]", text: "8 times in a day")
-        end
+        expect(page).to have_text('"Show me the flow dashboard."')
       end
     end
   end
@@ -222,12 +204,14 @@ RSpec.describe "193 - Landing page: the next frontier is faster decisions", stor
       expect(page.find("main").text).not_to match(/\bendorse|\bofficial\b|\bpartner(ed|ship)? with Anthropic/i)
     end
 
-    it "claims faster only next to a before and after" do
-      faster = all("main section").select { |s| s.text.match?(/\bfaster\b/i) }
-      # Card 212: lever 3 proves itself with a count instead of an arrow, "7 drafts, 0 lines of
-      # code" (card numbers mean nothing to visitors); it is the one named exception.
-      proof = ->(s) { ["→", "7 drafts, 0 lines of code"].any? { |text| s.has_css?("[data-testid=tile]", text: text) } }
-      expect(faster.reject(&proof).map { |s| s.first("h2")&.text }).to eq([])
+    # Card 247: the tiles with their before and after are gone. The page that says "faster"
+    # shows what was measured instead: the chart of our cards and the story below the chat.
+    it "claims faster only on a page that shows what was measured: the chart of our cards and a before and after" do
+      aggregate_failures do
+        expect(page.find("main").text).to match(/\bfaster\b/i)
+        expect(page).to have_css("[data-testid=measured-cards]", text: "85 % of the cards are live within 3.1 hours")
+        expect(page).to have_css("[data-testid=measured-story]", text: "from 9 to 4 cards")
+      end
     end
   end
 

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 984 396" width="984" height="396" role="img" aria-labelledby="t d" font-family="Archivo, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">With Loop and Ship, 85 % of the cards are live within 3.1 hours of the go-ahead, and 97 % within a day</title>
+<desc id="d">A timeline of 24 hours from the go-ahead. Half of the cards are live after 52 minutes, 85 percent after 3.1 hours, 97 percent within the day. One day is the mark of the top group in DORA's 2024 report. Measured on 66 cards of two products.</desc>
+<rect x="0.5" y="0.5" width="983" height="395" rx="6" fill="#FFFFFF" stroke="#DCE0EC"/>
+<line x1="32" y1="32" x2="952" y2="32" stroke="#141B34" stroke-width="1"/>
+<text x="32" y="60" font-size="13" font-weight="700" letter-spacing="1" fill="#545D7A">MEASURED: 66 CARDS OF TWO PRODUCTS</text>
+<text x="32" y="96" font-size="24" font-weight="700" fill="#141B34">With Loop and Ship, <tspan fill="#0A7F45">85 % of the cards are live within 3.1 hours</tspan></text>
+<text x="32" y="126" font-size="24" font-weight="700" fill="#141B34">of the go-ahead, and 97 % within a day</text>
+<text x="32" y="160" font-size="15" fill="#2A3250">For scale: DORA, the yearly industry report on software delivery, puts its top group at under a day</text>
+<text x="32" y="182" font-size="15" fill="#2A3250">from commit to production. Our clock starts earlier, at the go-ahead.</text>
+<line x1="150.7" y1="206" x2="150.7" y2="228" stroke="#0A7F45" stroke-width="2"/>
+<text x="158" y="222" font-size="14" font-weight="700" fill="#0A7F45">85 % live: 3.1 hours</text>
+<text x="944" y="222" font-size="14" fill="#2A3250" text-anchor="end">97 % live</text>
+<rect x="32" y="239" width="920" height="4" fill="#D3D8E4"/>
+<rect x="32" y="237" width="118.7" height="8" fill="#0A7F45"/>
+<rect x="950" y="230" width="2" height="22" fill="#8A91A8"/>
+<circle cx="65.1" cy="241" r="8" fill="#141B34" stroke="#FFFFFF" stroke-width="2"/>
+<circle cx="150.7" cy="241" r="8" fill="#0A7F45" stroke="#FFFFFF" stroke-width="2"/>
+<line x1="65.1" y1="254" x2="65.1" y2="276" stroke="#141B34" stroke-width="2"/>
+<text x="72" y="271" font-size="14" font-weight="600" fill="#2A3250">50 % live: 52 minutes</text>
+<text x="944" y="271" font-size="14" fill="#2A3250" text-anchor="end">One day: the mark of DORA's top group</text>
+<g font-size="13" fill="#545D7A"><text x="32" y="300">Go-ahead</text><text x="262" y="300" text-anchor="middle">6 h</text><text x="492" y="300" text-anchor="middle">12 h</text><text x="722" y="300" text-anchor="middle">18 h</text><text x="952" y="300" text-anchor="end">24 h</text></g>
+<line x1="32" y1="322" x2="952" y2="322" stroke="#DCE0EC" stroke-width="1"/>
+<g font-size="13" font-style="italic" fill="#545D7A"><text x="32" y="346">Source: the tracker's status history of 66 cards, 33 each from Loop and Ship itself and a second product built with it</text><text x="32" y="366">(medians 49 and 58 minutes). Our cards are small. DORA's 2024 report counts from commit to production.</text></g>
+</svg>

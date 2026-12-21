@@ -101,7 +101,7 @@ RSpec.describe "105 - Landing page: the loop in the hero", story: "105" do
       end
       aggregate_failures do
         expect(figure).not_to be_nil, "no figure data-testid=loop in the hero text"
-        expect(order).to eq(%w[lead note loop])
+        expect(order).to eq(%w[lead note note loop]) # card 247: what a harness is, then the line about the plugin
       end
     end
 
@@ -242,15 +242,15 @@ RSpec.describe "105 - Landing page: the loop in the hero", story: "105" do
   end
 
   context "when someone reads the caption" do
-    it "reads build, measure, learn with the lesson that becomes a card, a link to How a card moves, and the legend" do
+    it "reads build, measure, learn with the lesson that becomes a card, a link to One card, one lap of the loop, and the legend" do
       visit "/"
       within("[data-testid=hero] figure[data-testid=loop]") do
         expect(page).to have_css(
           "figcaption",
           exact_text: "Build, measure, learn: every card runs the loop, and every lesson becomes a new card. " \
-                      "The boxes are the steps under How a card moves"
+                      "The boxes are the steps under One card, one lap of the loop"
         )
-        expect(page).to have_link("How a card moves", href: "#how")
+        expect(page).to have_link("One card, one lap of the loop", href: "#how")
         expect(all("[data-testid=legend] > *").map(&:text)).to eq(["Team decides", "Policy"])
       end
     end
