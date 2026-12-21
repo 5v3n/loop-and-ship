@@ -171,48 +171,13 @@ main section[id], main [id=how] { scroll-margin-top: 80px; }
 }
 .quote { font-size: 20px; font-weight: 600; }
 .square { width: 10px; height: 10px; flex: none; display: inline-block; background: var(--ink); }
-.badge .square, .lane.team.decides .square { background: var(--green); }
-.lane.team.policy .square { background: none; border: 1.5px dashed var(--muted); }
+.badge .square { background: var(--green); }
 .thread-figure figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
 
-/* How a card moves */
+/* Bands and intros */
 .band { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .band h2 { max-width: 18em; }
 .intro { margin: 20px 0 0; max-width: 40em; color: var(--ink-soft); }
-.steps {
-  list-style: none; margin: 56px 0 0; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 32px 24px;
-}
-/* Each step spans three rows (name, team, Claude), so the team and Claude parts line up across steps. */
-.steps li { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 0; }
-.step-name { font-weight: 700; font-stretch: 125%; font-size: 22px; padding-bottom: 12px; }
-.lane { padding: 12px 0 16px; }
-.lane small {
-  display: flex; align-items: center; gap: 7px; margin-bottom: 4px;
-  font-size: 14px; font-weight: 700;
-}
-.lane.team { border-top: 1px solid var(--ink); }
-.lane.team small { color: var(--muted); }
-.lane.team.decides { font-weight: 600; }
-.lane.team.decides small { color: var(--green); }
-.lane.claude { border-top: 1px solid var(--line); padding-bottom: 0; font-size: 16px; }
-.lane.claude small { color: var(--ink); }
-.lane.claude b { font-stretch: 75%; }
-.lane.none { padding: 0; }
-
-/* Whose go counts */
-.split { display: flex; flex-wrap: wrap; gap: 48px; }
-.split-text { flex: 1 1 380px; min-width: 0; }
-.split-text p { margin: 20px 0 0; max-width: 32em; color: var(--ink-soft); }
-.split-text p + p { margin-top: 16px; }
-.split-text code { font-size: 16px; }
-.options {
-  flex: 1 1 420px; min-width: 0; list-style: none; margin: 0; padding: 0;
-  display: flex; flex-direction: column;
-}
-.options li { padding: 16px 0; border-top: 1px solid var(--line); }
-.options li:first-child { border-top-color: var(--ink); }
-
 /* Get started */
 .dark { background: var(--ink); color: var(--paper); }
 .dark a { color: var(--green-on-ink); }
@@ -266,9 +231,6 @@ main section[id], main [id=how] { scroll-margin-top: 80px; }
   .hero { padding-top: 24px; padding-bottom: 64px; gap: 40px; }
   .msg { grid-template-columns: 40px 32px minmax(0, 1fr); gap: 10px; padding-right: 14px; }
   .avatar { width: 32px; height: 32px; }
-  .steps { gap: 32px; }
-  .steps li { display: flex; flex-direction: column; grid-row: auto; }
-  .lane.none { display: none; }
   .loop { margin-top: 40px; max-width: 300px; }
   .loop .loop-wide { display: none; }
   .loop .loop-tall { display: block; }
@@ -276,7 +238,7 @@ main section[id], main [id=how] { scroll-margin-top: 80px; }
 
 /* The story of card 193 (design draft 3, version 1797687932-572d) */
 .section-top { padding-top: 72px; padding-bottom: 72px; }
-.band.lever h2, .band.proof h2 { max-width: 18em; }
+.band.proof h2 { max-width: 18em; }
 .stats { margin: 48px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; max-width: 880px; }
 .stats p { margin: 0; }
 .stats b { display: block; font-size: 64px; line-height: 1; font-stretch: 125%; letter-spacing: -0.02em; }
@@ -285,39 +247,6 @@ main section[id], main [id=how] { scroll-margin-top: 80px; }
 .stats.four b { font-size: 48px; }
 .small-print { margin: 20px 0 0; max-width: 56em; font-size: 14px; color: var(--muted); }
 .proof .small-print + .intro { margin-top: 32px; }
-.waits { margin: 48px 0 0; }
-.waits-bar { display: flex; height: 56px; border: 1px solid var(--ink); }
-.waits-bar span { display: flex; align-items: center; padding: 0 12px; font-weight: 700; flex-shrink: 1; flex-basis: 0; min-width: 0; }
-.waits-bar span + span { border-left: 2px solid var(--white); }
-.waits-bar .w-other { padding: 0; }
-.waits-bar .w-claude { flex-grow: 11; }
-.waits-bar .w-review { flex-grow: 44; }
-.waits-bar .w-release { flex-grow: 42; }
-.waits-bar .w-other { flex-grow: 3; }
-.w-claude { background: var(--ink); color: var(--white); }
-.w-review { background: #C9E6D5; }
-.w-release { background: #E4F2EA; }
-.w-other { background: var(--line); }
-.waits-key { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; font-weight: 600; }
-.waits-key li { display: flex; align-items: center; gap: 8px; }
-.waits-key .key { width: 12px; height: 12px; flex: none; display: inline-block; border: 1px solid var(--ink); }
-.waits figcaption { margin-top: 20px; max-width: 56em; font-size: 14px; color: var(--muted); }
-.waits + .split { margin-top: 40px; }
-.split-text p:first-child { margin-top: 0; }
-.split-text h3 { margin: 0; font-size: 22px; font-stretch: 125%; }
-.split-text h3 + p { margin-top: 20px; }
-.lever .intro + .split { margin-top: 56px; }
-.lever h2 + .split { margin-top: 32px; }
-.how { margin-top: 72px; }
-.how h3 { margin: 0; font-size: clamp(26px, 3vw, 32px); line-height: 1.1; font-stretch: 125%; }
-.after-steps { margin-top: 40px; }
-.tiles { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-.tiles.one { grid-template-columns: minmax(0, 1fr); margin-top: 32px; }
-.tile { padding: 18px 20px 20px; background: var(--paper); }
-.wrap.lever .tile, .tiles.on-paper .tile { background: var(--white); }
-.tile small { display: block; font-size: 13px; color: var(--muted); }
-.tile b { display: block; margin-top: 4px; font-size: 26px; line-height: 1.2; font-stretch: 125%; }
-.tile span { display: block; margin-top: 6px; font-size: 16px; color: var(--ink-soft); }
 .playbook h2 { font-size: clamp(28px, 3vw, 36px); line-height: 1.1; max-width: 24em; }
 .compare { margin-top: 48px; width: 100%; border-collapse: collapse; font-size: 16px; }
 .compare th, .compare td { text-align: left; vertical-align: top; padding: 14px 16px 14px 0; border-top: 1px solid var(--line); }
@@ -333,8 +262,6 @@ main section[id], main [id=how] { scroll-margin-top: 80px; }
   .stats b { font-size: 52px; }
   .stats.four b { font-size: 40px; }
   .section-top { padding-top: 56px; padding-bottom: 56px; }
-  .how { margin-top: 56px; }
-  .tiles { margin-top: 40px; grid-template-columns: minmax(0, 1fr); }
   .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: auto; }
   .compare thead { display: none; }
   .compare tr { border-top: 1px solid var(--ink); padding: 14px 0; }
@@ -351,9 +278,6 @@ main section[id], main [id=how] { scroll-margin-top: 80px; }
 .legal p, .legal li { font-size: 17px; line-height: 1.6; color: var(--ink-soft); }
 .legal address { font-style: normal; font-size: 17px; line-height: 1.6; }
 .legal .updated { margin-top: 16px; font-size: 14px; color: var(--muted); }
-
-/* Policy boxes (card 75) */
-.lane.team.policy { color: var(--ink-soft); }
 
 /* Style guide page (card 150). Its colours, type and building blocks are the style
    guide of the approved design draft, version 1797432854-b4c5. */
@@ -443,4 +367,161 @@ main section[id], main [id=how] { scroll-margin-top: 80px; }
   .sg-grid-2, .sg-grid-3 { grid-template-columns: minmax(0, 1fr); }
   .sg-h1 { font-size: 44px; }
   .sg-h2 { font-size: 36px; }
+}
+
+/* Card 247: positioning and hero, design version 1797870004-d528 ("order 7";
+   Sven, 2026-12-21 17:12 and 17:18). Exceptions to card 151, each tied to its place
+   (see spec/site/plainer_components_spec.rb): four greys inside the two charts, round
+   marks on the line of our measured cards, and green for our result and where the
+   loop closes. Labels in capitals use .eyebrow. */
+.after-steps { margin-top: 40px; }
+
+/* The claim with two charts */
+.ex { margin: 56px 0 0; max-width: 920px; border-top: 1px solid var(--ink); padding-top: 14px; }
+.ex-kicker { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.08em; }
+.ex-title { margin: 0 0 26px; font-size: 24px; line-height: 1.2; font-weight: 700; font-stretch: 112%; max-width: 31em; }
+.ex-ours .ex-title b { color: var(--green); }
+.ex-sub { margin: -12px 0 26px; max-width: 44em; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
+.ex-source { margin: 20px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.45; font-style: italic; color: var(--muted); max-width: none; }
+
+/* Anthropic's example: a bar of 20 days, the parts as wide as their days */
+.ex-brace span { display: block; margin-left: 25%; width: 75%; text-align: center; font-size: 14px; font-weight: 600; color: var(--ink); }
+.ex-brace i { font-style: normal; display: block; padding-bottom: 4px; }
+.ex-brace span::after { content: ""; display: block; height: 7px; border: 1px solid var(--ink); border-bottom: 0; margin-bottom: 5px; }
+.ex-bar { display: flex; height: 44px; }
+.ex-bar span { display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-right: 2px solid var(--white); background: #B9BECD; color: var(--ink); font-size: 15px; font-weight: 700; }
+.ex-bar span:last-child { border-right: 0; }
+.ex-bar .ex-work { background: #E6E9F1; }
+.ex-bar .ex-hl { background: var(--ink); color: var(--white); }
+.ex-labels { display: flex; margin-top: 8px; font-size: 13px; line-height: 1.25; color: var(--muted); }
+.ex-labels span { box-sizing: border-box; text-align: center; padding: 0 2px; }
+.ex-labels b { color: var(--ink); }
+.ex-d1 { width: 5%; }
+.ex-d2 { width: 10%; }
+.ex-d3 { width: 15%; }
+.ex-d5 { width: 25%; }
+.ex-d7 { width: 35%; }
+.ex-phone { display: none; margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+/* The sentence between the charts */
+.ex-bridge { margin: 56px 0 0; max-width: 36em; padding-left: 20px; border-left: 3px solid var(--green); font-size: 22px; line-height: 1.35; color: var(--ink-soft); }
+.ex-bridge b { color: var(--ink); font-stretch: 112%; }
+
+/* Our measured cards: a line of one day, 52 minutes at 3.6 %, 3.1 hours at 12.9 % */
+.ex-marks { position: relative; height: 26px; font-size: 14px; color: var(--ink-soft); }
+.ex-marks span { position: absolute; top: 0; line-height: 26px; white-space: nowrap; }
+.ex-marks .ex-m85 { border-left: 2px solid var(--green); padding-left: 6px; margin-left: -2px; color: var(--green); font-weight: 700; }
+.ex-marks .ex-m50 { border-left: 2px solid var(--ink); padding-left: 6px; margin-left: -2px; font-weight: 600; }
+.ex-marks .ex-right { right: 0; border-right: 2px solid #8A91A8; padding-right: 6px; }
+.ex-at50 { left: 3.6%; }
+.ex-at85 { left: 12.9%; }
+.ex-rail { position: relative; height: 22px; }
+.ex-rail::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 4px; background: #D3D8E4; }
+.ex-seg { position: absolute; left: 0; top: 7px; width: 12.9%; height: 8px; background: var(--green); }
+.ex-dot { position: absolute; top: 2px; width: 18px; height: 18px; border-radius: 50%; margin-left: -9px; box-sizing: border-box; border: 2px solid var(--white); }
+.ex-dot50 { background: var(--ink); }
+.ex-dot85 { background: var(--green); }
+.ex-end { position: absolute; right: 0; top: 0; width: 2px; height: 22px; background: #8A91A8; }
+.ex-axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 13px; color: var(--muted); }
+.ex-legend { display: none; list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; color: var(--ink-soft); }
+.ex-legend li { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+.ex-legend span { width: 11px; height: 11px; flex: none; display: inline-block; }
+.ex-legend .ex-key50 { background: var(--ink); }
+.ex-legend .ex-key85 { background: var(--green); }
+.ex-legend .ex-keyday { background: #8A91A8; }
+
+/* The chat: three meetings, each a reply in the thread */
+.swap { list-style: none; margin: 40px 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.swap li { border-top: 2px solid var(--ink); padding-top: 14px; }
+.swap s { display: block; margin: 0; font-size: 15px; }
+.swap b { display: block; margin-top: 6px; font-size: 20px; line-height: 1.25; font-stretch: 112%; }
+.swap span { display: block; margin-top: 4px; font-size: 16px; color: var(--ink-soft); }
+.proofline { margin: 32px 0 0; max-width: 46em; padding: 14px 18px; background: var(--white); border-left: 3px solid var(--green); font-size: 17px; color: var(--ink-soft); }
+.proofline b { color: var(--green); }
+
+/* One card, one lap of the loop: the five steps around a ring on a wide screen,
+   below a small ring on a phone. The steps stand once in the page. */
+.lap-intro { margin: 16px 0 0; max-width: 40em; color: var(--ink-soft); }
+.lap-stage { position: relative; width: 1120px; height: 780px; margin: 56px 0 0; }
+.lap-ring svg { position: absolute; left: 0; top: 0; }
+.lap-ring text { font-family: "Archivo", system-ui, sans-serif; }
+.lap-ring-narrow { display: none; }
+.lap-time { position: absolute; left: 380px; top: 220px; width: 360px; height: 360px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.lap-time p { margin: 0; }
+.lap-time .eyebrow { font-size: 14px; }
+.lap-time .lap-time-min { margin-top: 2px; font-weight: 700; font-stretch: 125%; font-size: 64px; line-height: 1.05; letter-spacing: -0.03em; }
+.lap-time .lap-time-what { margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--ink-soft); }
+.lap-back { margin: 0; color: var(--green); font-weight: 700; }
+.lap-back-wide { position: absolute; left: 485px; top: 148px; width: 150px; height: 50px; display: flex; align-items: flex-end; justify-content: center; text-align: center; font-size: 14px; line-height: 1.25; }
+.lap-back-narrow { display: none; }
+.lap-steps { list-style: none; margin: 0; padding: 0; }
+.lap-steps > li {
+  position: absolute; width: 250px; height: 160px; box-sizing: border-box; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 6px;
+  background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 4px;
+}
+.lap-steps > li:nth-child(1) { left: 640px; top: 38px; }
+.lap-steps > li:nth-child(2) { left: 771px; top: 429px; }
+.lap-steps > li:nth-child(3) { left: 435px; top: 610px; }
+.lap-steps > li:nth-child(4) { left: 99px; top: 429px; }
+.lap-steps > li:nth-child(5) { left: 230px; top: 38px; }
+.step-name { font-weight: 700; font-stretch: 125%; font-size: 22px; line-height: 1.2; }
+.lap-who-says { display: flex; flex-direction: column; gap: 6px; }
+.lap-who { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; color: var(--ink); }
+.lap-who .square { box-sizing: border-box; background: none; border: 2px solid var(--ink); }
+.lap-decides .lap-who { color: var(--green); }
+.lap-decides .lap-who .square { background: var(--green); border-color: var(--green); }
+.lap-says { font-size: 15px; line-height: 1.4; color: var(--ink-soft); }
+.lap-claude { margin-top: auto; font-size: 14px; color: var(--muted); }
+.lap-claude code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: var(--ink); }
+.lap-does { display: none; }
+.lap-key { margin: 32px 0 0; max-width: 46em; font-size: 15px; color: var(--muted); }
+
+/* The two loops */
+.loops-intro { margin: 20px 0 0; max-width: 40em; color: var(--ink-soft); }
+#loops h2 { max-width: 16em; }
+.loops-grid { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.loops-card { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 4px; padding: 24px 28px 16px; }
+.loops-card .eyebrow { margin: 0; font-size: 14px; color: var(--ink); }
+.loops-question { margin: 6px 0 16px; font-size: 24px; line-height: 1.2; font-weight: 700; font-stretch: 112%; }
+.practices { list-style: none; margin: 0; padding: 0; }
+.practices li { display: flex; gap: 14px; align-items: baseline; border-top: 1px solid var(--line); padding: 12px 0; font-weight: 600; }
+.practice-n { flex: none; width: 1.4em; font-weight: 700; }
+.loops-product { border-top-color: var(--green); }
+.loops-product .eyebrow, .loops-product .practice-n { color: var(--green); }
+
+/* Three ways to faster decisions */
+.levers3 { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.levers3 article { border-top: 2px solid var(--ink); padding-top: 16px; }
+.levers3 .eyebrow { margin-bottom: 10px; font-size: 13px; }
+.levers3 h3 { margin: 0; font-size: 24px; line-height: 1.15; font-stretch: 112%; }
+.levers3 p { margin: 14px 0 0; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+
+@media (max-width: 1240px) {
+  .lap-stage { position: static; width: auto; height: auto; margin-top: 32px; }
+  .lap-ring { position: relative; width: 300px; height: 300px; margin: 0 auto; }
+  .lap-ring-wide, .lap-back-wide, .lap-key { display: none; }
+  .lap-ring-narrow { display: block; }
+  .lap-time { left: 0; top: 0; width: 300px; height: 300px; }
+  .lap-time .eyebrow { font-size: 11px; line-height: 1.3; }
+  .lap-time .lap-time-min { margin: 2px 0; font-size: 34px; line-height: 1.1; }
+  .lap-time .lap-time-what { margin-top: 0; font-size: 12px; line-height: 1.3; }
+  .lap-steps { margin-top: 32px; }
+  .lap-steps > li { position: static; width: auto; height: auto; padding: 14px 0 18px; background: none; border: 0; border-top: 1px solid var(--ink); border-radius: 0; }
+  .step-name { font-size: 21px; }
+  .lap-says { font-size: 16px; font-weight: 600; color: var(--ink); }
+  .lap-claude { margin-top: 0; }
+  .lap-does { display: block; font-size: 16px; line-height: 1.45; color: var(--ink-soft); }
+  .lap-back-narrow { display: flex; gap: 12px; align-items: flex-start; padding-top: 14px; border-top: 3px solid var(--green); font-size: 16px; line-height: 1.45; }
+  .lap-back-narrow svg { flex: none; margin-top: 2px; }
+}
+@media (max-width: 900px) {
+  .levers3, .swap { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 800px) {
+  .loops-grid { grid-template-columns: 1fr; }
+  .ex-labels, .ex-marks, .ex-axis { display: none; }
+  .ex-phone, .ex-legend { display: block; }
+  .ex-title { font-size: 21px; }
+  .ex-bridge { font-size: 19px; }
 }
