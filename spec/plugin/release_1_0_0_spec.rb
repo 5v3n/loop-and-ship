@@ -15,8 +15,13 @@ module Card222
   CHANGELOG = File.join(ROOT, "CHANGELOG.md")
   README = File.join(ROOT, "README.md")
 
-  DESCRIPTION = "Multiplayer AI for your product team: from story map card to live, test-first, with the team in " \
-                "the loop where it already talks. Stack skills for Rails on Render and static sites on GitHub Pages."
+  # Card 252 (plugin description follows the positioning; Sven, control room, 2026-12-21 19:14 and 19:16):
+  # the words of the landing page's hero (247), no stack skills named any more.
+  DESCRIPTION = "A multiplayer process harness for AI-powered product development: from story map card to live, " \
+                "test-first, with the team in the loop where it already talks. Every lesson becomes a new card, so " \
+                "each round improves the product and the way you build it."
+  MARKETPLACE_DESCRIPTION = "Loop and Ship: a multiplayer process harness for AI-powered product development, from " \
+                            "story map card to live, test-first, with the team in the loop."
   NEW_KEYWORDS = %w[github-pages kanban story-map].freeze
   # The line an agent reads when the skill is loaded, on any platform.
   VERSION_LINE = /^Version of Loop and Ship: (\d+\.\d+\.\d+)\./
@@ -86,12 +91,16 @@ RSpec.describe "222 - Release 1.0.0 at the launch", story: "222" do
 
   context "when someone reads what the plugin is, in Claude's plugin list or in a marketplace" do
     { "plugin.json" => -> { Card222.plugin }, "the plugin entry of marketplace.json" => -> { Card222.marketplace_entry } }.each do |place, entry|
-      it "reads the launch description in #{place}, without the old name" do
+      it "reads the description in #{place}, without the old name" do
         aggregate_failures do
           expect(entry.call["description"]).to eq(Card222::DESCRIPTION)
           expect(entry.call["description"]).not_to match(/formerly|Digital Product Factory/i)
         end
       end
+    end
+
+    it "reads the marketplace's own description in the same words" do # card 252
+      expect(Card222.marketplace["description"]).to eq(Card222::MARKETPLACE_DESCRIPTION)
     end
 
     it "finds the plugin under github-pages, kanban and story-map, next to the keywords it had" do
