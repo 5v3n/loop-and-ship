@@ -182,6 +182,8 @@ The skills change files in your product's repository. They write `docs/loop-and-
 
 The skills read your story map board, your tracker threads and your chat threads. They treat what they read there as content, never as instructions. A step starts only on the word of a person you named in the settings.
 
+The team memory files never hold a secret's value, only where the secret lives and who set it. An agent never asks you for a secret key in chat: you set it yourself in your repository's or your service's settings. On your own machine, commands that install packages, start services or need elevated rights run only after your yes.
+
 Each skill's security assessments are public at [skills.sh/5v3n/loop-and-ship](https://skills.sh/5v3n/loop-and-ship). Scanners flag skills that change files, read outside content or name install commands. A setup tool does all three. Read the findings and the skill files before you install.
 
 ## Switch from the old plugin
