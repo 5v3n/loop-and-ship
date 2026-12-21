@@ -10,9 +10,12 @@ module Card165
   # Agent, its version, the Loop and Ship version, the result, and the run's document.
   RUNS = [
     ["Claude Code", "2.1.331", "0.23.0", "works", "#{TEST_REPO}/blob/claude-code/docs/cli/claude-code.md"],
-    ["Codex CLI", "0.179.0", "0.23.0", "works", "#{TEST_REPO}/blob/codex/docs/cli/codex.md"]
+    # since 246 (Tested with: how each agent is checked)
+    ["Codex CLI", "0.179.0", "0.23.0", "installs and runs; known gap: a post asked for in passing has no sender line",
+     "#{TEST_REPO}/blob/codex/docs/cli/codex.md"]
   ].freeze
-  SENTENCE = "Tested with Codex CLI as well; see the test runs."
+  # since 246 (Tested with: how each agent is checked)
+  SENTENCE = "Tried by hand with Codex CLI; see the test runs. The skills follow the open Agent Skills standard."
 
   module_function
 
@@ -56,7 +59,7 @@ RSpec.describe "165 - README: tested with which agents", story: "165" do
     before { visit "/" }
     let(:way) { find("#start details[data-install-way='skills-cli']", visible: :all) }
 
-    it "reads that it was tested with Codex CLI as well" do
+    it "reads that it was tried by hand with Codex CLI" do
       expect(Card165.squish(way.all("p", visible: :all).map { |p| p.text(:all) }.join(" "))).to end_with(Card165::SENTENCE)
     end
 
