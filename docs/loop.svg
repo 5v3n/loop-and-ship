@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Inter, Helvetica, Arial, sans-serif" viewBox="-60 -150 600 300" width="600" height="300" role="img" aria-label="Build, measure, learn, drawn as the Loop and Ship mark. Build: Spec, a policy decides; Build, the team decides; Staging, a policy decides. The card ships where the lines cross. Measure: Live, the team decides. Learn: Refine, the team decides, then back to Spec.">
+<rect x="-60" y="-150" width="600" height="300" rx="16" fill="#F5F6FA"/>
+      <path d="M170.71 -70.71 L312.13 70.71 A100 100 0 1 0 312.13 -70.71 L170.71 70.71 A100 100 0 1 1 170.71 -70.71 Z" stroke="#141B34" stroke-width="22" fill="none" stroke-linejoin="round"/>
+      <path d="M170.71 -70.71 L312.13 70.71 A100 100 0 1 0 312.13 -70.71 L170.71 70.71 A100 100 0 1 1 170.71 -70.71 Z" stroke="#F5F6FA" stroke-width="13" fill="none" stroke-linejoin="round"/>
+      <path d="M170.71 -70.71 L312.13 70.71 A100 100 0 1 0 312.13 -70.71 L170.71 70.71 A100 100 0 1 1 170.71 -70.71 Z" stroke="#141B34" stroke-width="4" fill="none" stroke-linejoin="round"/>
+      <path d="M312.13 -70.71 L170.71 70.71" stroke="#141B34" stroke-width="22" fill="none" stroke-linejoin="round"/>
+      <path d="M312.13 -70.71 L170.71 70.71" stroke="#F5F6FA" stroke-width="13" fill="none" stroke-linejoin="round"/>
+      <path d="M312.13 -70.71 L170.71 70.71" stroke="#141B34" stroke-width="4" fill="none" stroke-linejoin="round"/>
+      <path d="M-9 -11 L11 0 L-9 11 L-4 0 Z" fill="#141B34" stroke="#F5F6FA" stroke-width="2.5" stroke-linejoin="round" transform="translate(29.3 70.7) rotate(585.0) scale(1.0)"/>
+      <path d="M-9 -11 L11 0 L-9 11 L-4 0 Z" fill="#141B34" stroke="#F5F6FA" stroke-width="2.5" stroke-linejoin="round" transform="translate(29.3 -70.7) rotate(315.0) scale(1.0)"/>
+      <path d="M-9 -11 L11 0 L-9 11 L-4 0 Z" fill="#141B34" stroke="#F5F6FA" stroke-width="2.5" stroke-linejoin="round" transform="translate(453.6 70.7) rotate(315.0) scale(1.0)"/>
+      <path d="M-9 -11 L11 0 L-9 11 L-4 0 Z" fill="#141B34" stroke="#F5F6FA" stroke-width="2.5" stroke-linejoin="round" transform="translate(453.6 -70.7) rotate(225.0) scale(1.0)"/>
+      <path d="M-9 -11 L11 0 L-9 11 L-4 0 Z" fill="#141B34" stroke="#F5F6FA" stroke-width="2.5" stroke-linejoin="round" transform="translate(206.1 -35.4) rotate(45.0) scale(1.0)"/>
+      <path d="M-9 -11 L11 0 L-9 11 L-4 0 Z" fill="#141B34" stroke="#F5F6FA" stroke-width="2.5" stroke-linejoin="round" transform="translate(276.8 35.4) rotate(45.0) scale(1.0)"/>
+      <path d="M-9 -11 L11 0 L-9 11 L-4 0 Z" fill="#141B34" stroke="#F5F6FA" stroke-width="2.5" stroke-linejoin="round" transform="translate(276.8 -35.4) rotate(135.0) scale(1.0)"/>
+      <path d="M-9 -11 L11 0 L-9 11 L-4 0 Z" fill="#141B34" stroke="#F5F6FA" stroke-width="2.5" stroke-linejoin="round" transform="translate(206.1 35.4) rotate(135.0) scale(1.0)"/>
+      <text x="100.0" y="9.1" text-anchor="middle" font-size="26" font-weight="700" font-stretch="125%" letter-spacing="-0.5" fill="#2A3250">Build</text>
+      <text x="241.4" y="-50.0" text-anchor="middle" font-size="20.8" font-style="italic" font-weight="600" fill="#545D7A">ship</text>
+      <text x="388.8" y="-8.0" text-anchor="middle" font-size="26" font-weight="700" font-stretch="125%" letter-spacing="-0.5" fill="#2A3250">Measure</text>
+      <text x="388.8" y="26.0" text-anchor="middle" font-size="26" font-weight="700" font-stretch="125%" letter-spacing="-0.5" fill="#2A3250">Learn</text>
+      <g>
+      <rect x="69.3" y="83.2" width="61.4" height="33.6" rx="4" fill="#FFFFFF" stroke="#141B34" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="100.0" y="105.8" text-anchor="middle" font-size="16" font-weight="700" fill="#141B34">Spec</text>
+      </g>
+      <g>
+      <rect x="-35.2" y="-16.8" width="70.4" height="33.6" rx="4" fill="#0A7F45" stroke="#0A7F45" stroke-width="2"/>
+      <text x="0.0" y="5.8" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Build</text>
+      </g>
+      <g>
+      <rect x="55.8" y="-116.8" width="88.3" height="33.6" rx="4" fill="#FFFFFF" stroke="#141B34" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="100.0" y="-94.2" text-anchor="middle" font-size="16" font-weight="700" fill="#141B34">Staging</text>
+      </g>
+      <g>
+      <rect x="352.1" y="83.2" width="61.4" height="33.6" rx="4" fill="#0A7F45" stroke="#0A7F45" stroke-width="2"/>
+      <text x="382.8" y="105.8" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Live</text>
+      </g>
+      <g>
+      <rect x="343.2" y="-116.8" width="79.4" height="33.6" rx="4" fill="#0A7F45" stroke="#0A7F45" stroke-width="2"/>
+      <text x="382.8" y="-94.2" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">Refine</text>
+      </g>
+    </svg>

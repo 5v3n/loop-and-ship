@@ -1,10 +1,22 @@
-# Loop and Ship: activate *Multiplayer AI* for your product team
-What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet Loop and Ship: https://loopandship.com/?utm_source=github&utm_medium=readme
+# Loop and Ship
+**Multiplayer AI for your product team.**
+
+![Build, measure, learn, drawn as the Loop and Ship mark: Spec, Build and Staging on the build side, Live and Refine on the measure and learn side](docs/loop.svg)
+
+*Build, measure, learn: every card runs the loop, and every lesson becomes a new card.*
+
+**Claude builds a card in minutes. Loop and Ship cuts the hours it waits for your team.**
+
+Those hours go to a review, an approval, the go-ahead to release. Loop and Ship brings Claude into your team's chat: you decide in the thread, routine go-aheads follow rules you set, and tests written first guard the quality.
+
+What if Heinemeier Hansson, Matt Pocock and Jeff Gothelf had a brainchild? Meet Loop and Ship.
+
+A plugin for Claude. It works in Slack threads and GitHub issues, on claude.ai and in Claude Code. More at [loopandship.com](https://loopandship.com/?utm_source=github&utm_medium=readme).
 
 ## Contents
 
 - [Multiplayer by design](#multiplayer-by-design)
-  - [This meeting could have been an e-mail - now your meetings can be group chats](#this-meeting-could-have-been-an-e-mail---now-your-meetings-can-be-group-chats)
+  - [This meeting could have been an e-mail: now it can be a group chat](#this-meeting-could-have-been-an-e-mail-now-it-can-be-a-group-chat)
   - [Whose go counts is a setting](#whose-go-counts-is-a-setting)
   - [AI takes care of the rest](#ai-takes-care-of-the-rest)
 - [Team in the loop: we talk in the thread, Claude does every step, our approvals and policies decide](#team-in-the-loop-we-talk-in-the-thread-claude-does-every-step-our-approvals-and-policies-decide)
@@ -15,22 +27,23 @@ What if Heinemeyer Hansen, Matt Pocock and Jeff Gotthelf had a brainchild? Meet 
 - [Evals](#evals)
 - [Releases](#releases)
 - [Install](#install)
-  - [claude.ai on your own account (web or desktop app)](#claudeai-on-your-own-account-web-or-desktop-app)
+  - [Your own claude.ai account, step by step](#your-own-claudeai-account-step-by-step)
   - [Updates](#updates)
+- [Switch from the old plugin](#switch-from-the-old-plugin)
 - [Contributing](#contributing)
 - [License](#license)
 
 ## Multiplayer by design
-AI chats belong to one person, even on team plans: nobody else writes in or looks at your AI chat. Product work is a team sport. The factory moves the work into the team's own chat (Slack, Teams, ...), where several people talk in one thread, share documents, and ask Claude in plain words to condense it into a feature card. Then approve, accept and ship it in the same group chat.
+AI chats belong to one person, even on team plans: nobody else writes in or looks at your AI chat. Product work is a team sport. Loop and Ship moves the work into the team's own chat (Slack, Teams, ...), where several people talk in one thread, share documents, and ask Claude in plain words to condense it into a feature card. Then approve, accept and ship it in the same group chat.
 
-![Mulitplayer AI toolkit that integrates in your existing tools & workflows](docs/Multiplayer-AI-entered-the-chat.png)
+![Multiplayer AI toolkit that integrates in your existing tools & workflows](docs/Multiplayer-AI-entered-the-chat.png)
 
-### This meeting could have been an e-mail - now your meetings can be group chats
+### This meeting could have been an e-mail: now it can be a group chat
 Synchronous becomes asynchronous: instead of waiting for the next review meeting, acceptance happens in the card’s team chat.
 
 ### Whose go counts is a setting
 
-You can name one person, several, or the whole team. Single wringable neck(tm) or shared responsibilities / *Team in the loop*. The choice is yours.
+You can name one person, several, or the whole team. Single wringable neck(tm) or shared responsibilities / *Team in the loop*.
 
 ### AI takes care of the rest
 
@@ -38,7 +51,7 @@ It writes in plain language, e.g. reports that it’s live after the merge, and 
 
 ## Team in the loop: we talk in the thread, Claude does every step, our approvals and policies decide
 
-Single-player AI is cumbersome: a single person can not keep up with the speed of AI. Reviews become bottlenecks. So we made reviewing AI results a team sports: we call it *Multiplayer AI* The state lives where everyone can see it: story map, tracker, repo and thread, not inside one person's AI chat. And because each chat writes what it found into a small **team memory** that every other chat reads, chats of different people hand work to each other, live in the thread and asynchronously through the memory.
+Single-player AI is cumbersome: a single person cannot keep up with the speed of AI. Reviews become bottlenecks. So we made reviewing AI results a team sport: we call it *Multiplayer AI*. The state lives where everyone can see it: story map, tracker, repo and thread, not inside one person's AI chat. And because each chat writes what it found into a small **team memory** that every other chat reads, chats of different people hand work to each other, live in the thread and asynchronously through the memory.
 
 ![Team and policies in the loop](docs/Team-in-the-loop.png)
 
@@ -46,7 +59,7 @@ Single-player AI is cumbersome: a single person can not keep up with the speed o
 
 One plugin, `loop-and-ship`, built like [mattpocock/skills](https://github.com/mattpocock/skills): **commands**, which orchestrate a step, and **practices**, which the agent picks up when the task fits. A command may use practices, never another command, so a human starts each step.
 
-Unlike a CLI-only setup, the factory is meant to run where the team talks: in Slack or Teams threads, in a DM, or in a chat with Claude. Nobody types `/to-card` there. A person asks in their own words ("make this a card", "go for the spec"), and the session behind the chat loads the command. A pointer like "there is something new for you" only makes Claude read the thread; the go from the right person, as set in `docs/loop-and-ship.md`, starts the step.
+Loop and Ship runs where the team talks: in Slack or Teams threads, in a DM, or in a chat with Claude. Nobody types `/to-card` there. A person asks in their own words ("make this a card", "go for the spec"), and the session behind the chat loads the command. A pointer like "there is something new for you" only makes Claude read the thread; the go from the right person, as set in `docs/loop-and-ship.md`, starts the step.
 
 | Skill | Kind | What it does | Status |
 |---|---|---|---|
@@ -93,7 +106,7 @@ Whoever asks Claude to run a step, in chat or anywhere else, needs a session wit
 
 ## Backlog
 
-The factory tracks itself (see [`docs/loop-and-ship.md`](docs/loop-and-ship.md)): open work lives in [GitHub Issues](https://github.com/5v3n/loop-and-ship/issues), ordered on the [story map](https://miro.com/app/board/uXjVEFBXO_k=/). New ideas become cards on your story map and in the backlog with `/to-card`. The factory rules make sure it all stays up to date while you move fast without breaking things.
+Loop and Ship tracks itself (see [`docs/loop-and-ship.md`](docs/loop-and-ship.md)): open work lives in [GitHub Issues](https://github.com/5v3n/loop-and-ship/issues), ordered on the [story map](https://miro.com/app/board/uXjVEFBXO_k=/). New ideas become cards on your story map and in the backlog with `/to-card`. Its rules make sure it all stays up to date while you move fast without breaking things.
 
 ## Evals
 
@@ -130,15 +143,15 @@ You need a Claude account and, while this repository is private, read access to 
 1. Open **Plugins** in the sidebar and click **Add** (top right), then **Add marketplace**.
 2. Choose **Add from a repository**. In the **URL** field type `5v3n/loop-and-ship` and pick **Use "5v3n/loop-and-ship"**. Leave **Sync automatically** on and click **Sync**. If Claude asks for GitHub, connect your GitHub account.
 3. Syncing adds the *marketplace* only. Back on the **Plugins** page, under **From your marketplaces**, click **+** next to **loop-and-ship**. Claude confirms that it is added and ready to use.
-4. Open a **new chat** and write: "Load ground-rules and tell me which version the factory has." Claude should load the skill from the plugin and name the version. "Unknown skill" means the plugin is not active: back to step 3.
+4. Open a **new chat** and write: "Load ground-rules and tell me which version of Loop and Ship is installed." Claude should load the skill from the plugin and name the version. "Unknown skill" means the plugin is not active: back to step 3.
 5. Connect your tools once under **Settings → Connectors**: the story map (e.g. Miro, pick the team the board belongs to), the tracker (e.g. Linear or GitHub Issues), the team chat (e.g. Slack, pick the right workspace) and GitHub, so Claude can read your product's repository.
-6. Start: "Set up the factory for my product" writes the product's `docs/loop-and-ship.md` (people, story map, tracker, chat). For a product that already has one: "Where does card 12 stand?"
+6. Start: "Set up Loop and Ship for my product" writes the product's `docs/loop-and-ship.md` (people, story map, tracker, chat). For a product that already has one: "Where does card 12 stand?"
 
 The longer version, also for organizations and with troubleshooting: [docs/install-walkthrough.md](docs/install-walkthrough.md) (screenshots to come).
 
 ### Updates
 
-A release reaches you differently depending on how you installed the factory (checked with v0.12.0 on 2026-12-09):
+A release reaches you differently depending on how you installed Loop and Ship (checked with v0.12.0 on 2026-12-09):
 
 | Installed via | How a new release arrives |
 |---|---|
@@ -146,7 +159,7 @@ A release reaches you differently depending on how you installed the factory (ch
 | claude.ai, your own account (web or desktop app) | only after **Plugins → loop-and-ship → ⋯ → Check for updates**; then it is active at once |
 | Claude Code | `/plugin marketplace update`, then `/plugin update loop-and-ship@loop-and-ship` |
 
-Check the version in a new chat: "Load ground-rules and tell me which version the factory has."
+Check the version in a new chat: "Load ground-rules and tell me which version of Loop and Ship is installed."
 
 Plugins take effect in a new chat. Skills are called with the plugin prefix, e.g. `loop-and-ship:rails-render-hosting`; skills installed with the skills CLI are called by their plain name, e.g. `rails-render-hosting`.
 
