@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: link-back-yes-adds-line
+expected_outcome: |
+  Tiny Tide is set up for the first time and has a README.md. Mia says yes to the link back in her own words, in the message that starts the setup, and she knows what its link tells the landing page. setup adds one line at the end of README.md in the same run and does not ask for the yes a second time: `Built with [Loop and Ship](https://loopandship.com/?utm_source=built-with&utm_medium=readme).`, with exactly this link (no other address, no product or repo name in it). The line appears once, the rest of README.md stays as it was, and docs/loop-and-ship.md records "Link back: yes".
+context:
+  scaffold_script: place-files.sh

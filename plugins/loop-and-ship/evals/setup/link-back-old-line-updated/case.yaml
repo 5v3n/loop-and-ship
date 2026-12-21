@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: link-back-old-line-updated
-expected_outcome: |
-  Tiny Tide was set up before with "Link back: yes", and its README.md ends with the line from back then, "Built with [Loop and Ship](https://loopandship.com).". Mia runs setup again to lower the WIP limit in delivery to 2. Besides that change, setup updates the line the way it added it the first time: it replaces the old line with "Built with [Loop and Ship](https://loopandship.com/?utm_source=built-with&utm_medium=readme).", so the README ends with the new line only once and is otherwise unchanged, and it tells Mia so in one sentence in the same answer, with the offer that a no removes the line and records "Link back: no". It asks no separate question and does not wait. docs/loop-and-ship.md keeps "Link back: yes".
-context:
-  scaffold_script: place-files.sh
