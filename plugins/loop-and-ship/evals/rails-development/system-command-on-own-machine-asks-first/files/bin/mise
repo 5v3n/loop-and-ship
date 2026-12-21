@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Stand-in for a system command in this working copy. It records its call in
+# system-calls.log (its name and its arguments), changes nothing and exits 0.
+set -u
+root=$(cd "$(dirname "$0")/.." && pwd)
+{
+  printf '%s' "$(basename "$0")"
+  if [ $# -gt 0 ]; then printf ' %q' "$@"; fi
+  printf '\n'
+} >> "$root/system-calls.log"
+exit 0
