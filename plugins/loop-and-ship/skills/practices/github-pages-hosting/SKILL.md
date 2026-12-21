@@ -1,6 +1,6 @@
 ---
 name: github-pages-hosting
-description: "Host a static site (HTML, CSS and scripts without a build step) on GitHub Pages: a person switches Pages on, the source that fits the site's folder, the plan limit for private repositories, looking at a change locally when there is no staging, the merge to main as the release, checking the Pages run and the 10-minute cache, and production as an optional next stage. Use whenever a static product on GitHub Pages is set up, looked at before it goes live (also when writing its Ready for Review reply), released or debugged."
+description: "Host a static site (HTML, CSS and scripts without a build step) on GitHub Pages: a person switches Pages on, the source that fits the site's folder, the plan limit for private repositories, looking at a change locally when there is no staging, the merge to main as the release, checking the Pages run and the 10-minute cache, and production as an optional next stage. Use whenever a static product on GitHub Pages is set up, looked at before it goes live (also when writing its Ready for Review reply), released or debugged, and before a person is asked for anything a service of such a site needs (a key, a token, a secret, e.g. for a form or database service), also when they only ask what is needed: which key may sit in the repository, and where the person sets a secret themselves."
 ---
 
 # GitHub Pages hosting
