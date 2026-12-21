@@ -9,12 +9,12 @@ The same five ways as on the landing page and in the README, in the same order. 
 | Way | For | How | Last tried |
 |---|---|---|---|
 | Your own claude.ai account | Pro or Max, web or desktop app | Part B, then Part C | 2026-12-09 (Sven, with v0.12.0, see Updates in the README) |
-| Your team or organization on claude.ai | Team or Enterprise | Part A once, then Part C | 2026-12-09 (Sven, with v0.12.0, see Updates in the README) |
+| Your team or organization on claude.ai | Team or Enterprise | Part A once, then Part C | 2026-12-21 (Sven, with v1.0.0: a private repository that lists Loop and Ship, see Part A) |
 | Claude Code | In the terminal | `/plugin marketplace add 5v3n/loop-and-ship`, then `/plugin install loop-and-ship@loop-and-ship` | 2026-12-09 (Sven, with v0.12.0, see Updates in the README) |
 | Any other agent | Codex, Cursor, Copilot and many more, through the skills CLI | `npx skills add 5v3n/loop-and-ship` | 2026-12-19 (Claude, card 207: `--list` showed all skills, `--skill ground-rules -a claude-code` installed it) |
 | Without a marketplace | When your organization blocks marketplaces and npx | `loop-and-ship.zip` from the [latest release](https://github.com/5v3n/loop-and-ship/releases/latest); on claude.ai: Plugins, Add, Upload plugin | 2026-12-19 (Claude, card 207: v0.22.0, the zip holds the plugin with its manifest) |
 
-While the repository is private, every way needs read access to it. All five are tried again on launch day, once the repository is public, without that access.
+Since 2026-12-21 the repository is public: no way needs access to it. The way for organizations changed with that and was tried again the same day; the other four were last tried while the repository was private.
 
 Who does what:
 
@@ -24,30 +24,50 @@ Who does what:
 | Member of that organization | Part C | about 5 minutes |
 | On Claude Pro or Max, or a member who wants it before the organization has it | Part B, then Part C | about 10 minutes |
 
-You need a claude.ai account and, while the repository is private, access to `5v3n/loop-and-ship` on GitHub. Ask Sven for access if you do not have it.
+You need a claude.ai account.
 
-## Part A: Owner adds the factory for the whole organization
+## Part A: Owner adds Loop and Ship for the whole organization
 
-1. Open claude.ai and go to **Organization settings → Plugins & skills**.
-   📷 A1: the settings menu with Plugins & skills highlighted
-2. Click the **Marketplaces** tab, then **+ Add marketplace** (German: **Marketplace hinzufügen**) in the top right.
+Organization sync takes only private or internal repositories, and this repository is public. So the organization gets a small private repository of its own with one file, which lists Loop and Ship by its source. Nothing is copied, and the same file can list more plugins later. Tried on 2026-12-21 with v1.0.0.
+
+1. Create a **private** repository on GitHub, in the account or organization your Claude organization is connected to (any name, e.g. `team-plugins`), with this one file, `.claude-plugin/marketplace.json`:
+
+```json
+{
+  "name": "team-plugins",
+  "owner": { "name": "Your organization" },
+  "plugins": [
+    {
+      "name": "loop-and-ship",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/5v3n/loop-and-ship.git",
+        "path": "plugins/loop-and-ship",
+        "ref": "production"
+      }
+    }
+  ]
+}
+```
+
+2. Open claude.ai and go to **Organization settings → Plugins & skills**, then the **Marketplaces** tab, and click **+ Add marketplace** (German: **Marketplace hinzufügen**).
    📷 A2: the Marketplaces page with the button
-3. Open **Select repository** (German: **Repository auswählen**). The list shows only **private** repositories the Claude GitHub App may read; public ones never appear here (see "If something does not work").
-   📷 A3: the repository list open (taken 2026-12-07)
+3. Open **Select repository** (German: **Repository auswählen**) and pick your new repository. The dialog says it itself: only private and internal repositories are shown.
+   📷 A3: the dialog "Sync from GitHub" (German: "Von GitHub synchronisieren")
 4. If the repository is missing: under **Repository missing?** choose **Install the Claude GitHub App** and grant it access to the repository on GitHub, then come back.
    📷 A4: the GitHub permission page, with the repository selected
-5. Pick `5v3n/loop-and-ship`, leave automatic sync on, choose the default access and click **Create** (German: **Erstellen**).
-   📷 A5: the dialog filled in
-6. Wait until the first sync is done. The plugin **loop-and-ship** now appears in the **Inventory** tab.
-   📷 A6: Inventory with the plugin listed
-7. To change later who gets it: the **Default access** column on the Marketplaces page (German: **Standardzugriff**, e.g. **Verfügbar** or **Standardmäßig hinzugefügt**).
-   📷 A7: the Default access column
-8. Optional but recommended: open the marketplace in **Marketplaces**, open its menu and turn on **Sync automatically**. New versions then reach everyone without you.
-   📷 A8: the menu with Sync automatically on
+5. Leave **Sync automatically** on and click **Create** (German: **Erstellen**). The first sync takes a moment; then the row shows **1 item**, and the **Inventory** lists **Loop and Ship** with its version and its skills.
+   📷 A5: the Marketplaces page with the new row
+6. Set who gets it: the **Default access** column on the Marketplaces page (German: **Standardzugriff**). A new marketplace may start as **Not available** (German: **Nicht verfügbar**), and then nobody gets the plugin: choose **Available** or **Added by default** (German: **Verfügbar** or **Standardmäßig hinzugefügt**).
+   📷 A6: the Default access column
 
 Done. Tell the team they can go on with Part C.
 
-## Part B: Add the factory for yourself
+**Updates:** whether a new release of Loop and Ship arrives by itself is not known yet. Organization sync reacts to changes of the repository it syncs, which is your private one, and that does not change when Loop and Ship is released. Until this is checked with the next release: after a release, open the marketplace's menu on the Marketplaces page and sync by hand.
+
+**Moving from before 2026-12-21:** an organization that added `5v3n/loop-and-ship` itself while it was private keeps the version it has, but that marketplace can no longer be synced. Add the private repository as above, set its default access, then remove the old marketplace.
+
+## Part B: Add Loop and Ship for yourself
 
 Works on any plan, also as a member of a Team or Enterprise organization (unless the organization turned it off), and needs no admin rights. For your own account, a **public** repository is fine; a private one needs your GitHub connection.
 
@@ -69,13 +89,13 @@ Works on any plan, also as a member of a Team or Enterprise organization (unless
    - the **team chat** (e.g. Slack or Teams): pick the right workspace,
    - **GitHub**, so Claude can read the product's repository.
    📷 C2: the connector list with the four connected
-4. Try it. In a new chat, write: "Load ground-rules and tell me which version the factory has." Claude should load the skill from the plugin and name the version (e.g. 0.10.0). If it reports "Unknown skill" or reads the skill from a repository instead, the plugin is not active: go back to step 2 (and part B, step 3).
+4. Try it. In a new chat, write: "Load ground-rules and tell me which version of Loop and Ship is installed." Claude should load the skill from the plugin and name the version (e.g. 1.0.0). If it reports "Unknown skill" or reads the skill from a repository instead, the plugin is not active: go back to step 2 (and part B, step 3).
    📷 C3: a sample answer
 5. With a product set up (`docs/loop-and-ship.md`), ask: "Where does card 12 stand?" (use a real card number). Claude should answer with the card's status and the next step.
 
 ## Part D: Updates
 
-- **Organization (Part A):** new releases arrive by themselves; the organization syncs when a release is pushed. Owners see each version under **Versions** in the plugin's admin page.
+- **Organization (Part A):** not known yet whether new releases arrive by themselves, see "Updates" in Part A; until it is checked, sync the marketplace by hand after a release. Owners see each version under **Versions** in the plugin's admin page.
 - **Your own account (Part B):** new releases do **not** arrive by themselves. Open **Plugins**, then **loop-and-ship**, the **⋯** menu and **Check for updates** (German: **Nach Updates prüfen**). The new version is active at once; the version list under **Files** shows it as current. If the page still shows the old one, reload it.
   📷 D1: the ⋯ menu with Check for updates
 - After an update, check the version in a **new chat** (Part C, step 4).
@@ -84,7 +104,7 @@ Works on any plan, also as a member of a Team or Enterprise organization (unless
 
 | You see | Most likely | What helps |
 |---|---|---|
-| The repository is not found in step A5 | The repository is public: organization sync only lists private or internal repositories (adding it for your own account in Part B works) | Use a private marketplace repository that lists the public one as a `github` source (see below), or a private copy |
+| A repository is not found in step A3 | It is public: organization sync only lists private or internal repositories (adding it for your own account in Part B works) | Use a private repository that lists the public one by its source, as in Part A |
 | The repository is still not found, or "The Claude GitHub App is not installed on" it | The Claude GitHub App may not read it (often: only selected repositories, and a new fork is not among them) | Under **Repository missing?** choose **Install the Claude GitHub App** and grant access to the repository, then try again |
 | The repository is found, but no plugin appears | No `.claude-plugin/marketplace.json`, an unsupported plugin source, or a plugin with a top-level `bin/` folder | Check the marketplace file; plugin sources must be `./…`, `github`, `url` or `git-subdir`; move executables to `scripts/` |
 | The plugin is missing in a chat | The chat was open before the install | Start a new chat |

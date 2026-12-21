@@ -12,7 +12,8 @@ module Card207
     { key: "claude-ai-account", name: "Your own claude.ai account", for: "Pro or Max, web or desktop app",
       text: "Open Plugins, Add, Add marketplace, and enter 5v3n/loop-and-ship. Then add loop-and-ship with the plus sign." },
     { key: "claude-ai-organization", name: "Your team or organization on claude.ai", for: "Team or Enterprise",
-      text: "An owner adds the repository once as an organization marketplace under Organization settings, Plugins & skills. Default access decides who gets it." },
+      # since 237 (install for organizations works with the public repository)
+      text: "An owner creates a small private repository of their own that lists Loop and Ship, and adds it as an organization marketplace under Organization settings, Plugins & skills. Organization sync takes only private repositories; the install walkthrough has the one file to copy." },
     { key: "claude-code", name: "Claude Code", for: "In the terminal",
       commands: ["/plugin marketplace add 5v3n/loop-and-ship", "/plugin install loop-and-ship@loop-and-ship"] },
     { key: "skills-cli", name: "Any other agent", for: "Codex, Cursor, Copilot and many more, through the skills CLI",
@@ -85,7 +86,7 @@ RSpec.describe "207 - Install instructions for every way in", story: "207" do
       aggregate_failures do
         release = find("#start details[data-install-way=zip] a", text: "latest release", visible: :all)
         expect(release[:href]).to eq(Card207::RELEASES)
-        walkthrough = find("#start a", text: "install walkthrough")
+        walkthrough = all("#start a", text: "install walkthrough").last # the one below the ways
         expect(walkthrough[:href]).to eq(Card207::WALKTHROUGH)
       end
     end
@@ -101,14 +102,14 @@ RSpec.describe "207 - Install instructions for every way in", story: "207" do
       expect(Card207.order_in(Card207.file("docs/install-walkthrough.md"))).to eq(Card207::NAMES)
     end
 
-    it "finds when each way was last tried, and that they are tried again on launch day" do
+    it "finds when each way was last tried, and which of them since the repository is public" do
       walkthrough = Card207.file("docs/install-walkthrough.md")
       rows = walkthrough.lines.grep(/\A\|/).map { |l| l.split("|").map(&:strip)[1..-2] }
       tried = Card207::NAMES.map { |name| rows.find { |r| r[0] == name } }
       aggregate_failures do
         expect(tried).to all(be_an(Array)), "every way has a row in a table of the walkthrough"
         expect(tried.compact.map(&:last)).to all(match(/\A\d{4}-\d{2}-\d{2}\b/))
-        expect(walkthrough).to include("tried again on launch day")
+        expect(walkthrough).to include("Since 2026-12-21 the repository is public")
       end
     end
   end
