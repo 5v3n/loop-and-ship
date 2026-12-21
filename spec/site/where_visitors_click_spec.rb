@@ -6,6 +6,12 @@
 # 2026-12-19; it reports the sections of 193 (the next frontier is faster
 # decisions). Read in PostHog first; the launch dashboard is card 200.
 #
+# Card 247 (landing page and README: positioning and hero; design version
+# 1797870004-d528) changed the sections: the chat, one card's round and the two loops
+# are sections of their own, and the three levers stand in one section, "levers",
+# with lever-1 to lever-3 as ids inside it. A click reports the section, "levers".
+# The list below and the examples that scrolled to a single lever changed with it.
+#
 # The section in view is the one under the middle of the window. The examples run
 # posthog-js in headless Chrome (browser: true) and read the events it captures
 # before they would be sent; every request to PostHog is blocked (spec_helper).
@@ -15,12 +21,12 @@
 # so the constant does not leak into other spec files (lesson on 112).
 module Card197
   SECTIONS = [
-    { id: "top",        heading: "Claude builds a card in minutes. Loop and Ship cuts the hours it waits for your team." },
+    { id: "top",        heading: "Build at AI speed. Stay in control without the long waits." }, # card 247, as the next five
     { id: "slow-part",  heading: "Building is no longer the slow part" },
-    { id: "waiting",    heading: "With Loop and Ship, the median card goes live 49 minutes after the go-ahead. What's left is mostly waiting for a person." }, # card 212
-    { id: "lever-1",    heading: "Routine go-aheads become rules, each with a limit" },
-    { id: "lever-2",    heading: "Review the acceptance test, not the diff" },
-    { id: "lever-3",    heading: "Speed works best when applied in the right direction" },
+    { id: "thread",     heading: "These meetings could have been a group chat" },
+    { id: "lap",        heading: "One card, one lap of the loop" },
+    { id: "loops",      heading: "Every iteration improves your product. And the way you build it." },
+    { id: "levers",     heading: "Three ways your decisions get faster" },
     { id: "waits",      heading: "See what your cards wait for" },
     { id: "proof",      heading: "This page was built the same way" },
     { id: "playbook",   heading: "Works with Anthropic's AI-native SDLC playbook, and takes on the bottleneck it describes" },
@@ -141,9 +147,9 @@ RSpec.describe "197 - Landing page: where visitors click Set up your loop", stor
     context "when someone clicks Set up your loop in the header, halfway down the page" do
       it "sends the header's button, the section under the middle of the window and how far the page was scrolled" do
         open_and_listen
-        put_top_of("lever-2", above: 40)
+        put_top_of("levers", above: 40)
         props, percent = click_set_up_your_loop("header")
-        expect_click(props, button: "header", section: "lever-2", percent: percent)
+        expect_click(props, button: "header", section: "levers", percent: percent)
       end
     end
 
@@ -158,8 +164,8 @@ RSpec.describe "197 - Landing page: where visitors click Set up your loop", stor
 
     context "when two sections are in the window at the click" do
       [
-        { top_of: "lever-2", above_the_middle: 40,  counts: "lever-2" },
-        { top_of: "lever-2", above_the_middle: -40, counts: "lever-1" },
+        { top_of: "levers",  above_the_middle: 40,  counts: "levers" },
+        { top_of: "levers",  above_the_middle: -40, counts: "loops" },
         { top_of: "proof",   above_the_middle: 40,  counts: "proof" },
         { top_of: "proof",   above_the_middle: -40, counts: "waits" }
       ].each do |ex|
@@ -176,10 +182,10 @@ RSpec.describe "197 - Landing page: where visitors click Set up your loop", stor
     context "when a heading reads differently at the click" do
       it "sends the heading as it reads then, and the same id" do
         open_and_listen
-        driver.execute_script("#{section_js('lever-2')}.querySelector('h2').textContent = 'Review the test, not the code'")
-        put_top_of("lever-2", above: 40)
+        driver.execute_script("#{section_js('levers')}.querySelector('h2').textContent = 'Three ways to decide faster'")
+        put_top_of("levers", above: 40)
         props, = click_set_up_your_loop("header")
-        expect(props&.slice("section_id", "section_heading")).to eq("section_id" => "lever-2", "section_heading" => "Review the test, not the code")
+        expect(props&.slice("section_id", "section_heading")).to eq("section_id" => "levers", "section_heading" => "Three ways to decide faster")
       end
     end
 

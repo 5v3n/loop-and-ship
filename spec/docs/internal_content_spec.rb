@@ -47,11 +47,14 @@ RSpec.describe "191 - Issues checked for internal content before going public", 
   context "when a visitor reads the landing page" do
     # Sven, control room, 2026-12-19 19:08 and 19:11: the name of his other product leaves the page;
     # the tile keeps its numbers and names its source as a product team.
+    # Card 247 (design version 1797870004-d528): the tiles are gone; the story stands as one
+    # sentence below the chat, still with a product team as its source.
     let(:page_text) { Card191.text(File.join(ROOT, "site/index.html")) }
 
-    it "finds the review tile with a product team as its source, not a product by name" do
+    it "finds the review story with a product team as its source, not a product by name" do
       aggregate_failures do
-        expect(page_text).to include("<small>A product team · November 2026</small> <b>9 → 4 cards waiting for review</b>") # card 212: the big line says what fell
+        expect(page_text).to include("A product team swapped its review meeting for reviews in the team chat")
+        expect(page_text.gsub(/<[^>]+>/, "")).to include("Its review queue fell from 9 to 4 cards in a day and a half.")
         expect(page_text).not_to include("Learn Deeper")
       end
     end

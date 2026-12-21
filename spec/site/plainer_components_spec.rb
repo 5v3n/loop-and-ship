@@ -15,13 +15,23 @@ module SiteStyles
   }.freeze
   GREENS = PALETTE.values_at("green", "green dark", "green on ink").freeze
   PLAIN_GROUNDS = PALETTE.values_at("paper", "white", "ink", "green", "green dark").freeze
-  # Card 193 (design draft 3, version 1797687932-572d; Sven, 2026-12-19 15:27): three
+  # Card 193 (design draft 3, version 1797687932-572d; Sven, 2026-12-19 15:27): two
   # accents of the draft stay as named exceptions, every other rule holds. The line
-  # above the headline and above each lever is in capitals, "Faster decisions" in green,
-  # and the waiting bar under "86 %" (card 212) shows the two waits in light greens and the rest in line grey.
+  # above the headline and above each lever is in capitals, "Faster decisions" in green.
+  # Its third, the waiting bar in light greens, left the page with card 247.
   CAPITALS_193 = /\A\.eyebrow\z/
   GREEN_TEXT_193 = /\A\.eyebrow\.green\z/
-  WAITING_BAR_193 = { "#C9E6D5" => /\A\.w-review\z/, "#E4F2EA" => /\A\.w-release\z/, "#DCE0EC" => /\A\.w-other\z/ }.freeze
+  # Card 247 (design version 1797870004-d528; Sven, 2026-12-21 17:12) adds named
+  # exceptions, each tied to a place on the page by its data-testid; every other rule
+  # holds. The two charts under "Building is no longer the slow part" draw in four
+  # greys of their own, and the two marks on the line of our measured cards are round.
+  # Green also marks our result and where the loop closes: the chart of our measured
+  # cards, the sentence between the charts, the measured story below the chat, the
+  # way back from Live to Refine, and the product loop.
+  CHARTS_247 = %w[anthropic-example measured-cards].freeze
+  CHART_GREYS_247 = ["#B9BECD", "#E6E9F1", "#D3D8E4", "#8A91A8"].freeze
+  ROUND_MARKS_247 = %w[measured-cards].freeze
+  GREEN_247 = %w[measured-cards bridge measured-story lap-back product-loop].freeze
   NAMED_COLOURS = %w[black white red green blue gray grey silver orange yellow purple navy teal].freeze
   COLOUR = /#\h{3,8}\b|rgba?\([^)]*\)|hsla?\([^)]*\)|(?<![\w-])(?:#{NAMED_COLOURS.join("|")})(?![\w-])/i
 
@@ -76,6 +86,11 @@ module SiteStyles
     end
   end
 
+  # Whether an element is, or lies inside, one of the places with these data-testids.
+  def inside?(node, places)
+    ([node] + node.ancestors.to_a).any? { |n| n.respond_to?(:[]) && places.include?(n["data-testid"]) }
+  end
+
   # Card 105: the legend of the loop in the hero marks the team's decisions too
   # (data-decides="team"), in the same green as the steps below.
   def team_decides?(node) = %w[gate decision].include?(node["data-testid"]) || node["data-decides"] == "team"
@@ -103,36 +118,53 @@ RSpec.describe "151 - Landing page: plainer components", story: "151" do
       end
     end
 
-    it "sees only the colours of the style guide: ink, paper and green, nothing else" do
+    # card 247: the charts' four greys, and only inside the two charts
+    it "sees only the colours of the style guide: ink, paper and green, and four greys in the two charts" do
       vars = variables
       used = rules.flat_map { |_, decls| decls.values.flat_map { |v| colours_in(resolve(v, vars)) } }.uniq
-      expect(used - SiteStyles::PALETTE.values - SiteStyles::WAITING_BAR_193.keys).to eq([])
+      greys_elsewhere = on_page.flat_map do |sel, decls, nodes|
+        grey = decls.any? { |prop, v| prop !~ /\A--/ && (colours_in(v) & SiteStyles::CHART_GREYS_247).any? }
+        grey ? nodes.reject { |n| inside?(n, SiteStyles::CHARTS_247) }.map { |n| "#{sel} on <#{n.name} class=#{n['class'].inspect}>" } : []
+      end
+      aggregate_failures do
+        expect(used - SiteStyles::PALETTE.values - SiteStyles::CHART_GREYS_247).to eq([])
+        expect(greys_elsewhere.uniq).to eq([])
+      end
     end
 
-    it "sees green only where a person acts: links, buttons and the team's decisions" do
+    # card 247: and in the five places named above
+    it "sees green only where a person acts (links, buttons and the team's decisions), for our result and where the loop closes" do
       green_elsewhere = on_page.flat_map do |sel, decls, nodes|
         green = decls.any? { |prop, v| prop !~ /\A--/ && (colours_in(v) & SiteStyles::GREENS).any? }
         green &&= sel !~ SiteStyles::GREEN_TEXT_193
-        green ? nodes.reject { |n| acts_here?(n) }.map { |n| "#{sel} on <#{n.name} class=#{n['class'].inspect}>" } : []
+        if green
+          nodes.reject { |n| acts_here?(n) || inside?(n, SiteStyles::GREEN_247) }.map { |n| "#{sel} on <#{n.name} class=#{n['class'].inspect}>" }
+        else
+          []
+        end
       end
       expect(green_elsewhere.uniq).to eq([])
     end
 
-    it "sees no tinted boxes: every ground is paper, white or ink, and green only on a button" do
-      tinted = on_page.flat_map do |sel, decls, _|
+    # card 247: the parts of the two charts are drawn in their greys
+    it "sees no tinted boxes: every ground is paper, white or ink, and green only on a button; greys only in the two charts" do
+      tinted = on_page.flat_map do |sel, decls, nodes|
+        in_a_chart = nodes.all? { |n| inside?(n, SiteStyles::CHARTS_247) }
         decls.select { |prop, _| prop =~ /\Abackground(-color)?\z/ }
              .flat_map { |_, v| colours_in(v) - SiteStyles::PLAIN_GROUNDS }
-             .reject { |c| SiteStyles::WAITING_BAR_193[c]&.match?(sel) }.map { |c| "#{sel}: #{c}" }
+             .reject { |c| in_a_chart && SiteStyles::CHART_GREYS_247.include?(c) }.map { |c| "#{sel}: #{c}" }
       end
       expect(tinted).to eq([])
     end
 
-    it "sees no rounded cards and no pill shapes: corners of at most 4 px, circles only for faces and the open/close control of a folded row" do
+    # card 247: and for the two marks on the line of our measured cards
+    it "sees no rounded cards and no pill shapes: corners of at most 4 px, circles only for faces, the open/close control of a folded row and the marks on the chart's line" do
       rounded = on_page.filter_map do |sel, decls, nodes|
         radius = decls["border-radius"] or next
         corners = radius.split
         ok = corners.all? { |c| c == "0" || (c.end_with?("px") && c.to_f <= 4) } || (radius == "50%" && sel.include?("avatar")) ||
-             (radius == "50%" && nodes.any? && nodes.all? { |n| n.ancestors("summary").any? }) # card 207
+             (radius == "50%" && nodes.any? && nodes.all? { |n| n.ancestors("summary").any? }) || # card 207
+             (radius == "50%" && nodes.any? && nodes.all? { |n| inside?(n, SiteStyles::ROUND_MARKS_247) }) # card 247
         "#{sel}: #{radius}" unless ok
       end
       expect(rounded).to eq([])

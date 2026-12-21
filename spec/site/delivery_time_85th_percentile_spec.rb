@@ -3,14 +3,19 @@
 # big number "49 min" in the waiting section; the big number, the headline, the bar
 # and the footnote stay as card 212 (clear for first-time visitors) left them.
 # Words only, no design draft (acceptance criterion 4).
-require "digest"
+#
+# Card 247 (landing page and README: positioning and hero; design version
+# 1797870004-d528) took that sentence, the big number, the headline, the bar and the
+# footnote off the page: the delivery time is now stated on the 66 cards of two
+# products (52 minutes, 85 % within 3.1 hours; spec/site/positioning_and_hero_spec.rb).
+# The three examples that read them on the page left with them. What stays is how the
+# numbers of Loop and Ship's own 33 cards are counted: the chart's source line still
+# names their median, 49 minutes.
 
 module Card215
   BIG_NUMBER = "49 min"
   SENTENCE = "Half of the cards are live within 49 minutes of the go-ahead, 85 % within 6 hours. " \
              "Acceptance test and build included."
-  REPLACED = "The median card, from the go-ahead to start it until it is live."
-
   # Source: status history of the 33 cards with Done between 12 and 18 December 2026,
   # counted from the first delivery status to Done (the flow dashboard's clock; control
   # room, 2026-12-20). Delivery times in minutes, one decimal, sorted.
@@ -19,15 +24,6 @@ module Card215
     40.2, 40.8, 43.4, 45.0, 48.0, 48.9, 49.6, 55.0, 58.0, 79.1, 82.0,
     157.0, 157.9, 188.0, 189.0, 205.9, 356.9, 387.0, 665.0, 970.1, 2708.1, 2869.5
   ].freeze
-
-  # What stays, compared with the page on main at 9806260 (after card 212) without
-  # pinning its words and numbers a second time: card 212's spec holds them. Each
-  # entry is the fingerprint of the text as visitors read it.
-  ON_MAIN = {
-    "headline" => "8c597c8abc0946ad",
-    "bar" => "65ef0f1ab485e215",
-    "footnote" => "6f62796d4d7c2d56"
-  }.freeze
 
   module_function
 
@@ -41,49 +37,9 @@ module Card215
 
   def median_minutes = percentile(DELIVERY_MINUTES, 0.5)
   def percentile_85_hours = percentile(DELIVERY_MINUTES, 0.85) / 60.0
-
-  # The stats of the waiting section as [big number, sentence below].
-  def stats(page)
-    page.all("#waiting .stats p").map { |p| [p.first("b").text, p.first("span").text] }
-  end
-
-  # The parts that stay, as visitors read them. The bar: its spoken label, the numbers
-  # in its four parts and the key below it.
-  def unchanged_parts(page)
-    figure = page.find("#waiting figure.waits")
-    bar = [figure.find(".waits-bar")["aria-label"]] + figure.all(".waits-bar span").map(&:text) +
-          figure.all(".waits-key li").map(&:text)
-    { "headline" => page.find("#waiting h2").text, "bar" => bar.join(" | "), "footnote" => figure.find("figcaption").text }
-  end
-
-  def fingerprint(text) = Digest::SHA256.hexdigest(text)[0, 16]
 end
 
 RSpec.describe "215 - Landing page: delivery time as the 85th percentile", story: "215" do
-  before { visit "/" }
-
-  context "when a visitor who knows flow metrics reads how long a card takes" do
-    it "reads under the big number that half of the cards are live within 49 minutes, and 85 % within 6 hours" do
-      aggregate_failures do
-        expect(Card215.stats(page).to_h[Card215::BIG_NUMBER]).to eq(Card215::SENTENCE)
-        expect(find("#waiting").text).not_to include(Card215::REPLACED)
-      end
-    end
-
-    it "still sees 49 min as the big number, first in the section" do
-      expect(Card215.stats(page).first.first).to eq(Card215::BIG_NUMBER)
-    end
-
-    it "finds the headline, the bar and the footnote word for word as they were" do
-      aggregate_failures do
-        Card215.unchanged_parts(page).each do |part, text|
-          expect(Card215.fingerprint(text)).to eq(Card215::ON_MAIN.fetch(part)),
-                                               "the #{part} is no longer the one on main at 9806260; it reads: #{text}"
-        end
-      end
-    end
-  end
-
   context "when the numbers of that sentence are counted from the 33 cards, the way the flow dashboard counts" do
     it "gets 49 minutes as the median and 6.0 hours as the 85th percentile by linear interpolation" do
       times = Card215::DELIVERY_MINUTES

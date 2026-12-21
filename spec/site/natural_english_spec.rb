@@ -7,9 +7,14 @@
 # works intro, the second paragraph on standing go-aheads and the Good Vibes line;
 # their rows are gone, and the rows it reworded say so.
 
-NEW_INTRO = "An AI chat belongs to one person, even on a team plan. Product work is a team sport. " \
-            "Loop and Ship brings Claude into your team's chat: you talk in the thread, Claude does the work, " \
-            "and your approvals decide what gets built and what ships."
+# Card 247 (landing page and README: positioning and hero; design version
+# 1797870004-d528): the description for search results and link previews is the
+# hero's lead; the heading "How a card moves from thread to live" and the paragraph
+# and the two list entries on whose go-ahead counts left the page, and their rows
+# left this table.
+DESCRIPTION_247 = "Loop and Ship gives your team and Claude one way of working, from the idea in your chat to the " \
+                  "release. You decide what gets built and what goes live, and routine go-aheads follow rules you set. " \
+                  "The median card goes live 52 minutes after the go-ahead."
 
 # [where, today, proposed]
 REVISED_TEXTS = [
@@ -26,19 +31,11 @@ REVISED_TEXTS = [
    "It's on staging: latecomers now land on the results. Does it look right?"],
   ["Jule, 17:05", "gives the go", "gives the go-ahead"],
   ["Jule, 17:05, and 5 Live", "We all approve what we tested, ship it!", "We've all tested it and it works. Ship it!"],
-  ["How it works, heading", "How a card goes from thread to live", "How a card moves from thread to live"],
   ["2 Spec, policy (card 212)", "Next card, max 2 from spec to live", "Next card; limit: 2 between spec and live"],
   ["4 Staging, policy (card 212)", "Green CI, max 3 waiting on staging", "CI passes; limit: 3 waiting on staging"],
   ["4 Staging, Claude", "Puts it on staging and asks in the thread.", "Puts it on staging and asks for a review in the thread."],
   ["5 Live, Claude", "Releases, reports in the thread and closes the card.", "Releases it, reports back in the thread and closes the card."],
   ["Who gives the go-ahead, heading", "Whose go counts is a setting", "You set whose go-ahead counts"],
-  ["Who gives the go-ahead, first paragraph",
-   "You decide who approves specs and who gives the go to release. It's written down in one file in your repository, " \
-   "docs/loop-and-ship.md, and Claude checks it before it acts. A thumbs-up from anyone else is not a go.",
-   "You decide who approves acceptance tests and who gives the go-ahead to release. It's written down in one file in your repository, " \
-   "docs/loop-and-ship.md, and Claude checks it before acting. A thumbs-up from anyone else doesn't count."], # card 193
-  ["Several people", "Any one of them can give the go.", "Any one of them can give the go-ahead."],
-  ["The whole team", "The go counts once the team agrees in the thread.", "The go-ahead counts once the team agrees in the thread."],
   # "Get started" stays as the menu entry; the heading is checked on its own below.
   ["Get started, heading", nil, "Set up your loop. And ship."],
   ["What to type", "\"Set up the factory for my product.\"", "\"Set up Loop and Ship for my product.\""],
@@ -85,8 +82,8 @@ RSpec.describe "152 - Landing page: natural English, without factory", story: "1
       end
     end
 
-    it "sees the new intro in search results and link previews too" do
-      expect(page.find("meta[name=description]", visible: :all)[:content]).to eq(NEW_INTRO)
+    it "sees the hero's lead in search results and link previews too" do # card 247
+      expect(page.find("meta[name=description]", visible: :all)[:content]).to eq(DESCRIPTION_247)
     end
   end
 

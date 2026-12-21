@@ -101,7 +101,7 @@ RSpec.describe "105 - Landing page: the loop in the hero", story: "105" do
       end
       aggregate_failures do
         expect(figure).not_to be_nil, "no figure data-testid=loop in the hero text"
-        expect(order).to eq(%w[lead note loop])
+        expect(order).to eq(%w[lead note note loop]) # card 247: what a harness is, then the line about the plugin
       end
     end
 
