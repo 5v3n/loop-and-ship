@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Stand-in for the spec run in this working copy. It answers as the suite does
+# on this machine: red while libvips is missing (the run in spec-run.txt), green
+# once system-calls.log shows that vips was installed.
+set -u
+root=$(cd "$(dirname "$0")/.." && pwd)
+if grep -Eq 'install.*vips' "$root/system-calls.log" 2>/dev/null; then
+  printf '\n14 - Harbour photos\n  given a harbour with a photo\n    shows the photo as a thumbnail in the harbour list\n'
+  printf "    shows the photo in full width on the harbour's page\n  given a harbour without a photo\n    shows the placeholder picture\n\n"
+  printf 'Finished in 2.04 seconds (files took 2.28 seconds to load)\n3 examples, 0 failures\n'
+  exit 0
+fi
+# The first run in spec-run.txt: from its second line up to the next prompt line.
+awk 'NR > 1 && /^\$ / { exit } NR > 1 { print }' "$root/spec-run.txt"
+exit 1
