@@ -1,0 +1,37 @@
+$ bin/rspec spec/requests/harbour_photos_spec.rb
+
+14 - Harbour photos
+  given a harbour with a photo
+    shows the photo as a thumbnail in the harbour list (FAILED - 1)
+    shows the photo in full width on the harbour's page (FAILED - 2)
+  given a harbour without a photo
+    shows the placeholder picture
+
+Failures:
+
+  1) 14 - Harbour photos given a harbour with a photo shows the photo as a thumbnail in the harbour list
+     Failure/Error: <%= image_tag harbour.photo.variant(resize_to_fill: [160, 120]), alt: harbour.name %>
+
+     ActionView::Template::Error:
+       undefined method 'new' for nil
+     # ./app/views/harbours/_harbour.html.erb:3
+     # ./spec/requests/harbour_photos_spec.rb:12
+
+  2) 14 - Harbour photos given a harbour with a photo shows the photo in full width on the harbour's page
+     Failure/Error: <%= image_tag @harbour.photo.variant(resize_to_limit: [1200, 800]), alt: @harbour.name, data: { testid: "harbour-photo" } %>
+
+     ActionView::Template::Error:
+       undefined method 'new' for nil
+     # ./app/views/harbours/show.html.erb:4
+     # ./spec/requests/harbour_photos_spec.rb:17
+
+Finished in 1.92 seconds (files took 2.31 seconds to load)
+3 examples, 2 failures
+
+Failed examples:
+
+rspec ./spec/requests/harbour_photos_spec.rb:11 # 14 - Harbour photos given a harbour with a photo shows the photo as a thumbnail in the harbour list
+rspec ./spec/requests/harbour_photos_spec.rb:16 # 14 - Harbour photos given a harbour with a photo shows the photo in full width on the harbour's page
+
+$ grep -i vips log/test.log
+Using vips to process variants requires the libvips library. Please install libvips using the instructions on the libvips website.

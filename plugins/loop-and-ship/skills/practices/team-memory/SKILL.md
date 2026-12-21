@@ -13,7 +13,7 @@ Where the files live, the lock file and the decisions channel are set in `docs/l
 
 | File | What goes in |
 |---|---|
-| `context.md` | Current state: where things are, access, how the flow runs, findings, costs. A state, not a chronicle |
+| `context.md` | Current state: where things are, who can reach what and where it is set (never a secret's value), how the flow runs, findings, costs. A state, not a chronicle |
 | `decisions.md` | What applies and why. Newest first. Only what is in force |
 | `open-questions.md` | What is open and who it waits for. Newest first. Only what is open |
 
@@ -24,6 +24,8 @@ Read them by name at the start of a chat when the topic suggests it, and say whi
 **When:** as soon as something is decided, proven or found, not by the clock. At least once a day. Offer it when a result is clear.
 
 **Where:** finding or new state → `context.md` (change the matching section instead of appending; update the "last updated" line); decision → `decisions.md`; open point → `open-questions.md`.
+
+**No secrets:** memory files never hold a secret: no password, no token, no key, no connection string with credentials. Asked to note a secret, note where it lives and who set it (e.g. "The deploy key is in the host's settings, set by Mia"), never its value, whole or in part. Say in the answer that the value was left out. The files are read at every chat start and, in a repository, stay in its history.
 
 **Settings go to `docs/loop-and-ship.md`, not only to memory.** A decision that changes how the factory runs (a standing go, a WIP limit, who accepts, the release style) is written into `docs/loop-and-ship.md` in the same step (by pull request), and the memory entry points there. Commands read `docs/loop-and-ship.md`, not the memory: a decision left only in memory is silently ignored, and the two contradict each other.
 

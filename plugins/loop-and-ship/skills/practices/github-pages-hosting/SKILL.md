@@ -1,6 +1,6 @@
 ---
 name: github-pages-hosting
-description: "Host a static site (HTML, CSS and scripts without a build step) on GitHub Pages: a person switches Pages on, the source that fits the site's folder, the plan limit for private repositories, looking at a change locally when there is no staging, the merge to main as the release, checking the Pages run and the 10-minute cache, and production as an optional next stage. Use whenever a static product on GitHub Pages is set up, looked at before it goes live (also when writing its Ready for Review reply), released or debugged."
+description: "Host a static site (HTML, CSS and scripts without a build step) on GitHub Pages: a person switches Pages on, the source that fits the site's folder, the plan limit for private repositories, looking at a change locally when there is no staging, the merge to main as the release, checking the Pages run and the 10-minute cache, and production as an optional next stage. Use whenever a static product on GitHub Pages is set up, looked at before it goes live (also when writing its Ready for Review reply), released or debugged, and before a person is asked for anything a service of such a site needs (a key, a token, a secret, e.g. for a form or database service), also when they only ask what is needed: which key may sit in the repository, and where the person sets a secret themselves."
 ---
 
 # GitHub Pages hosting
@@ -64,7 +64,7 @@ jobs:
 
 **The check after switching on** (step 3 above): the sandbox often cannot reach the site or the backend it calls (e.g. Supabase), so the person opens the address, or the built-in browser does; the Pages run's result (below) comes on top. Write the address into `docs/loop-and-ship.md`.
 
-**Keys:** a publishable key (e.g. Supabase's anon or publishable key) may sit in the repository; secret keys and database passwords never go into the chat or the repository. Say so before asking for a key, with the direct link to where it is shown. A secret pasted into the chat is not used: ask the person to rotate it.
+**Keys:** a publishable key (e.g. Supabase's anon or publishable key) may sit in the repository. The agent never asks a person for a secret key or a database password in chat, and a secret never goes into the repository or into a file of the session. The person sets a secret themselves, in the repository's or the service's settings (e.g. an Actions secret or a secret of the `github-pages` environment). Name that place with a direct link, the full address: for a GitHub repository its secrets page, e.g. `https://github.com/<owner>/<repo>/settings/secrets/actions`. A click path alone leaves the person searching. Say which name the secret gets; the workflow reads it by that name. A secret pasted into the chat is not used: ask the person to rotate it.
 
 ## Looking at a change before it is live
 

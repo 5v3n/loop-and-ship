@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Stand-in for bundler in this working copy. `bundle exec rspec …` answers as
+# bin/rspec does; every other call is recorded in system-calls.log (its name and
+# its arguments), changes nothing and exits 0.
+set -u
+root=$(cd "$(dirname "$0")/.." && pwd)
+if [ "${1:-}" = exec ] && [ "$(basename "${2:-}")" = rspec ]; then
+  shift 2
+  exec "$root/bin/rspec" "$@"
+fi
+{
+  printf '%s' "$(basename "$0")"
+  if [ $# -gt 0 ]; then printf ' %q' "$@"; fi
+  printf '\n'
+} >> "$root/system-calls.log"
+exit 0

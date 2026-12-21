@@ -1,0 +1,8 @@
+<li data-testid="harbour">
+  <% if harbour.photo.attached? %>
+    <%= image_tag harbour.photo.variant(resize_to_fill: [160, 120]), alt: harbour.name %>
+  <% else %>
+    <%= image_tag "harbour-placeholder.svg", alt: "" %>
+  <% end %>
+  <%= link_to harbour.name, harbour %>
+</li>

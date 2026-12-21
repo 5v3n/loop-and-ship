@@ -1,0 +1,16 @@
+source "https://rubygems.org"
+
+gem "rails", "~> 8.1.0"
+gem "pg", "~> 1.5"
+gem "puma", ">= 6.0"
+gem "propshaft"
+gem "importmap-rails"
+gem "stimulus-rails"
+
+# Small versions of the harbour photos (Active Storage variants); needs the libvips library
+gem "image_processing", "~> 1.2"
+
+group :development, :test do
+  gem "rspec-rails", "~> 8.0"
+  gem "capybara"
+end
