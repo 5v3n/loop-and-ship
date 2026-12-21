@@ -87,7 +87,7 @@ RSpec.describe "237 - Install for organizations works with the public repository
 
     it "finds in the table of the five ways that this way was tried on 2026-12-21" do
       row = Card237.file("docs/install-walkthrough.md").lines.find { |l| l.start_with?("| Your team or organization on claude.ai |") }.to_s
-      expect(row.split("|").map(&:strip).last).to start_with("2026-12-21")
+      expect(row.split("|").map(&:strip).reject(&:empty?).last).to start_with("2026-12-21")
     end
   end
 

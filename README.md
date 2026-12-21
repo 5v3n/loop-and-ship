@@ -129,16 +129,16 @@ Every change to a skill raises the version in `plugins/loop-and-ship/.claude-plu
 In a chat with Claude, write: "Set up Loop and Ship for my product." Before that, install it once. Pick the way you work:
 
 - **Your own claude.ai account** (Pro or Max, web or desktop app, or any account outside an organization that has it): each person adds it once, see below.
-- **Your team or organization on claude.ai** (Team or Enterprise): an owner adds this repo once as an organization marketplace (Organization settings → Plugins & skills → sync from GitHub); default access decides who gets it.
+- **Your team or organization on claude.ai** (Team or Enterprise): an owner adds a small private repository that lists Loop and Ship as an organization marketplace (Organization settings → Plugins & skills). Organization sync takes only private repositories; the [install walkthrough](docs/install-walkthrough.md) has the one file to copy. Default access decides who gets it.
 - **Claude Code** (in the terminal): `/plugin marketplace add 5v3n/loop-and-ship`, then `/plugin install loop-and-ship@loop-and-ship`.
-- **Any other agent** (Codex, Cursor, Copilot and many more, through the [skills CLI](https://skills.sh/docs/cli)): `npx skills add 5v3n/loop-and-ship`. It finds all 13 skills and asks which to install and for which agents; `--list` only shows them, `--skill <name>` picks single ones, `-a claude-code` picks the agent, `-g` installs for your user instead of the project. While the repo is private, the CLI uses your Git login (credential helper, GitHub CLI or SSH).
+- **Any other agent** (Codex, Cursor, Copilot and many more, through the [skills CLI](https://skills.sh/docs/cli)): `npx skills add 5v3n/loop-and-ship`. It finds all 16 skills and asks which to install and for which agents; `--list` only shows them, `--skill <name>` picks single ones, `-a claude-code` picks the agent, `-g` installs for your user instead of the project.
 - **Without a marketplace** (when your organization blocks marketplaces and npx): every release carries zips, see the [latest release](https://github.com/5v3n/loop-and-ship/releases/latest). On claude.ai, open **Plugins** in the sidebar, click **Add**, then **Upload plugin**, and upload `loop-and-ship.zip`: that brings every skill. For Claude Code, unzip `loop-and-ship.zip` in the folder where you start Claude, then run `/plugin marketplace add ./loop-and-ship` and `/plugin install loop-and-ship@loop-and-ship`. To pick single skills instead, each one also comes as its own `<skill>.zip` (e.g. `ground-rules.zip`); every command needs `ground-rules` and `story-map-status`.
 
 When each way was last tried: [docs/install-walkthrough.md](docs/install-walkthrough.md#the-five-ways).
 
 ### Your own claude.ai account, step by step
 
-You need a Claude account and, while this repository is private, read access to it on GitHub (ask Sven, then accept the invitation on GitHub).
+You need a Claude account.
 
 1. Open **Plugins** in the sidebar and click **Add** (top right), then **Add marketplace**.
 2. Choose **Add from a repository**. In the **URL** field type `5v3n/loop-and-ship` and pick **Use "5v3n/loop-and-ship"**. Leave **Sync automatically** on and click **Sync**. If Claude asks for GitHub, connect your GitHub account.
@@ -155,7 +155,7 @@ A release reaches you differently depending on how you installed Loop and Ship (
 
 | Installed via | How a new release arrives |
 |---|---|
-| claude.ai organization (Team, Enterprise) | by itself: the organization syncs when the release is pushed |
+| claude.ai organization (Team, Enterprise) | not known yet for the private repository that lists Loop and Ship: organization sync reacts to changes of that repository, so a release here may need a sync by hand (Organization settings → Plugins & skills → Marketplaces); checked with the next release |
 | claude.ai, your own account (web or desktop app) | only after **Plugins → loop-and-ship → ⋯ → Check for updates**; then it is active at once |
 | Claude Code | `/plugin marketplace update`, then `/plugin update loop-and-ship@loop-and-ship` |
 
