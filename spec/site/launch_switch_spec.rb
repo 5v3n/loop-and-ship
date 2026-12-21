@@ -39,6 +39,9 @@ module Card206
       text: "the install walkthrough",
       href: "#{REPO_URL}/blob/production/docs/install-walkthrough.md", target: "install-organization-walkthrough",
       way: "claude-ai-organization" },
+    # since 165 (README: tested with which agents): the test repository's address begins like the repository's
+    { place: "the way for any other agent", within: "#start details[data-install-way=skills-cli]", text: "test runs",
+      href: "#{REPO_URL}-cli-test-runs",                               target: "install-test-runs", way: "skills-cli" },
     { place: "the zip way to install", within: "#start details[data-install-way=zip]", text: "latest release",
       href: "#{REPO_URL}/releases/latest",                            target: "install-zip", way: "zip" },
     { place: "the install section",   within: "#start",                               text: "install walkthrough",
@@ -142,7 +145,7 @@ end
 RSpec.describe "206 - Launch switch: links lead to the repo, the fake door goes", story: "206" do
   describe "1. Every link to the repository opens it; no \"Coming soon\" note appears any more" do
     context "when a visitor looks for the way to the repository" do
-      it "finds eight links to it, from the header to the footer, none of them marked as coming soon" do
+      it "finds nine links to it and its test runs, from the header to the footer, none of them marked as coming soon" do
         visit "/"
         links = all("a[href^='#{REPO_URL}']", visible: :all)
         aggregate_failures do
@@ -249,7 +252,7 @@ RSpec.describe "206 - Launch switch: links lead to the repo, the fake door goes"
       include Card206::Browser
       after { reduce_motion(false) }
 
-      it "counts each of the eight links once as #{Card206::EVENT}, under the link's own id, and never as coming soon" do
+      it "counts each of the nine links once as #{Card206::EVENT}, under the link's own id, and never as coming soon" do
         counted = []
         gone = []
         Card206::LINKS.each do |link|
