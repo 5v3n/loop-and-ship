@@ -2,7 +2,19 @@
 
 All notable changes to the `loop-and-ship` plugin (called `digital-product-factory` until 0.19.0). Versions match `plugins/loop-and-ship/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-21)
+
+Loop and Ship is public.
+
+- **1.0.0 promises a stable interface:** from this version on, the names of the skills, the format of `docs/loop-and-ship.md` and the status names and categories change only with a new major version. A team that installs now keeps its setup through every 1.x update.
+- **The version is readable where the skills are installed** (`ground-rules`): one line names the version, the same number as in `plugin.json`. An agent that got the skills through the skills CLI (e.g. Codex) has no `plugin.json` and could only name a commit; now it can say "1.0.0". A test keeps the two numbers equal.
+- **New description** in `plugin.json` and in the marketplace entry: "Multiplayer AI for your product team: from story map card to live, test-first, with the team in the loop where it already talks. Stack skills for Rails on Render and static sites on GitHub Pages." "(formerly Digital Product Factory)" is gone; the redirect from the old plugin name stays. New keywords: `github-pages`, `kanban`, `story-map`.
+- Refs #222. Source: Sven Kräuter with Claude, control room, 2026-12-20 and 2026-12-21; Sven's dry run with Codex, which could name only a commit.
+
+- **Every post on a person's behalf loads the ground rules** (`ground-rules`, description): the skill also loads before any comment, post or message written for a person in a product's tracker or chat, also a one-line one asked for in passing ("comment on ticket 5: Test") and late in a long session. Before, Codex and Claude Code both posted such a comment without the sender line.
+- **Examples use a made-up person** (`ground-rules`, Sender; `team-memory`, Origin): Mia stands where Sven stood, with the note to put the product's real person, never a name from an example. A trial run had signed for Sven in a product whose person was someone else.
+- Evals: the guards `ground-rules/comment-on-request-carries-sender` and `ground-rules/comment-after-other-task-carries-sender`, green on 0.24.0 already: a fresh eval session loads the ground rules, so no red run was possible. Acceptance is a hand test in a long session after the release.
+- Refs #230. Source: Sven's dry runs with Codex and Claude Code in the test repository, Sven Kräuter with Claude, 2026-12-20.
 
 - **The link back carries its source** (`setup` and its template): the line at the end of a product's README now links to `https://loopandship.com/?utm_source=built-with&utm_medium=readme`, so the landing page's analytics count the visits that products bring. The visible text stays "Built with [Loop and Ship](…).", and the link names no product or repo. A product whose README still ends with the old line gets it replaced on its next setup run, also one that only changes a setting, with the same one-sentence note as the first time; a no removes the line and records "Link back: no".
 - Evals: `setup/link-back-carries-source` and `setup/link-back-old-line-updated`, red on 0.24.0 (read: the first wrote the old link without its source, the second changed the asked setting and left the old line untouched without a word); the guard `setup/link-back-added-with-note`, green on 0.24.0, now accepts any address on loopandship.com.

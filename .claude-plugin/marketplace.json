@@ -10,7 +10,7 @@
     {
       "name": "loop-and-ship",
       "source": "./plugins/loop-and-ship",
-      "description": "Loop and Ship (formerly Digital Product Factory): the workflow from story map card to live, test-first Rails development, and Rails hosting on Render.",
+      "description": "Multiplayer AI for your product team: from story map card to live, test-first, with the team in the loop where it already talks. Stack skills for Rails on Render and static sites on GitHub Pages.",
       "keywords": [
         "workflow",
         "story-mapping",
@@ -18,7 +18,10 @@
         "tdd",
         "rspec",
         "rails",
-        "render"
+        "render",
+        "github-pages",
+        "kanban",
+        "story-map"
       ]
     }
   ],
