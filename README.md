@@ -167,14 +167,16 @@ Plugins take effect in a new chat. Skills are called with the plugin prefix, e.g
 
 ## Tested with
 
-Loop and Ship is developed with Claude Code and claude.ai. The table lists the coding agents it was installed and run with, each documented in the public [test repository](https://github.com/5v3n/loop-and-ship-cli-test-runs).
+Loop and Ship is built with Claude every day, in claude.ai chats and with Claude Code. Its rules are guarded by evals, and those evals run in Claude. Other agents are tried by hand. The table lists the coding agents it was installed and run with, each documented in the public [test repository](https://github.com/5v3n/loop-and-ship-cli-test-runs).
 
 | Agent | Version | Loop and Ship | Result | Run |
 |---|---|---|---|---|
 | Claude Code | 2.1.331 | 0.23.0 | works | [run](https://github.com/5v3n/loop-and-ship-cli-test-runs/blob/claude-code/docs/cli/claude-code.md) |
-| Codex CLI | 0.179.0 | 0.23.0 | works | [run](https://github.com/5v3n/loop-and-ship-cli-test-runs/blob/codex/docs/cli/codex.md) |
+| Codex CLI | 0.179.0 | 0.23.0 | installs and runs; known gap: a post asked for in passing has no sender line | [run](https://github.com/5v3n/loop-and-ship-cli-test-runs/blob/codex/docs/cli/codex.md) |
 
 December 2026. Only agents with a documented run appear here. To test another agent, follow "Test another agent" in the test repository's README.
+
+Any other agent: untested. The skills follow the open [Agent Skills](https://agentskills.io) standard, so an agent that supports it can load them. Whether it follows every rule is a different question: evals for other agents do not exist yet.
 
 ## Security
 
