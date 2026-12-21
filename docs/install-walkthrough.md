@@ -30,7 +30,7 @@ You need a claude.ai account.
 
 Organization sync takes only private or internal repositories, and this repository is public. So the organization gets a small private repository of its own with one file, which lists Loop and Ship by its source. Nothing is copied, and the same file can list more plugins later. Tried on 2026-12-21 with v1.0.0.
 
-1. Create a **private** repository on GitHub, in the account or organization your Claude organization is connected to (any name, e.g. `claude-team-plugins`), with this one file, `.claude-plugin/marketplace.json`:
+1. Create a **private** repository on GitHub, in the account or organization your Claude organization is connected to (any name, e.g. `team-plugins`), with this one file, `.claude-plugin/marketplace.json`:
 
 ```json
 {
