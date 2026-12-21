@@ -12,9 +12,9 @@
 require "json"
 
 module Card237
-  WAY = "An owner adds a small private repository that lists Loop and Ship as an organization marketplace, " \
-        "under Organization settings, Plugins & skills. Organization sync takes only private repositories; " \
-        "the install walkthrough has the one file to copy."
+  WAY = "An owner creates a small private repository of their own that lists Loop and Ship, and adds it as an " \
+        "organization marketplace under Organization settings, Plugins & skills. Organization sync takes only " \
+        "private repositories; the install walkthrough has the one file to copy."
   WALKTHROUGH_URL = "https://github.com/5v3n/loop-and-ship/blob/production/docs/install-walkthrough.md"
   # What the one file says about Loop and Ship: where organization sync fetches it.
   SOURCE = { "source" => "git-subdir", "url" => "https://github.com/5v3n/loop-and-ship.git",
@@ -35,7 +35,7 @@ RSpec.describe "237 - Install for organizations works with the public repository
     before { visit "/" }
     let(:way) { find("#start details[data-install-way='claude-ai-organization']", visible: :all) }
 
-    it "reads that a small private repository lists Loop and Ship, and why" do
+    it "reads that they create a small private repository of their own that lists Loop and Ship, and why" do
       expect(Card237.squish(way.all("p", visible: :all).map { |p| p.text(:all) }.join(" "))).to eq(Card237::WAY)
     end
 
@@ -49,7 +49,7 @@ RSpec.describe "237 - Install for organizations works with the public repository
     it "finds the same way there, with the link to the walkthrough" do
       bullet = Card237.readme_install.lines.find { |l| l.include?("**Your team or organization on claude.ai**") }.to_s
       aggregate_failures do
-        expect(bullet).to include("private repository that lists Loop and Ship")
+        expect(bullet).to include("private repository of their own that lists Loop and Ship")
         expect(bullet).to include("Organization sync takes only private repositories")
         expect(bullet).to include("(docs/install-walkthrough.md)")
         expect(bullet).not_to include("adds this repo once")

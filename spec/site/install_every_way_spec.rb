@@ -13,7 +13,7 @@ module Card207
       text: "Open Plugins, Add, Add marketplace, and enter 5v3n/loop-and-ship. Then add loop-and-ship with the plus sign." },
     { key: "claude-ai-organization", name: "Your team or organization on claude.ai", for: "Team or Enterprise",
       # since 237 (install for organizations works with the public repository)
-      text: "An owner adds a small private repository that lists Loop and Ship as an organization marketplace, under Organization settings, Plugins & skills. Organization sync takes only private repositories; the install walkthrough has the one file to copy." },
+      text: "An owner creates a small private repository of their own that lists Loop and Ship, and adds it as an organization marketplace under Organization settings, Plugins & skills. Organization sync takes only private repositories; the install walkthrough has the one file to copy." },
     { key: "claude-code", name: "Claude Code", for: "In the terminal",
       commands: ["/plugin marketplace add 5v3n/loop-and-ship", "/plugin install loop-and-ship@loop-and-ship"] },
     { key: "skills-cli", name: "Any other agent", for: "Codex, Cursor, Copilot and many more, through the skills CLI",
