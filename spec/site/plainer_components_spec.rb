@@ -32,6 +32,14 @@ module SiteStyles
   CHART_GREYS_247 = ["#B9BECD", "#E6E9F1", "#D3D8E4", "#8A91A8"].freeze
   ROUND_MARKS_247 = %w[measured-cards].freeze
   GREEN_247 = %w[measured-cards bridge measured-story lap-back product-loop].freeze
+  # Card 261 (install ways: a next step to click or copy; design version 1797956163-e30f;
+  # Sven, 2026-12-22 17:16) adds three named exceptions inside an open install way, every
+  # other rule holds: the frames of a button that leads out, of a value to copy and of the
+  # drawn plus have corners of 6 px, the numbers of the steps stand in circles, and the
+  # ground of the Copy control and of the drawn plus is ink soft.
+  FRAMES_261 = ".way-body .go, .way-body .copy, .way-body .plus"
+  STEP_NUMBER_261 = ".way-body ol.steps li::before"
+  INK_SOFT_261 = ".way-body .copy button, .way-body .plus"
   NAMED_COLOURS = %w[black white red green blue gray grey silver orange yellow purple navy teal].freeze
   COLOUR = /#\h{3,8}\b|rgba?\([^)]*\)|hsla?\([^)]*\)|(?<![\w-])(?:#{NAMED_COLOURS.join("|")})(?![\w-])/i
 
@@ -85,6 +93,9 @@ module SiteStyles
       [sel, decls.transform_values { |v| resolve(v, vars) }, found] unless found.empty?
     end
   end
+
+  # Whether all these elements are of the kind a selector names (card 261).
+  def only?(doc, nodes, selector) = nodes.any? && (nodes - doc.css(selector).to_a).empty?
 
   # Whether an element is, or lies inside, one of the places with these data-testids.
   def inside?(node, places)
@@ -152,7 +163,9 @@ RSpec.describe "151 - Landing page: plainer components", story: "151" do
         in_a_chart = nodes.all? { |n| inside?(n, SiteStyles::CHARTS_247) }
         decls.select { |prop, _| prop =~ /\Abackground(-color)?\z/ }
              .flat_map { |_, v| colours_in(v) - SiteStyles::PLAIN_GROUNDS }
-             .reject { |c| in_a_chart && SiteStyles::CHART_GREYS_247.include?(c) }.map { |c| "#{sel}: #{c}" }
+             .reject { |c| in_a_chart && SiteStyles::CHART_GREYS_247.include?(c) }
+             .reject { |c| c == SiteStyles::PALETTE["ink soft"] && only?(doc, nodes, SiteStyles::INK_SOFT_261) } # card 261
+             .map { |c| "#{sel}: #{c}" }
       end
       expect(tinted).to eq([])
     end
@@ -164,7 +177,9 @@ RSpec.describe "151 - Landing page: plainer components", story: "151" do
         corners = radius.split
         ok = corners.all? { |c| c == "0" || (c.end_with?("px") && c.to_f <= 4) } || (radius == "50%" && sel.include?("avatar")) ||
              (radius == "50%" && nodes.any? && nodes.all? { |n| n.ancestors("summary").any? }) || # card 207
-             (radius == "50%" && nodes.any? && nodes.all? { |n| inside?(n, SiteStyles::ROUND_MARKS_247) }) # card 247
+             (radius == "50%" && nodes.any? && nodes.all? { |n| inside?(n, SiteStyles::ROUND_MARKS_247) }) || # card 247
+             (radius == "50%" && sel == SiteStyles::STEP_NUMBER_261) || # card 261
+             (radius == "6px" && only?(doc, nodes, SiteStyles::FRAMES_261)) # card 261
         "#{sel}: #{radius}" unless ok
       end
       expect(rounded).to eq([])
