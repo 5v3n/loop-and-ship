@@ -2,6 +2,14 @@
 
 All notable changes to the `loop-and-ship` plugin (called `digital-product-factory` until 0.19.0). Versions match `plugins/loop-and-ship/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 1.2.0 (2026-12-22)
+
+- **The workflow for GitHub Pages goes through on the first run** (`github-pages-hosting`): upload and deploy are two jobs, a failed deploy is tried once more after a minute, and each of GitHub's actions is named at its current major version (`checkout@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`). Before, one job did both: `deploy-pages` asks only once for the uploaded page, and right after the upload GitHub sometimes does not list it yet, so a release could end with "No artifacts named "github-pages" were found for this workflow run".
+- **A failed Pages run gets a fresh one, never a re-run** (`github-pages-hosting`, "Release"): a re-run can upload the page a second time and fail on that. The agent also says that the person's change is not the cause when the log shows this fault.
+- **Your product already has the old workflow?** An update of the plugin does not change files in your repository. At each release the agent says in one sentence that the old workflow can fail, and proposes the new one as a card. It changes nothing without a yes.
+- Evals: new `github-pages-hosting/setup-workflow-deploys-on-first-run`, `github-pages-hosting/failed-pages-run-starts-a-fresh-one` and `github-pages-hosting/release-names-the-old-workflow`. A test keeps the workflow in the skill the same as the one this repository deploys its landing page with. Results in the pull request.
+- Refs #265. Source: Loop and Ship's own failed Pages runs (263), Sven Kräuter with Claude, 2026-12-22.
+
 ## 1.1.1 (2026-12-21)
 
 - **New description** in `plugin.json`, in the plugin entry and in the marketplace's own description of `marketplace.json`: Loop and Ship is "a multiplayer process harness for AI-powered product development", in the words of the landing page's hero (247). The plugin's description reads: "A multiplayer process harness for AI-powered product development: from story map card to live, test-first, with the team in the loop where it already talks. Every lesson becomes a new card, so each round improves the product and the way you build it." It no longer names the stack skills for Rails on Render and static sites on GitHub Pages, because the plugin does not depend on a stack; `rails`, `render`, `rspec` and `github-pages` stay in the keywords. No skill changed apart from the version line in `ground-rules`.
