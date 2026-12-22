@@ -9,9 +9,13 @@
 # preview reads them. Whether a real app shows the picture is checked after the
 # release (criterion 3), and how the picture looks against draft G in the
 # acceptance.
+#
+# Card 257 (link preview picture follows the positioning, design draft N approved
+# by Sven on 2026-12-22 11:14): the picture says the page's claim since 247, and
+# its alternative text says it too.
 RSpec.describe "159 - Landing page: link preview with a picture", story: "159" do
   site_url = "https://loopandship.com"
-  statement = "Claude builds in your team's chat. Your approvals decide what ships."
+  statement = "Build at AI speed. Stay in control without the long waits." # 257
 
   def meta(key)
     tag = first("meta[property='#{key}'], meta[name='#{key}']", visible: :all, minimum: 0)
@@ -53,7 +57,7 @@ RSpec.describe "159 - Landing page: link preview with a picture", story: "159" d
         end
       end
 
-      it "describes the picture in words with the statement of draft G" do
+      it "describes the picture in words with the claim of draft N", story: "257" do
         expect(meta("og:image:alt")).to include("Loop and Ship").and include(statement)
       end
 
