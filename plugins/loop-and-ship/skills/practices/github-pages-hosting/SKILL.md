@@ -47,20 +47,35 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.second_try.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: second_try
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
 ```
+
+**Why two jobs and a second try:** `deploy-pages` asks only once for the uploaded page, and right after the upload GitHub sometimes does not list it yet; the run then fails with "No artifacts named "github-pages" were found for this workflow run" (a known fault, [issue 451](https://github.com/actions/deploy-pages/issues/451), also in v5). The second job starts some seconds later, and a failed deploy is tried once more after a minute. Keep both when you adapt the workflow.
+
+**An old workflow in the product** (upload and deploy in one job, or older major versions than above): whenever you release or look into a Pages run, read `.github/workflows/pages.yml`. If it is the old one, tell the person in one sentence that its first run after a release can fail because it uploads and deploys in one job, and propose the workflow above as a card of its own. Say it at every release until it is changed, never hold the release back for it, and change nothing and create no card without a yes.
 
 **The check after switching on** (step 3 above): the sandbox often cannot reach the site or the backend it calls (e.g. Supabase), so the person opens the address, or the built-in browser does; the Pages run's result (below) comes on top. Write the address into `docs/loop-and-ship.md`.
 
@@ -85,7 +100,9 @@ The merge is the release. After the acceptance on the pull request and the go fr
 
 1. **Merge the pull request into `main`** in the merge style the settings name (e.g. `gh pr merge <n> --merge`). No other branch is created or moved, and nothing is deployed by another route. If the session may not merge, give the person the command.
 2. **Check the Pages run for the merge commit** before calling the release live: `gh api "repos/<owner>/<repo>/actions/runs?branch=main&head_sha=<sha>"` (the workflow `Pages`, or `pages-build-deployment` for "Deploy from a branch") until its conclusion is `success`. A failed run: read its log, nothing is live.
+   **Start a fresh run, never re-run the failed one:** `gh workflow run pages.yml --ref main` (or "Run workflow" on the workflow's page). A re-run can upload the page a second time and then fails with "Multiple artifacts". If the log says "No artifacts named "github-pages" were found", the person's change is not the cause: the deploy asked before GitHub listed the upload. Say so, and look at the workflow ("An old workflow in the product" above).
 3. **Say that the site can show the old state for about 10 minutes**: GitHub Pages serves files with a cache of about 10 minutes. Check the live page after that, or with a new query string (`?v=2`). Link preview pictures are kept by their address in chat apps: a new picture gets a new file name.
+4. **Name an old workflow** in the same answer, if `.github/workflows/pages.yml` is one ("An old workflow in the product" above): one sentence and the proposed card.
 
 ## Next stage: a `production` branch
 
@@ -98,4 +115,5 @@ For a team that wants to collect merges on `main` before they go live, Pages can
 
 ## Versions
 
+- **2026-12-22** (Sven Kräuter, Claude): Workflow with two jobs, a second try and the current versions of GitHub's actions; a fresh run after a failed one; a hint while a product still has the old workflow (card 265). Source: Loop and Ship's own failed Pages runs of 15, 21 and 22 December 2026 (card 263).
 - **2026-12-19** (Sven Kräuter, Claude): New stack skill (card 67). Source: Loop and Ship's own landing page (`pages.yml`, cards 69, 160, 166, 185) and Jule's Good Vibes to Go (setup chat, 2026-12-11). Default changed in the review to `main` as the live branch, `production` as the next stage (Sven, 2026-12-19).
