@@ -16,17 +16,33 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Two jobs, as in GitHub's own examples (card 263): deploy-pages asks only once for the
+# uploaded artifact, and right after the upload GitHub sometimes does not list it yet
+# (github.com/actions/deploy-pages/issues/451). The second job starts some seconds later,
+# and a second try follows after a minute. The second try can go once deploy-pages asks
+# again by itself (its pull request 455).
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.second_try.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: second_try
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
