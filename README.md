@@ -135,7 +135,7 @@ Every change to a skill raises the version in `plugins/loop-and-ship/.claude-plu
 In a chat with Claude, write: "Set up Loop and Ship for my product." Before that, install it once. Pick the way you work:
 
 - **Your own claude.ai account** (Pro or Max, web or desktop app, or any account outside an organization that has it): each person adds it once, see below.
-- **Your team or organization on claude.ai** (Team or Enterprise): an owner creates a small private repository of their own that lists Loop and Ship, and adds it as an organization marketplace (Organization settings → Plugins & skills). Organization sync takes only private repositories; the [install walkthrough](docs/install-walkthrough.md) has the one file to copy. Default access decides who gets it.
+- **Your team or organization on claude.ai** (Team or Enterprise): every member adds it for their own account with the same steps, no owner needed. No **Add marketplace** in the menu? Then your organization has switched it off: ask an owner. To give it to every member at once, an owner creates a small private repository of their own that lists Loop and Ship, and adds it as an organization marketplace (Organization settings → Plugins & skills). Organization sync takes only private repositories; the [install walkthrough](docs/install-walkthrough.md) has the one file to copy. Default access decides who gets it.
 - **Claude Code** (in the terminal): `/plugin marketplace add 5v3n/loop-and-ship`, then `/plugin install loop-and-ship@loop-and-ship`.
 - **Any other agent** (Codex, Cursor, Copilot and many more, through the [skills CLI](https://skills.sh/docs/cli)): `npx skills add 5v3n/loop-and-ship`. It finds all 16 skills and asks which to install and for which agents; `--list` only shows them, `--skill <name>` picks single ones, `-a claude-code` picks the agent, `-g` installs for your user instead of the project.
 - **Without a marketplace** (when your organization blocks marketplaces and npx): every release carries zips, see the [latest release](https://github.com/5v3n/loop-and-ship/releases/latest). On claude.ai, open **Plugins** in the sidebar, click **Add**, then **Upload plugin**, and upload `loop-and-ship.zip`: that brings every skill. For Claude Code, unzip `loop-and-ship.zip` in the folder where you start Claude, then run `/plugin marketplace add ./loop-and-ship` and `/plugin install loop-and-ship@loop-and-ship`. To pick single skills instead, each one also comes as its own `<skill>.zip` (e.g. `ground-rules.zip`); every command needs `ground-rules` and `story-map-status`.
@@ -146,12 +146,13 @@ When each way was last tried: [docs/install-walkthrough.md](docs/install-walkthr
 
 You need a Claude account.
 
-1. Open **Plugins** in the sidebar and click **Add** (top right), then **Add marketplace**.
-2. Choose **Add from a repository**. In the **URL** field type `5v3n/loop-and-ship` and pick **Use "5v3n/loop-and-ship"**. Leave **Sync automatically** on and click **Sync**. If Claude asks for GitHub, connect your GitHub account.
-3. Syncing adds the *marketplace* only. Back on the **Plugins** page, under **From your marketplaces**, click **+** next to **loop-and-ship**. Claude confirms that it is added and ready to use.
-4. Open a **new chat** and write: "Load ground-rules and tell me which version of Loop and Ship is installed." Claude should load the skill from the plugin and name the version. "Unknown skill" means the plugin is not active: back to step 3.
-5. Connect your tools once under **Settings → Connectors**: the story map (e.g. Miro, pick the team the board belongs to), the tracker (e.g. Linear or GitHub Issues), the team chat (e.g. Slack, pick the right workspace) and GitHub, so Claude can read your product's repository.
-6. Start: "Set up Loop and Ship for my product" writes the product's `docs/loop-and-ship.md` (people, story map, tracker, chat). For a product that already has one: "Where does card 12 stand?"
+1. Open the [Plugins page on claude.ai](https://claude.ai/plugins) (**Plugins** in the sidebar) and click **Add** (top right), then **Add marketplace**.
+2. Enter the repository, `5v3n/loop-and-ship`, and start the sync. If Claude asks for GitHub, connect your GitHub account.
+3. **Not done yet:** this added the marketplace, not the plugin. Claude now shows Loop and Ship. Press the **+** next to it; on a computer it appears only when the pointer is over the row.
+4. Claude asks you to confirm, because the plugin contains components that run code: [three small scripts](plugins/loop-and-ship), two for the flow dashboard and one build script. Confirm. You are done when Claude says that Loop and Ship was added and is ready to use.
+5. Open a **new chat** and write: "Load ground-rules and tell me which version of Loop and Ship is installed." Claude should load the skill from the plugin and name the version. "Unknown skill" means the plugin is not active: back to step 3.
+6. Connect your tools once under **Settings → Connectors**: the story map (e.g. Miro, pick the team the board belongs to), the tracker (e.g. Linear or GitHub Issues), the team chat (e.g. Slack, pick the right workspace) and GitHub, so Claude can read your product's repository.
+7. Start: "Set up Loop and Ship for my product" writes the product's `docs/loop-and-ship.md` (people, story map, tracker, chat). For a product that already has one: "Where does card 12 stand?"
 
 The longer version, also for organizations and with troubleshooting: [docs/install-walkthrough.md](docs/install-walkthrough.md) (screenshots to come).
 

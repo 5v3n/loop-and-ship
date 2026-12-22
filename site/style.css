@@ -98,7 +98,8 @@ main section[id], main [id=how] { scroll-margin-top: 80px; }
 .lead { margin: 0; max-width: 34em; font-size: 20px; color: var(--ink-soft); }
 .actions { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
 /* Building blocks of the style guide (card 150, /styleguide): one green main button,
-   everything else a green, underlined link. No outlined buttons, no pills (card 151). */
+   everything else a green, underlined link. No outlined buttons, no pills (card 151),
+   except the steps that lead out of an install way (card 261). */
 .button {
   display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px;
   border-radius: 4px; text-decoration: none; font-size: 18px;
@@ -211,7 +212,47 @@ main section[id], main [id=how] { scroll-margin-top: 80px; }
 .way-body { padding: 0 56px 24px 0; }
 .way-body p { margin: 12px 0 0; max-width: 40em; color: var(--line); font-size: 16px; }
 .way-body p:first-child { margin-top: 0; }
-.way-body .commands { font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
+/* Card 261: a next step to click or copy (design version 1797956163-e30f, draft D). */
+.way-body .steps { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: step; max-width: 40em; }
+.way-body > .steps:first-child { margin-top: 0; }
+.way-body .steps li { counter-increment: step; position: relative; padding-left: 44px; margin-top: 16px; color: var(--line); font-size: 16px; line-height: 1.5; }
+.way-body .steps li:first-child { margin-top: 0; }
+.way-body ol.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: -2px; width: 28px; height: 28px; box-sizing: border-box;
+  border: 1px solid var(--muted); border-radius: 50%; display: grid; place-items: center;
+  font-size: 14px; font-weight: 700; color: var(--paper);
+}
+.way-body .steps li b { color: var(--paper); }
+.way-body .plus {
+  display: inline-grid; place-items: center; box-sizing: border-box; width: 22px; height: 22px; margin: 0 2px; vertical-align: -5px;
+  border: 1px solid var(--muted); border-radius: 6px; background: var(--ink-soft); color: var(--paper);
+  font-weight: 700; font-size: 17px; line-height: 1;
+}
+.way-body .finish { margin: 16px 0 0 44px; max-width: 37em; }
+.way-body .go {
+  display: inline-block; margin-top: 10px; padding: 9px 16px; border: 1px solid var(--green-on-ink); border-radius: 6px;
+  color: var(--green-on-ink); font-weight: 700; font-size: 15px; text-decoration: none;
+}
+.way-body a:focus-visible { outline: 2px solid var(--green-on-ink); outline-offset: 4px; }
+.way-body .copy {
+  display: flex; align-items: stretch; width: fit-content; max-width: 100%; margin-top: 10px;
+  border: 1px solid var(--muted); border-radius: 6px; overflow: hidden;
+}
+.way-body .copy + .copy { margin-top: 8px; }
+.way-body .copy code { padding: 9px 14px; font-size: 15px; color: var(--paper); overflow-wrap: anywhere; }
+.way-body .copy button {
+  flex: none; font: inherit; font-size: 14px; font-weight: 700; min-width: 76px; padding: 0 14px;
+  border: 0; border-left: 1px solid var(--muted); background: var(--ink-soft); color: var(--green-on-ink); cursor: pointer;
+}
+.way-body .copy button.done { background: var(--green-on-ink); color: var(--ink); }
+/* The frame cuts off what lies outside it, so the focus ring lies inside the control. */
+.way-body .copy button:focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
+.way-body .more { margin-top: 18px; font-size: 15px; }
+.way-body .owners { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--muted); }
+.way-body .owners b { color: var(--paper); }
+/* What a screen reader hears after a copy; nothing to see. */
+.heard { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 600px) { .way-body { padding-right: 0; } }
 .longer { margin: 24px 0 0; color: var(--line); font-size: 16px; }
 
 /* Proof and footer */

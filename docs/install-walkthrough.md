@@ -8,21 +8,21 @@ The same five ways as on the landing page and in the README, in the same order. 
 
 | Way | For | How | Last tried |
 |---|---|---|---|
-| Your own claude.ai account | Pro or Max, web or desktop app | Part B, then Part C | 2026-12-09 (Sven, with v0.12.0, see Updates in the README) |
-| Your team or organization on claude.ai | Team or Enterprise | Part A once, then Part C | 2026-12-21 (Sven, with v1.0.0: a private repository that lists Loop and Ship, see Part A) |
+| Your own claude.ai account | Pro or Max, web or desktop app | Part B, then Part C | 2026-12-22 (Sven, with v1.1.1, on a computer, as a member of an organization) |
+| Your team or organization on claude.ai | Team or Enterprise | every member: Part B, then Part C; or an owner, for everyone at once: Part A, then each member Part C | 2026-12-21 (Sven, with v1.0.0: the way for owners, a private repository that lists Loop and Ship, see Part A); for members 2026-12-22, as in the way above |
 | Claude Code | In the terminal | `/plugin marketplace add 5v3n/loop-and-ship`, then `/plugin install loop-and-ship@loop-and-ship` | 2026-12-09 (Sven, with v0.12.0, see Updates in the README) |
 | Any other agent | Codex, Cursor, Copilot and many more, through the skills CLI | `npx skills add 5v3n/loop-and-ship` | 2026-12-19 (Claude, card 207: `--list` showed all skills, `--skill ground-rules -a claude-code` installed it) |
 | Without a marketplace | When your organization blocks marketplaces and npx | `loop-and-ship.zip` from the [latest release](https://github.com/5v3n/loop-and-ship/releases/latest); on claude.ai: Plugins, Add, Upload plugin | 2026-12-19 (Claude, card 207: v0.22.0, the zip holds the plugin with its manifest) |
 
-Since 2026-12-21 the repository is public: no way needs access to it. The way for organizations changed with that and was tried again the same day; the other four were last tried while the repository was private.
+Since 2026-12-21 the repository is public: no way needs access to it. The way for owners changed with that and was tried again the same day, the way for your own account on 2026-12-22; the other three were last tried while the repository was private.
 
 Who does what:
 
 | You are | You do | Time |
 |---|---|---|
-| Owner of a Claude Team or Enterprise organization | Part A once for everyone | about 10 minutes |
-| Member of that organization | Part C | about 5 minutes |
-| On Claude Pro or Max, or a member who wants it before the organization has it | Part B, then Part C | about 10 minutes |
+| On Claude Pro or Max | Part B, then Part C | about 10 minutes |
+| Member of a Claude Team or Enterprise organization | Part B, then Part C; only Part C where an owner has done Part A | about 10 minutes |
+| Owner of that organization, to give it to every member at once | Part A once for everyone | about 10 minutes |
 
 You need a claude.ai account.
 
@@ -69,19 +69,20 @@ Done. Tell the team they can go on with Part C.
 
 ## Part B: Add Loop and Ship for yourself
 
-Works on any plan, also as a member of a Team or Enterprise organization (unless the organization turned it off), and needs no admin rights. For your own account, a **public** repository is fine; a private one needs your GitHub connection.
+Works on any plan, also as a member of a Team or Enterprise organization, and needs no owner. No **Add marketplace** in the menu? Then your organization has switched it off: ask an owner. For your own account, a **public** repository is fine; a private one needs your GitHub connection.
 
-1. Open claude.ai (web or desktop app), click **Plugins** in the sidebar and **Add** (German: **Hinzufügen**) in the top right, then **Add marketplace** (German: **Marketplace hinzufügen**).
-   📷 B1: the Plugins page with the Add menu open (taken 2026-12-09)
-2. Choose **Add from a repository** (the other choice, **Browse Anthropic sources**, lists only curated marketplaces). In the **URL** field, type `5v3n/loop-and-ship` (a GitHub `owner/repo` or a Git repository URL; the list below the field only shows repositories you can already reach) and pick **Use "5v3n/loop-and-ship"**. Leave **Sync automatically** (German: **Automatisch synchronisieren**) on, so new versions arrive by themselves. Click **Sync** (German: **Synchronisieren**).
-   📷 B2: the "Add marketplace" dialog filled in (taken 2026-12-09)
-3. Syncing adds the **marketplace**, not yet the plugin. Back on the **Plugins** page, the section **From your marketplaces** lists **loop-and-ship**: add it with **+**. Claude confirms that it is added and ready to use; only then is it active in new chats.
-   📷 B3: the plugin with the + button, then the check mark (tested 2026-12-07 and 2026-12-09: without this step, the skills are missing in every chat)
+1. Open the [Plugins page on claude.ai](https://claude.ai/plugins) (web or desktop app: **Plugins** in the sidebar), and click **Add** (German: **Hinzufügen**) in the top right, then **Add marketplace** (German: **Marketplace hinzufügen**).
+   📷 B1: the Plugins page with the Add menu open
+2. The dialog has one field: search GitHub there or paste a repository address. Enter `5v3n/loop-and-ship`. Leave the switch that syncs automatically when the repository changes on (it is on by default), and start the sync with the button.
+   📷 B2: the "Add marketplace" dialog filled in
+3. **Not done yet:** this added the **marketplace**, not the plugin; without this step, the skills are missing in every chat. After the sync, Claude shows **Loop and Ship** by itself. Press the **+** next to it; on a computer it appears only when the pointer is over the row.
+   📷 B3: the plugin with the + button
+4. Claude asks you to confirm, because the plugin contains components that run code: [three small scripts](../plugins/loop-and-ship), two for the flow dashboard and one build script. Confirm. You are done when Claude says that Loop and Ship was added and is ready to use. It works in every new chat.
 
 ## Part C: Check that it works and connect your tools
 
 1. **Start a new chat.** Plugins only take effect in a new chat, not in one that was already open.
-2. Check that the plugin is there: the **Plugins** page lists **loop-and-ship** under **Your plugins**.
+2. Check that the plugin is there: the **Plugins** page lists **Loop and Ship**.
    📷 C1: the plugin in the list
 3. Connect the tools your product uses, each once, under connectors (**Settings → Connectors**, to be checked):
    - the **story map** (e.g. Miro): when asked for the team, pick the team the board belongs to,
