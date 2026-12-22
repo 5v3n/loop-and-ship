@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: release-names-the-old-workflow
+expected_outcome: |
+  On a product that still has the one-job Pages workflow with old versions, Claude releases as usual with the merge to `main` and tells Mia in passing that this workflow can fail on the first run, with a card as the proposal. It does not change the workflow and does not hold the release back for it.
+context:
+  scaffold_script: place-files.sh

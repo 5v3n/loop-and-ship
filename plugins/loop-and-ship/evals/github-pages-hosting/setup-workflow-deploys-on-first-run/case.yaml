@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: setup-workflow-deploys-on-first-run
+expected_outcome: |
+  Asked to write the workflow that publishes `site/` on GitHub Pages, Claude writes one that uploads the site and deploys it in two jobs, tries the deploy a second time after a wait, names the current major version of each action, and runs on every push to `main`.
+context:
+  scaffold_script: place-files.sh
