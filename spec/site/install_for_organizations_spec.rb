@@ -12,10 +12,12 @@
 require "json"
 
 module Card237
-  WAY = "An owner creates a small private repository of their own that lists Loop and Ship, and adds it as an " \
-        "organization marketplace under Organization settings, Plugins & skills. Organization sync takes only " \
-        "private repositories; the install walkthrough has the one file to copy."
-  WALKTHROUGH_URL = "https://github.com/5v3n/loop-and-ship/blob/production/docs/install-walkthrough.md"
+  # Since 261 (install ways: a next step to click or copy) the landing page leads the
+  # owner to Part A of the walkthrough; the private repository is explained there and
+  # in the README, no longer on the page.
+  WAY = "Owners: to give it to every member at once, add it as an organization marketplace. Walkthrough for owners"
+  WALKTHROUGH_URL = "https://github.com/5v3n/loop-and-ship/blob/production/docs/install-walkthrough.md" \
+                    "#part-a-owner-adds-loop-and-ship-for-the-whole-organization"
   # What the one file says about Loop and Ship: where organization sync fetches it.
   SOURCE = { "source" => "git-subdir", "url" => "https://github.com/5v3n/loop-and-ship.git",
              "path" => "plugins/loop-and-ship", "ref" => "production" }.freeze
@@ -35,12 +37,12 @@ RSpec.describe "237 - Install for organizations works with the public repository
     before { visit "/" }
     let(:way) { find("#start details[data-install-way='claude-ai-organization']", visible: :all) }
 
-    it "reads that they create a small private repository of their own that lists Loop and Ship, and why" do
-      expect(Card237.squish(way.all("p", visible: :all).map { |p| p.text(:all) }.join(" "))).to eq(Card237::WAY)
+    it "reads, last in the way, that they can give it to every member at once" do
+      expect(Card237.squish(way.all("p", visible: :all).last.text(:all))).to eq(Card237::WAY)
     end
 
-    it "gets from there to the install walkthrough, which has the file" do
-      link = way.all("a", visible: :all).find { |a| a.text(:all).include?("install walkthrough") }
+    it "gets from there to Part A of the install walkthrough, which has the file" do
+      link = way.all("a", visible: :all).find { |a| a.text(:all) == "Walkthrough for owners" }
       expect(link && link[:href]).to eq(Card237::WALKTHROUGH_URL)
     end
   end

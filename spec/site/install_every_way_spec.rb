@@ -10,17 +10,18 @@ module Card207
   # Constants stay in this module, so they do not leak into other spec files (lesson on 112).
   WAYS = [
     { key: "claude-ai-account", name: "Your own claude.ai account", for: "Pro or Max, web or desktop app",
-      text: "Open Plugins, Add, Add marketplace, and enter 5v3n/loop-and-ship. Then add loop-and-ship with the plus sign." },
+      # since 261 (install ways: a next step to click or copy) the ways read as steps; its spec has every word
+      text: "Not done yet: this added the marketplace, not the plugin." },
     { key: "claude-ai-organization", name: "Your team or organization on claude.ai", for: "Team or Enterprise",
-      # since 237 (install for organizations works with the public repository)
-      text: "An owner creates a small private repository of their own that lists Loop and Ship, and adds it as an organization marketplace under Organization settings, Plugins & skills. Organization sync takes only private repositories; the install walkthrough has the one file to copy." },
+      # since 261 the member way comes first, the owners' way second
+      text: "Every member adds it for their own account. No owner needed:" },
     { key: "claude-code", name: "Claude Code", for: "In the terminal",
       commands: ["/plugin marketplace add 5v3n/loop-and-ship", "/plugin install loop-and-ship@loop-and-ship"] },
     { key: "skills-cli", name: "Any other agent", for: "Codex, Cursor, Copilot and many more, through the skills CLI",
       commands: ["npx skills add 5v3n/loop-and-ship"],
       text: "It finds the skills and asks which to install and for which agents." },
     { key: "zip", name: "Without a marketplace", for: "When your organization blocks marketplaces and npx",
-      text: "Every release carries zips. Download loop-and-ship.zip from the latest release. On claude.ai: Plugins, Add, Upload plugin." }
+      text: "On claude.ai: Plugins, Add, Upload plugin." } # since 261
   ].freeze
 
   NAMES = WAYS.map { |w| w[:name] }.freeze
@@ -35,7 +36,8 @@ module Card207
     "The longer version, with troubleshooting: install walkthrough."
   ].freeze
 
-  PRIVACY = "It also counts which way to install you open, and when you copy one of its commands or click its download link; it never reads what you copy."
+  # since 261 with the marketplace name
+  PRIVACY = "It also counts which way to install you open, and when you copy a command or the marketplace name, or click its download link; it never reads what you copy."
 
   RELEASES = "https://github.com/5v3n/loop-and-ship/releases/latest"
   WALKTHROUGH = "https://github.com/5v3n/loop-and-ship/blob/production/docs/install-walkthrough.md"
@@ -77,7 +79,7 @@ RSpec.describe "207 - Install instructions for every way in", story: "207" do
         details = find("#start details[data-install-way='#{way[:key]}']", visible: :all)
         aggregate_failures do
           (way[:commands] || []).each { |c| expect(details.all("code", visible: :all).map { |code| code.text(:all) }).to include(c) }
-          expect(Card207.squish(details.all("p", visible: :all).map { |p| p.text(:all) }.join(" "))).to include(way[:text]) if way[:text]
+          expect(Card207.squish(details.all("p, li", visible: :all).map { |p| p.text(:all) }.join(" "))).to include(way[:text]) if way[:text]
         end
       end
     end

@@ -50,8 +50,8 @@
   }
 
   // Card 207: which way to install a visitor opens and, where the page can see
-  // it, which one they use: a copied command (Claude Code, skills CLI) or a click
-  // on the zip's download link. The two claude.ai ways count as opened only.
+  // it, which one they use: a command copied by hand (Claude Code, skills CLI) or a
+  // click on the zip's download link. Copy controls and next steps: card 261, below.
   var COPYABLE = { 'claude-code': true, 'skills-cli': true };
   function wayOf(el) { return el && el.closest ? el.closest('[data-install-way]') : null; }
   document.addEventListener('toggle', function (e) {
@@ -72,6 +72,16 @@
     var way = wayOf(e.target.closest('a'));
     if (way && way.getAttribute('data-install-way') === 'zip') track('install_download_click', { way: 'zip' });
   }, true);
+
+  // Card 261: a click on a link that leads to the next step of a way, and a value
+  // copied with its Copy control (copy.js says when), each with the way it belongs to.
+  document.addEventListener('click', function (e) {
+    var step = e.target.closest('[data-install-step]');
+    if (step) track('install_step_click', { way: wayOf(step).getAttribute('data-install-way'), target: step.getAttribute('data-install-step') });
+  });
+  document.addEventListener('value-copied', function (e) {
+    track('install_copy', { way: wayOf(e.target).getAttribute('data-install-way') });
+  });
 
   // Card 206: a click on a link to the repository, under the link's own id.
   document.addEventListener('click', function (e) {

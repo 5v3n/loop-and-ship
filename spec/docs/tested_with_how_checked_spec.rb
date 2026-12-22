@@ -21,6 +21,8 @@ module Card246
                     "standard, so an agent that supports it can load them. Whether it follows every rule is a " \
                     "different question: evals for other agents do not exist yet."
   # 4. Landing page, way "Any other agent": the sentence on what the command does stays, the approved text follows.
+  # Since 261 (install ways: a next step to click or copy) a line stands above the command.
+  ABOVE_THE_COMMAND = "Run this in your project folder:"
   WAY_STAYS = "It finds the skills and asks which to install and for which agents."
   WAY = "Tried by hand with Codex CLI; see the test runs. The skills follow the open Agent Skills standard."
   # The one link of the way: its words, where it leads, and the id its click is counted under.
@@ -88,11 +90,11 @@ RSpec.describe "246 - Tested with: how each agent is checked", story: "246" do
       before { visit "/" }
       let(:way) { find("#start details[data-install-way='skills-cli']", visible: :all) }
 
-      it "reads below the command what it does, then that Codex CLI was tried by hand and that the skills follow the open standard; test runs is still the way's one link" do
-        text = Card246.squish(way.all("p:not(.commands)", visible: :all).map { |p| p.text(:all) }.join(" "))
+      it "reads around the command where to run it and what it does, then that Codex CLI was tried by hand and that the skills follow the open standard; test runs is still the way's one link" do
+        text = Card246.squish(way.all("p", visible: :all).map { |p| p.text(:all) }.join(" "))
         links = way.all("a", visible: :all).map { |a| [Card246.squish(a.text(:all)), a[:href], a["data-repository-link"]] }
         aggregate_failures do
-          expect(text).to eq("#{Card246::WAY_STAYS} #{Card246::WAY}")
+          expect(text).to eq("#{Card246::ABOVE_THE_COMMAND} #{Card246::WAY_STAYS} #{Card246::WAY}")
           expect(links).to eq([Card246::TEST_RUNS])
         end
       end

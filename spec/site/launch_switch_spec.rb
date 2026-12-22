@@ -16,6 +16,8 @@
 # the events it captures before they would be sent; every request to PostHog is
 # blocked (spec_helper). No example opens github.com: the spec keeps the browser
 # on the page and records whether the page itself held the click back.
+require "date"
+
 module Card206
   # Constants stay in this module, so they do not leak into other spec files (lesson on 112).
 
@@ -34,15 +36,25 @@ module Card206
       href: REPO_URL,                                                 target: "hero-repository" },
     { place: "the proof",             within: "#proof",                               text: "Read card 105 on GitHub",
       href: "#{REPO_URL}/issues/105",                                 target: "proof-card" },
-    # since 237 (install for organizations works with the public repository)
+    # since 261 (install ways: a next step to click or copy)
+    { place: "the own-account way",   within: "#start details[data-install-way=claude-ai-account]", text: "three small scripts",
+      href: "#{REPO_URL}/tree/production/plugins/loop-and-ship", target: "install-own-account-scripts", way: "claude-ai-account" },
+    { place: "the own-account way",   within: "#start details[data-install-way=claude-ai-account]",
+      text: "Each step in the walkthrough",
+      href: "#{REPO_URL}/blob/production/docs/install-walkthrough.md#part-b-add-loop-and-ship-for-yourself",
+      target: "install-own-account-walkthrough", way: "claude-ai-account" },
+    { place: "the way for organizations", within: "#start details[data-install-way=claude-ai-organization]", text: "three small scripts",
+      href: "#{REPO_URL}/tree/production/plugins/loop-and-ship", target: "install-organization-scripts", way: "claude-ai-organization" },
+    # since 237 (install for organizations works with the public repository); words and part since 261
     { place: "the way for organizations", within: "#start details[data-install-way=claude-ai-organization]",
-      text: "the install walkthrough",
-      href: "#{REPO_URL}/blob/production/docs/install-walkthrough.md", target: "install-organization-walkthrough",
+      text: "Walkthrough for owners",
+      href: "#{REPO_URL}/blob/production/docs/install-walkthrough.md#part-a-owner-adds-loop-and-ship-for-the-whole-organization",
+      target: "install-organization-walkthrough",
       way: "claude-ai-organization" },
     # since 165 (README: tested with which agents): the test repository's address begins like the repository's
     { place: "the way for any other agent", within: "#start details[data-install-way=skills-cli]", text: "test runs",
       href: "#{REPO_URL}-cli-test-runs",                               target: "install-test-runs", way: "skills-cli" },
-    { place: "the zip way to install", within: "#start details[data-install-way=zip]", text: "latest release",
+    { place: "the zip way to install", within: "#start details[data-install-way=zip]", text: "Open the latest release ↗", # since 261
       href: "#{REPO_URL}/releases/latest",                            target: "install-zip", way: "zip" },
     { place: "the install section",   within: "#start",                               text: "install walkthrough",
       href: "#{REPO_URL}/blob/production/docs/install-walkthrough.md", target: "install-walkthrough" },
@@ -145,7 +157,7 @@ end
 RSpec.describe "206 - Launch switch: links lead to the repo, the fake door goes", story: "206" do
   describe "1. Every link to the repository opens it; no \"Coming soon\" note appears any more" do
     context "when a visitor looks for the way to the repository" do
-      it "finds nine links to it and its test runs, from the header to the footer, none of them marked as coming soon" do
+      it "finds twelve links to it and its test runs, from the header to the footer, none of them marked as coming soon" do
         visit "/"
         links = all("a[href^='#{REPO_URL}']", visible: :all)
         aggregate_failures do
@@ -224,11 +236,11 @@ RSpec.describe "206 - Launch switch: links lead to the repo, the fake door goes"
   describe "4. The proof numbers carry the count of the launch day" do
     # The four numbers and their date are counted on launch day, so no number and
     # no date is pinned here. Pinned is what one edit on launch day has to keep
-    # together: the date stands right below the four numbers, and the privacy
-    # notice, which changes with this card and goes live the same day, carries
-    # the same date.
+    # together: the date stands right below the four numbers. The privacy notice
+    # carried the same date on launch day; since 261 (install ways: a next step to
+    # click or copy) it changes on its own, so its date is that day or a later one.
     context "when someone compares the date under the proof numbers with the date of the privacy notice" do
-      it "finds four numbers with their date right below, and the same day on the privacy notice" do
+      it "finds four numbers with their date right below, and that day or a later one on the privacy notice" do
         visit "/"
         numbers = all("#proof .stats b").map(&:text)
         below = all(:xpath, "//section[@id='proof']//div[contains(@class,'stats')]/following-sibling::p[1]").map(&:text).first.to_s
@@ -238,7 +250,8 @@ RSpec.describe "206 - Launch switch: links lead to the repo, the fake door goes"
           expect(numbers.size).to eq(4)
           expect(numbers).to all(match(/\A\d+\z/))
           expect(below).to match(/\AAs of \d{1,2} [A-Z][a-z]+ \d{4}\.\z/)
-          expect(privacy).to eq(below.delete_suffix("."))
+          expect(privacy).to match(/\AAs of \d{1,2} [A-Z][a-z]+ \d{4}\z/)
+          expect(Date.parse(privacy.delete_prefix("As of "))).to be >= Date.parse(below.delete_prefix("As of "))
         end
       end
     end
@@ -252,7 +265,7 @@ RSpec.describe "206 - Launch switch: links lead to the repo, the fake door goes"
       include Card206::Browser
       after { reduce_motion(false) }
 
-      it "counts each of the nine links once as #{Card206::EVENT}, under the link's own id, and never as coming soon" do
+      it "counts each of the twelve links once as #{Card206::EVENT}, under the link's own id, and never as coming soon" do
         counted = []
         gone = []
         Card206::LINKS.each do |link|
@@ -291,7 +304,7 @@ RSpec.describe "206 - Launch switch: links lead to the repo, the fake door goes"
         browser.find("[data-testid=hero] [data-hero-start]", text: "Set up your loop").click
         sleep 0.2
         way("zip").find("summary").click
-        way("zip").find("a", exact_text: "latest release").click
+        way("zip").find("a", exact_text: "Open the latest release ↗").click
         sleep 0.2
         way("claude-code").find("summary").click
         copy_command("claude-code")
@@ -299,6 +312,7 @@ RSpec.describe "206 - Launch switch: links lead to the repo, the fake door goes"
           ["set_up_your_loop_click", { "button" => "hero" }],
           ["install_way_opened", { "way" => "zip" }],
           ["install_download_click", { "way" => "zip" }],
+          ["install_step_click", { "way" => "zip", "target" => "latest-release" }], # since 261
           [Card206::EVENT, { "target" => "install-zip" }],
           ["install_way_opened", { "way" => "claude-code" }],
           ["install_command_copied", { "way" => "claude-code" }]

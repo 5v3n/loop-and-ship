@@ -79,7 +79,7 @@ module Card87
     "To learn which parts of the page people use, this page counts page views, clicks on the page (among them " \
     "clicks on links that lead to the repository) and how far the page is " \
     "scrolled. It never sends what you type into a field. It also counts which way to install you open, and when " \
-    "you copy one of its commands or click its download link; it never reads what you copy. We use PostHog Cloud " \
+    "you copy a command or the marketplace name, or click its download link; it never reads what you copy. We use PostHog Cloud " \
     "EU, a service of PostHog Inc., 2261 Market St., #4008, San Francisco, CA 94114, USA, with servers in the EU " \
     "(Frankfurt).",
     "PostHog runs in cookieless mode: it stores nothing in your browser, neither cookies nor local or session " \
@@ -92,7 +92,8 @@ module Card87
     "eu.i.posthog.com in your browser. Details: PostHog privacy policy."
   ].freeze
 
-  AS_OF = { en: "As of 21 December 2026", de: "Stand: 21. Dezember 2026" }.freeze
+  # since 261 (install ways: a next step to click or copy), which names the copied marketplace name
+  AS_OF = { en: "As of 22 December 2026", de: "Stand: 22. Dezember 2026" }.freeze
 
   HEADINGS = "h2, h3, h4, h5, h6"
 
