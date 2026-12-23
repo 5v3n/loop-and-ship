@@ -30,13 +30,13 @@ module Card261
   WITH_SCREENSHOTS = "Each step with a screenshot"
 
   # The steps every member takes for their own account: the same in the first two ways.
-  # Since 250 (installed plugin without the eval cases) no step explains three small
-  # scripts; one sentence stays that is true with and without Claude's question.
+  # Since 250 (installed plugin without the eval cases) Claude adds the plugin without a
+  # question, so no step speaks of confirming (256).
   OWN_ACCOUNT = [
     "1. Open the Plugins page on claude.ai.", "[Open Plugins on claude.ai ↗]",
     "2. Choose Add, then Add marketplace. Enter the repository and start the sync:", "5v3n/loop-and-ship [Copy]",
     "3. Not done yet: this added the marketplace, not the plugin. Claude now shows Loop and Ship. Press the + next " \
-    "to it; on a computer it appears only when the pointer is over the row. If Claude asks you to confirm, confirm.",
+    "to it; on a computer it appears only when the pointer is over the row.",
     "You are done when Claude says that Loop and Ship was added and is ready to use. It works in every new chat."
   ].freeze
 
@@ -371,7 +371,7 @@ RSpec.describe "261 - Install ways: a next step to click or copy", story: "261" 
         visit "/"
         text = Card261.squish(find("#start details[data-install-way='claude-ai-organization'] .way-body", visible: :all).text(:all))
         words = ["Every member adds it for their own account", "Open the Plugins page", "start the sync:",
-                 "Not done yet:", "If Claude asks you to confirm, confirm.", "You are done when", "switched it off: ask an owner", "Owners: to give it to every member at once", "Walkthrough for owners"]
+                 "Not done yet:", "You are done when", "switched it off: ask an owner", "Owners: to give it to every member at once", "Walkthrough for owners"]
         aggregate_failures do
           expect(Card261.in_order?(text, words)).to be(true), "reads: #{text}"
           expect(text).to end_with("Walkthrough for owners")
@@ -471,12 +471,12 @@ RSpec.describe "261 - Install ways: a next step to click or copy", story: "261" 
     # The steps Sven walked on 2026-12-22, and no section names the Plugins page no longer has.
     let(:steps) do
       [Card261::PLUGINS, "Add marketplace", "5v3n/loop-and-ship", "start the sync", "Not done yet", "**+**",
-       "only when the pointer is over the row", "If Claude asks you to confirm, confirm. You are done when", "added and is ready to use"]
+       "only when the pointer is over the row", "You are done when", "added and is ready to use"]
     end
     let(:gone) { /Add from a repository|From your marketplaces|Your plugins|three small scripts|components that run code/ }
 
     context "when someone installs for their own account" do
-      it "finds in both the Plugins page, the sync, the plus under the pointer, the sentence on confirming and the end, in this order" do
+      it "finds in both the Plugins page, the sync, the plus under the pointer and the end, in this order" do
         aggregate_failures do
           expect(Card261.in_order?(Card261.readme_install[/^### Your own claude\.ai account.*?(?=^### )/m].to_s, steps)).to be(true), "README"
           expect(Card261.in_order?(Card261.part_b, steps)).to be(true), "walkthrough, Part B"
