@@ -4,10 +4,14 @@
 # Runs the plugin's evals for a card in a git worktree of its own, at the
 # commit pushed to <branch>, never in the checkout you work in. Worktrees live
 # next to the repo in ../worktrees/<card> (or in $LOOP_AND_SHIP_WORKTREES/<card>).
+# The cases live in evals/ at the top of the repository, outside the plugin people
+# install (card 250). The CLI takes them only from inside the plugin, so the worktree
+# gets a copy there; git ignores it, and the results of earlier runs in it stay.
 # First a free validation run loads every case and stops before the first paid
-# run; an invalid case stops everything. Then the paid run, with your flags.
+# run; a case that does not load stops everything. Then the paid run, with your flags.
 #
 # Example: bin/eval 52 feature/52-kaizen --runs 3 --ablation none
+# Only the free check: bin/eval 52 feature/52-kaizen --max-cost-usd 0
 set -euo pipefail
 
 if [ $# -lt 2 ]; then
@@ -31,22 +35,34 @@ plugin=./plugins/loop-and-ship
 git -C "$root" fetch -q origin "$branch"
 sha=$(git -C "$root" rev-parse "origin/$branch")
 
+# Are the cases part of the plugin in this commit (branches from before card 250)?
+cases_in_plugin() { [ -n "$(git -C "$worktree" ls-files -- "$plugin/evals")" ]; }
+
 if [ -d "$worktree" ]; then
+  # The copy of an earlier run goes, its results stay.
+  if [ -d "$worktree/$plugin/evals" ] && ! cases_in_plugin; then
+    find "$worktree/$plugin/evals" -mindepth 1 -maxdepth 1 ! -name results -exec rm -rf {} +
+  fi
   git -C "$worktree" checkout -q --detach "$sha"
 else
   mkdir -p "$base"
   git -C "$root" worktree add -q --detach "$worktree" "$sha"
 fi
 cd "$worktree"
+if [ -d evals ] && ! cases_in_plugin; then
+  mkdir -p "$plugin/evals"
+  cp -R evals/. "$plugin/evals/"
+fi
 
 version=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$plugin/.claude-plugin/plugin.json")
 echo "eval for card $card: $branch at ${sha:0:7}, plugin $version, in $worktree"
 
-# Pre-flight: free, loads and validates every case.
+# Pre-flight: free, loads and validates every case. The CLI marks each problem with a
+# cross, whatever the message says; its exit code is the same with and without one.
 preflight=$(claude plugin eval "$plugin" --trust-plugin --case '*' --runs 1 --ablation none --max-cost-usd 0 --no-publish 2>&1 || true)
-if grep -q "invalid case.yaml" <<<"$preflight"; then
-  grep "invalid case.yaml" <<<"$preflight" >&2
-  echo "stopped before the paid run: fix the invalid case first" >&2
+if problems=$(grep -E "✗|t load [0-9]+ case|No eval cases found" <<<"$preflight"); then
+  echo "$problems" >&2
+  echo "stopped before the paid run: every case has to load first" >&2
   exit 1
 fi
 

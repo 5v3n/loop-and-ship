@@ -37,14 +37,10 @@ module Card206
     { place: "the proof",             within: "#proof",                               text: "Read card 105 on GitHub",
       href: "#{REPO_URL}/issues/105",                                 target: "proof-card" },
     # since 261 (install ways: a next step to click or copy)
-    { place: "the own-account way",   within: "#start details[data-install-way=claude-ai-account]", text: "three small scripts",
-      href: "#{REPO_URL}/tree/production/plugins/loop-and-ship", target: "install-own-account-scripts", way: "claude-ai-account" },
     { place: "the own-account way",   within: "#start details[data-install-way=claude-ai-account]",
       text: "Each step in the walkthrough",
       href: "#{REPO_URL}/blob/production/docs/install-walkthrough.md#part-b-add-loop-and-ship-for-yourself",
       target: "install-own-account-walkthrough", way: "claude-ai-account" },
-    { place: "the way for organizations", within: "#start details[data-install-way=claude-ai-organization]", text: "three small scripts",
-      href: "#{REPO_URL}/tree/production/plugins/loop-and-ship", target: "install-organization-scripts", way: "claude-ai-organization" },
     # since 237 (install for organizations works with the public repository); words and part since 261
     { place: "the way for organizations", within: "#start details[data-install-way=claude-ai-organization]",
       text: "Walkthrough for owners",
@@ -157,7 +153,7 @@ end
 RSpec.describe "206 - Launch switch: links lead to the repo, the fake door goes", story: "206" do
   describe "1. Every link to the repository opens it; no \"Coming soon\" note appears any more" do
     context "when a visitor looks for the way to the repository" do
-      it "finds twelve links to it and its test runs, from the header to the footer, none of them marked as coming soon" do
+      it "finds ten links to it and its test runs, from the header to the footer, none of them marked as coming soon" do
         visit "/"
         links = all("a[href^='#{REPO_URL}']", visible: :all)
         aggregate_failures do
@@ -265,7 +261,7 @@ RSpec.describe "206 - Launch switch: links lead to the repo, the fake door goes"
       include Card206::Browser
       after { reduce_motion(false) }
 
-      it "counts each of the twelve links once as #{Card206::EVENT}, under the link's own id, and never as coming soon" do
+      it "counts each of the ten links once as #{Card206::EVENT}, under the link's own id, and never as coming soon" do
         counted = []
         gone = []
         Card206::LINKS.each do |link|

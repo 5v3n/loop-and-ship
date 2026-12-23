@@ -24,22 +24,19 @@ module Card261
   RELEASE = "https://github.com/5v3n/loop-and-ship/releases/latest"
   TEST_RUNS = "https://github.com/5v3n/loop-and-ship-cli-test-runs"
   MARKETPLACE = "5v3n/loop-and-ship"
-  # The plugin's folder, and what runs code in it: the steps name the scripts and their number.
-  PLUGIN = "plugins/loop-and-ship"
-  PLUGIN_URL = "https://github.com/5v3n/loop-and-ship/tree/production/#{PLUGIN}"
 
   # The link's words while the walkthrough has no screenshots, and from then on (criterion 7; card 82).
   WITHOUT_SCREENSHOTS = "Each step in the walkthrough"
   WITH_SCREENSHOTS = "Each step with a screenshot"
 
   # The steps every member takes for their own account: the same in the first two ways.
+  # Since 250 (installed plugin without the eval cases) no step explains three small
+  # scripts; one sentence stays that is true with and without Claude's question.
   OWN_ACCOUNT = [
     "1. Open the Plugins page on claude.ai.", "[Open Plugins on claude.ai ↗]",
     "2. Choose Add, then Add marketplace. Enter the repository and start the sync:", "5v3n/loop-and-ship [Copy]",
     "3. Not done yet: this added the marketplace, not the plugin. Claude now shows Loop and Ship. Press the + next " \
-    "to it; on a computer it appears only when the pointer is over the row.",
-    "4. Claude asks you to confirm, because the plugin contains components that run code: three small scripts, " \
-    "two for the flow dashboard and one build script. Confirm.",
+    "to it; on a computer it appears only when the pointer is over the row. If Claude asks you to confirm, confirm.",
     "You are done when Claude says that Loop and Ship was added and is ready to use. It works in every new chat."
   ].freeze
 
@@ -71,10 +68,8 @@ module Card261
   # reports; the test runs are something to read, not a step, and report none.
   LINKS = [
     { way: "claude-ai-account",      text: "Open Plugins on claude.ai ↗", href: PLUGINS,   target: "plugins" },
-    { way: "claude-ai-account",      text: "three small scripts",         href: PLUGIN_URL, target: "plugin-folder" },
     { way: "claude-ai-account",      text: WITHOUT_SCREENSHOTS,           href: PART_B,    target: "walkthrough" },
     { way: "claude-ai-organization", text: "Open Plugins on claude.ai ↗", href: PLUGINS,   target: "plugins" },
-    { way: "claude-ai-organization", text: "three small scripts",         href: PLUGIN_URL, target: "plugin-folder" },
     { way: "claude-ai-organization", text: "Walkthrough for owners",      href: PART_A,    target: "walkthrough-owners" },
     { way: "skills-cli",             text: "test runs",                   href: TEST_RUNS, target: nil },
     { way: "zip",                    text: "Open the latest release ↗",   href: RELEASE,   target: "latest-release" }
@@ -253,7 +248,7 @@ RSpec.describe "261 - Install ways: a next step to click or copy", story: "261" 
     end
 
     context "when a visitor follows a link in a way" do
-      it "is led to the Plugins page, the plugin's folder, the matching part of the walkthrough, the test runs or the latest release" do
+      it "is led to the Plugins page, the matching part of the walkthrough, the test runs or the latest release" do
         visit "/"
         found = all("#start details a", visible: :all).map do |a|
           { way: a.ancestor("details", visible: :all)["data-install-way"], text: Card261.squish(a.text(:all)), href: a[:href] }
@@ -271,13 +266,6 @@ RSpec.describe "261 - Install ways: a next step to click or copy", story: "261" 
       it "lands on a part the walkthrough really has" do
         anchors = Card261.walkthrough.scan(/^##+ (.+)$/).flatten.map { |h| h.downcase.gsub(/[^\w\s-]/, "").tr(" ", "-") }
         expect(anchors).to include(Card261::PART_A[/#(.+)/, 1], Card261::PART_B[/#(.+)/, 1])
-      end
-
-      it "finds in the plugin's folder the scripts the step names: two for the flow dashboard and one build script" do
-        code = Dir.glob("**/*", base: File.join(ROOT, Card261::PLUGIN)).reject { |f| f.start_with?("evals/") }
-                  .select { |f| File.file?(File.join(ROOT, Card261::PLUGIN, f)) && !%w[.md .json].include?(File.extname(f)) }
-        expect(code.map { |f| [f[%r{skills/\w+/([\w-]+)/}, 1], File.basename(f)] })
-          .to contain_exactly(%w[flow-dashboard flow.py], %w[flow-dashboard storymap.py], %w[rails-render-hosting render-build.sh])
       end
     end
   end
@@ -379,11 +367,11 @@ RSpec.describe "261 - Install ways: a next step to click or copy", story: "261" 
   # What the second way reads, line by line, is part of 1; here only the order that matters.
   describe "3. For a team the member way comes first" do
     context "when a member of a team opens the second way" do
-      it "reads the member's four steps and when they are done, then the line for a switched-off menu, and last the line for owners" do
+      it "reads the member's three steps and when they are done, then the line for a switched-off menu, and last the line for owners" do
         visit "/"
         text = Card261.squish(find("#start details[data-install-way='claude-ai-organization'] .way-body", visible: :all).text(:all))
         words = ["Every member adds it for their own account", "Open the Plugins page", "start the sync:",
-                 "Not done yet:", "Claude asks you to confirm", "You are done when", "switched it off: ask an owner", "Owners: to give it to every member at once", "Walkthrough for owners"]
+                 "Not done yet:", "If Claude asks you to confirm, confirm.", "You are done when", "switched it off: ask an owner", "Owners: to give it to every member at once", "Walkthrough for owners"]
         aggregate_failures do
           expect(Card261.in_order?(text, words)).to be(true), "reads: #{text}"
           expect(text).to end_with("Walkthrough for owners")
@@ -483,12 +471,12 @@ RSpec.describe "261 - Install ways: a next step to click or copy", story: "261" 
     # The steps Sven walked on 2026-12-22, and no section names the Plugins page no longer has.
     let(:steps) do
       [Card261::PLUGINS, "Add marketplace", "5v3n/loop-and-ship", "start the sync", "Not done yet", "**+**",
-       "only when the pointer is over the row", "confirm", "three small scripts", "added and is ready to use"]
+       "only when the pointer is over the row", "If Claude asks you to confirm, confirm. You are done when", "added and is ready to use"]
     end
-    let(:gone) { /Add from a repository|From your marketplaces|Your plugins/ }
+    let(:gone) { /Add from a repository|From your marketplaces|Your plugins|three small scripts|components that run code/ }
 
     context "when someone installs for their own account" do
-      it "finds in both the Plugins page, the sync, the plus under the pointer, the question about code and the end, in this order" do
+      it "finds in both the Plugins page, the sync, the plus under the pointer, the sentence on confirming and the end, in this order" do
         aggregate_failures do
           expect(Card261.in_order?(Card261.readme_install[/^### Your own claude\.ai account.*?(?=^### )/m].to_s, steps)).to be(true), "README"
           expect(Card261.in_order?(Card261.part_b, steps)).to be(true), "walkthrough, Part B"
@@ -536,14 +524,5 @@ RSpec.describe "261 - Install ways: a next step to click or copy", story: "261" 
     end
   end
 
-  describe "8. The walkthrough says when the own-account way was tried" do
-    context "when someone looks up when each way was last tried" do
-      it "finds 2026-12-22 with release 1.1.1 for the own account, and only three ways not tried since the repository is public" do
-        aggregate_failures do
-          expect(Card261.walkthrough_row("Your own claude.ai account").split("|").map(&:strip).last(2).first).to start_with("2026-12-22 (Sven, with v1.1.1")
-          expect(Card261.walkthrough).to include("the other three were last tried while the repository was private")
-        end
-      end
-    end
-  end
+  # Point 8, the day each way was last tried, moved to spec/docs/updates_as_tried_spec.rb with 250.
 end

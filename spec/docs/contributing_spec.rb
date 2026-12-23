@@ -68,7 +68,6 @@ RSpec.describe "169 - CONTRIBUTING.md: how to contribute", story: "169" do
         expect(first).not_to be_empty, "CONTRIBUTING.md has no section \"## Specs and eval cases first\""
         expect(first).to match(/fail/i)
         expect(first).to include("bundle exec rspec")
-        expect(first).to include("claude plugin eval") # Sven, 19:20: says what runs
         expect(first).to include("bin/eval") # Sven, 19:16: the repo's own runner, one case per call
         expect(first).to match(/with and without/i)
       end

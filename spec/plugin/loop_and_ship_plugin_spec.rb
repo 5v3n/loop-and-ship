@@ -111,9 +111,9 @@ RSpec.describe "138 - Plugin renamed to Loop and Ship, setup migrates products",
   end
 
   context "when the factory's own evals run" do
-    let(:evals) { File.join(Card138::PLUGIN_DIR, "evals") }
+    let(:evals) { File.join(ROOT, "evals") } # since 250 (installed plugin without the eval cases)
 
-    it "the cases sit in the plugin under its new name, in folders named after the renamed skills" do
+    it "the cases sit in evals/, in folders named after the renamed skills" do
       folders = Dir.children(Dir.exist?(evals) ? evals : ROOT)
       aggregate_failures do
         expect(folders).to include("setup", "ground-rules")

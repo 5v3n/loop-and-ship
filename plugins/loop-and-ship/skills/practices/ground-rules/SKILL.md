@@ -7,7 +7,7 @@ description: "Ground rules every loop-and-ship command follows: the chat start e
 
 The factory runs where the team talks: in chat threads, not in a terminal. Behind every message to the agent (Claude, Codex or another), in a channel, a DM or a chat, there is an agent session with tools. These rules make that session behave the same everywhere.
 
-Version of Loop and Ship: 1.2.1. Asked which version is installed, name this number. It is the number in the plugin's `plugin.json`, which an install through the skills CLI does not bring along.
+Version of Loop and Ship: 1.2.2. Asked which version is installed, name this number. It is the number in the plugin's `plugin.json`, which an install through the skills CLI does not bring along.
 
 ## 1. Find the product settings
 
