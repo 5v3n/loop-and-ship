@@ -77,7 +77,7 @@ Works on any plan, also as a member of a Team or Enterprise organization, and ne
    📷 B2: the "Add marketplace" dialog filled in
 3. **Not done yet:** this added the **marketplace**, not the plugin; without this step, the skills are missing in every chat. After the sync, Claude shows **Loop and Ship** by itself. Press the **+** next to it; on a computer it appears only when the pointer is over the row.
    📷 B3: the plugin with the + button
-4. If Claude asks you to confirm, confirm. You are done when Claude says that Loop and Ship was added and is ready to use. It works in every new chat.
+4. You are done when Claude says that Loop and Ship was added and is ready to use. It works in every new chat.
 
 ## Part C: Check that it works and connect your tools
 

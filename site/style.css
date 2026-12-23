@@ -50,7 +50,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--green); outline
 code { font-size: 0.89em; }
 
 h1, h2 { margin: 0; font-weight: 700; letter-spacing: -0.02em; }
-h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.05; font-stretch: 125%; }
+/* pretty: no heading leaves one word alone on its last line (card 256). */
+h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.05; font-stretch: 125%; text-wrap: pretty; }
+h2 .together { white-space: nowrap; }
 
 .wrap { max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; }
 .section { padding-top: 96px; padding-bottom: 96px; }
@@ -331,6 +333,7 @@ main section[id], main [id=how] { scroll-margin-top: 80px; }
 .sg-intro p { margin: 12px 0 0; font-size: 16px; color: var(--ink-soft); }
 .sg-body { flex: 999 1 560px; min-width: 0; }
 .sg-grid { display: grid; gap: 32px 24px; }
+.sg-grid + .sg-grid { margin-top: 32px; }
 .sg-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sg-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sg-caption { margin: 12px 0 0; font-size: 15px; line-height: 1.4; color: var(--muted); }
@@ -382,6 +385,10 @@ main section[id], main [id=how] { scroll-margin-top: 80px; }
 
 .sg-stage-button { min-height: 76px; display: flex; align-items: center; }
 .sg-stage-button.sg-stage-ink { padding: 0 20px; }
+/* The two controls of an install way, shown as they look there (card 256). */
+.sg-stage-button .way-body { padding: 0; }
+.sg-stage-button .way-body .go, .sg-stage-button .way-body .copy { margin-top: 0; }
+.sg-stage-button .way-body .copy button { cursor: default; }
 .styleguide .sg-button {
   display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 4px;
   text-decoration: none; font-weight: 700; font-size: 18px; background: var(--green); color: var(--white);
@@ -421,6 +428,8 @@ main section[id], main [id=how] { scroll-margin-top: 80px; }
 .ex { margin: 56px 0 0; max-width: 920px; border-top: 1px solid var(--ink); padding-top: 14px; }
 .ex-kicker { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.08em; }
 .ex-title { margin: 0 0 26px; font-size: 24px; line-height: 1.2; font-weight: 700; font-stretch: 112%; max-width: 31em; }
+/* The number stays with its words: the marked part of the title breaks as a whole (card 256). */
+.ex-problem .ex-title b { display: inline-block; }
 .ex-ours .ex-title b { color: var(--green); }
 .ex-sub { margin: -12px 0 26px; max-width: 44em; font-size: 16px; line-height: 1.5; color: var(--ink-soft); }
 .ex-source { margin: 20px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.45; font-style: italic; color: var(--muted); max-width: none; }

@@ -149,7 +149,7 @@ You need a Claude account.
 1. Open the [Plugins page on claude.ai](https://claude.ai/plugins) (**Plugins** in the sidebar) and click **Add** (top right), then **Add marketplace**.
 2. Enter the repository, `5v3n/loop-and-ship`, and start the sync. If Claude asks for GitHub, connect your GitHub account.
 3. **Not done yet:** this added the marketplace, not the plugin. Claude now shows Loop and Ship. Press the **+** next to it; on a computer it appears only when the pointer is over the row.
-4. If Claude asks you to confirm, confirm. You are done when Claude says that Loop and Ship was added and is ready to use.
+4. You are done when Claude says that Loop and Ship was added and is ready to use.
 5. Open a **new chat** and write: "Load ground-rules and tell me which version of Loop and Ship is installed." Claude should load the skill from the plugin and name the version. "Unknown skill" means the plugin is not active: back to step 3.
 6. Connect your tools once under **Settings → Connectors**: the story map (e.g. Miro, pick the team the board belongs to), the tracker (e.g. Linear or GitHub Issues), the team chat (e.g. Slack, pick the right workspace) and GitHub, so Claude can read your product's repository.
 7. Start: "Set up Loop and Ship for my product" writes the product's `docs/loop-and-ship.md` (people, story map, tracker, chat). For a product that already has one: "Where does card 12 stand?"
