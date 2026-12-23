@@ -111,6 +111,117 @@ RSpec.describe "bin/eval runs evals in a worktree per card", story: "52" do
     end
   end
 
+  # Card 250: the cases live in evals/ at the top of the repository, outside the plugin
+  # people install. The CLI takes them only from inside the plugin, so the runner puts
+  # both together in the card's worktree. The messages are the CLI's own (2.1.357).
+  context "when the cases live outside the plugin", story: "250" do
+    let(:worktree) { File.join(@tmp, "shared", "worktrees", "7") }
+
+    def case_file(path, text = "name: x\n", mode: 0o644)
+      full = File.join(@checkout, path)
+      FileUtils.mkdir_p(File.dirname(full))
+      File.write(full, text)
+      FileUtils.chmod(mode, full)
+    end
+
+    # Commits what the block changes to the card's branch and pushes it.
+    def push_card
+      git("checkout", "-q", "feature/7-card")
+      yield
+      git("add", "-A", "-f")
+      git("commit", "-q", "-m", "cases")
+      git("push", "-q", "origin", "feature/7-card")
+      git("checkout", "-q", "main")
+    end
+
+    # A fake `claude` that lists the cases it finds inside the plugin, leaves a result
+    # there as the real one does, and prints FAKE_SAYS.
+    before do
+      File.write(File.join(@bin, "claude"), <<~SH)
+        #!/usr/bin/env bash
+        cd plugins/loop-and-ship
+        echo "$(find evals -type f -not -path 'evals/results/*' 2>/dev/null | LC_ALL=C sort | tr '\\n' ' ')| $*" >> "#{@log}"
+        mkdir -p evals/results && touch "evals/results/run-$(ls evals/results | wc -l | tr -d ' ')"
+        [ -z "$FAKE_SAYS" ] || echo "$FAKE_SAYS" >&2
+        exit 0
+      SH
+      FileUtils.rm_rf(File.join(@tmp, "claude.log"))
+      push_card do
+        case_file(".gitignore", "plugins/loop-and-ship/evals/\n")
+        case_file("evals/setup/one/case.yaml")
+        case_file("evals/setup/one/place-files.sh", "#!/bin/sh\n", mode: 0o755)
+      end
+    end
+
+    def seen = calls.map { |c| c.split("|").first.split }
+
+    it "puts plugin and cases together in the worktree, for the free and for the paid run, and leaves the checkout alone" do
+      out, status = run_eval("7", "feature/7-card", "--runs", "1")
+      aggregate_failures do
+        expect(status).to be_success, out
+        expect(seen).to eq([%w[evals/setup/one/case.yaml evals/setup/one/place-files.sh]] * 2)
+        expect(File).to be_executable(File.join(worktree, "plugins/loop-and-ship/evals/setup/one/place-files.sh"))
+        expect(File).not_to exist(File.join(@checkout, "plugins/loop-and-ship/evals"))
+      end
+    end
+
+    it "takes the cases of the newest push the next time, without the ones that are gone, and keeps the results of earlier runs" do
+      run_eval("7", "feature/7-card")
+      push_card do
+        FileUtils.rm_rf(File.join(@checkout, "evals/setup/one"))
+        case_file("evals/setup/two/case.yaml")
+      end
+      run_eval("7", "feature/7-card")
+      aggregate_failures do
+        expect(seen.last(2)).to eq([%w[evals/setup/two/case.yaml]] * 2)
+        expect(Dir.children(File.join(worktree, "plugins/loop-and-ship/evals/results")).size).to eq(4)
+      end
+    end
+
+    it "still runs a branch from before the move, which has its cases inside the plugin, and a new one after it" do
+      run_eval("7", "feature/7-card")
+      push_card do
+        FileUtils.rm_rf(File.join(@checkout, "evals"))
+        case_file("plugins/loop-and-ship/evals/setup/old/case.yaml")
+      end
+      run_eval("7", "feature/7-card")
+      push_card do
+        FileUtils.rm_rf(File.join(@checkout, "plugins/loop-and-ship/evals"))
+        case_file("evals/setup/new/case.yaml")
+      end
+      out, status = run_eval("7", "feature/7-card")
+      aggregate_failures do
+        expect(status).to be_success, out
+        expect(seen.each_slice(2).map(&:first)).to eq([%w[evals/setup/one/case.yaml evals/setup/one/place-files.sh],
+                                                       %w[evals/setup/old/case.yaml], %w[evals/setup/new/case.yaml]])
+      end
+    end
+
+    {
+      "cannot be read as YAML" => "✗ /repo/evals/setup/one: YAML parse failed: SyntaxError: YAML Parse error: Multiline implicit key",
+      "has a field of the wrong kind" => "✗ /repo/evals/setup/one/case.yaml: invalid case.yaml:   name: Expected string, received number",
+      "fails in words the runner has never seen" => "✗ /repo/evals/setup/one: something new"
+    }.each do |what, message|
+      it "stops before the paid run when a case #{what}, and shows the message" do
+        out, status = run_eval("7", "feature/7-card", env: { "FAKE_SAYS" => message })
+        aggregate_failures do
+          expect(status).not_to be_success
+          expect(out.dup.force_encoding("UTF-8")).to include(message) # whatever locale the session has
+          expect(calls.size).to eq(1)
+        end
+      end
+    end
+
+    it "stops before the paid run when no case is found at all" do
+      out, status = run_eval("7", "feature/7-card", env: { "FAKE_SAYS" => 'No eval cases found matching --case "*" under /repo.' })
+      aggregate_failures do
+        expect(status).not_to be_success
+        expect(out).to include("No eval cases found")
+        expect(calls.size).to eq(1)
+      end
+    end
+  end
+
   context "when someone keeps worktrees elsewhere" do
     it "uses LOOP_AND_SHIP_WORKTREES", story: "161" do
       elsewhere = File.join(@tmp, "elsewhere")

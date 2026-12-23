@@ -7,8 +7,8 @@
 # gone, and the README's number of skills is the plugin's.
 #
 # What it does not check: claude.ai itself (the dialog's words, whether the sync
-# runs), and whether a new release arrives without touching the private repository,
-# which is not known yet and checked with the next release.
+# runs). How a new release arrives is known since 250 (installed plugin without the
+# eval cases), as tried from 1.1.0 on; spec/docs/updates_as_tried_spec.rb has the words.
 require "json"
 
 module Card237
@@ -80,10 +80,10 @@ RSpec.describe "237 - Install for organizations works with the public repository
       expect(part_a).to include("**Default access**").and include("**Not available**")
     end
 
-    it "is promised no automatic updates before they are proven" do
+    it "is promised no automatic updates, because a release does not arrive by itself" do
       aggregate_failures do
         expect(part_a).not_to include("New versions then reach everyone without you")
-        expect(part_a).to include("not known yet")
+        expect(part_a).to include("does not arrive by itself").and include("**Check for updates**")
       end
     end
 

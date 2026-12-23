@@ -34,7 +34,7 @@ ALLOWED_161 = {
 }.freeze
 ALLOWED_DIRS_161 = [
   "plugins/loop-and-ship/skills/commands/setup/", # the move instructions
-  "plugins/loop-and-ship/evals/setup/" # the move's evals: old-name inputs and graders
+  "evals/setup/" # since 250 outside the plugin: the move's evals: old-name inputs and graders
 ].freeze
 
 def old_name_leftovers_161
