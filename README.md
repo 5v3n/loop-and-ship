@@ -163,7 +163,7 @@ A release reaches you differently depending on how you installed Loop and Ship (
 | Installed via | How a new release arrives |
 |---|---|
 | claude.ai organization (Team, Enterprise) | not by itself: organization sync reacts to commits in your private repository, not to a release here. After a release, an owner chooses **Check for updates** on the marketplace's page (Organization settings → Plugins & skills → Marketplaces). A commit to the private repository does the same, and a workflow there can make it. The plugin's page then shows the new version after a reload |
-| claude.ai, your own account (web or desktop app) | **Plugins → loop-and-ship → ⋯ → Check for updates**; then it is active at once. Do not wait for it to arrive by itself: a marketplace added with 1.1.1 still had it more than 14 hours after 1.2.0. Not known yet: whether **Sync automatically** changes that |
+| claude.ai, your own account (web or desktop app) | not by itself, also with **Sync automatically** on (tried on 2026-12-23 with 1.2.1): **Plugins → loop-and-ship → ⋯ → Check for updates**; then it is active at once |
 | Claude Code | by itself once auto-update is on for the marketplace (`/plugin`, then **Marketplaces**; it is off until you turn it on), for the next session. Without it: `/plugin marketplace update`, then `/plugin update loop-and-ship@loop-and-ship` |
 
 Check the version in a new chat: "Load ground-rules and tell me which version of Loop and Ship is installed."

@@ -97,7 +97,7 @@ Works on any plan, also as a member of a Team or Enterprise organization, and ne
 ## Part D: Updates
 
 - **Organization (Part A):** an owner or a workflow fetches it, see "Updates" in Part A; members do nothing. Owners see each version under **Versions** in the plugin's admin page.
-- **Your own account (Part B):** do not wait for a new release to arrive by itself: a marketplace added with 1.1.1 still had it more than 14 hours after 1.2.0 (not known yet: whether **Sync automatically** changes that). Open **Plugins**, then **loop-and-ship**, the **⋯** menu and **Check for updates** (German: **Nach Updates prüfen**). The new version is active at once; the version list under **Files** shows it as current. If the page still shows the old one, reload it.
+- **Your own account (Part B):** new releases do **not** arrive by themselves, also with **Sync automatically** on (tried on 2026-12-23 with 1.2.1). Open **Plugins**, then **loop-and-ship**, the **⋯** menu and **Check for updates** (German: **Nach Updates prüfen**). The new version is active at once; the version list under **Files** shows it as current. If the page still shows the old one, reload it.
   📷 D1: the ⋯ menu with Check for updates
 - **Claude Code:** by itself once auto-update is on for the marketplace (`/plugin`, then **Marketplaces**; it is off until you turn it on). A running session keeps the version it started with. 1.1.0 came that way within 42 minutes.
 - After an update, check the version in a **new chat** (Part C, step 4).

@@ -13,8 +13,8 @@ module Card250Updates
       "A commit to the private repository does the same, and a workflow there can make it. The plugin's page then shows the " \
       "new version after a reload",
     "claude.ai, your own account (web or desktop app)" =>
-      "**Plugins → loop-and-ship → ⋯ → Check for updates**; then it is active at once. Do not wait for it to arrive by itself: " \
-      "a marketplace added with 1.1.1 still had it more than 14 hours after 1.2.0. Not known yet: whether **Sync automatically** changes that",
+      "not by itself, also with **Sync automatically** on (tried on 2026-12-23 with 1.2.1): " \
+      "**Plugins → loop-and-ship → ⋯ → Check for updates**; then it is active at once",
     "Claude Code" =>
       "by itself once auto-update is on for the marketplace (`/plugin`, then **Marketplaces**; it is off until you turn it on), " \
       "for the next session. Without it: `/plugin marketplace update`, then `/plugin update loop-and-ship@loop-and-ship`"
@@ -67,8 +67,8 @@ RSpec.describe "250 - The install instructions say how updates arrive, as tried"
       aggregate_failures do
         expect(part).to include("- **Organization (Part A):** an owner or a workflow fetches it, see \"Updates\" in Part A; members do nothing. " \
                                 "Owners see each version under **Versions** in the plugin's admin page.")
-        expect(part).to include("- **Your own account (Part B):** do not wait for a new release to arrive by itself: a marketplace added with 1.1.1 " \
-                                "still had it more than 14 hours after 1.2.0 (not known yet: whether **Sync automatically** changes that). " \
+        expect(part).to include("- **Your own account (Part B):** new releases do **not** arrive by themselves, also with **Sync automatically** on " \
+                                "(tried on 2026-12-23 with 1.2.1). " \
                                 "Open **Plugins**, then **loop-and-ship**, the **⋯** menu and **Check for updates**")
         expect(part).to include("- **Claude Code:** by itself once auto-update is on for the marketplace (`/plugin`, then **Marketplaces**; it is off " \
                                 "until you turn it on). A running session keeps the version it started with. 1.1.0 came that way within 42 minutes.")
