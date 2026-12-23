@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""bin/preview [branch]
+
+Shows the site at http://localhost:3000 until you press Ctrl-C (card 274).
+
+With a branch: the site as it is pushed there, from a copy that goes away at the
+end. The checkout you work in stays as it is. After a new push, start it again.
+Without a branch: the site of this checkout, changes not yet committed included.
+
+Example: bin/preview feature/256-small-upkeep
+"""
+import functools
+import http.server
+import os
+import signal
+import socket
+import subprocess
+import sys
+import tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
+PORT = int(os.environ.get("PREVIEW_PORT", 3000))  # another port only for the specs
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # Every branch has the same address: a kept page would be the wrong one.
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+    def log_message(self, *args):
+        pass
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", ROOT, *args], check=True, capture_output=True).stdout
+
+
+def in_use():
+    try:
+        socket.create_connection(("localhost", PORT), timeout=1).close()
+        return True
+    except OSError:
+        return False
+
+
+def serve(folder, what):
+    handler = functools.partial(Handler, directory=folder)
+    with http.server.ThreadingHTTPServer(("", PORT), handler) as server:
+        print(f"{what}: http://localhost:{PORT} (Ctrl-C ends it)", flush=True)
+        server.serve_forever()
+
+
+def main(args):
+    if len(args) > 1 or (args and args[0].startswith("-")):
+        sys.exit(__doc__.strip())
+    if in_use():
+        sys.exit(f"Something else already uses port {PORT}: end it first, then start bin/preview again.")
+    if not args:
+        return serve(os.path.join(ROOT, "site"), "This checkout")
+    branch = args[0]
+    try:
+        git("fetch", "-q", "origin", f"refs/heads/{branch}")
+    except subprocess.CalledProcessError as error:
+        reason = error.stderr.decode().strip().splitlines()
+        sys.exit(f"Could not fetch {branch} from GitHub: {reason[0] if reason else 'no reason given'}")
+    sha = git("rev-parse", "--short=7", "FETCH_HEAD").decode().strip()
+    with tempfile.TemporaryDirectory(prefix="preview-") as copy:
+        subprocess.run(["tar", "-x", "-f", "-", "-C", copy], input=git("archive", "--format=tar", sha, "site"), check=True)
+        serve(os.path.join(copy, "site"), f"{branch} at {sha}")
+
+
+if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    try:
+        main(sys.argv[1:])
+    except KeyboardInterrupt:
+        print()
