@@ -62,7 +62,7 @@ RSpec.describe "250 - The install instructions say how updates arrive, as tried"
   end
 
   context "when someone reads Part D of the walkthrough" do
-    it "reads the same for an organization, an own account and Claude Code, and what is not known yet" do
+    it "reads the same for an organization, an own account and Claude Code" do
       part = Card250Updates.part("D")
       aggregate_failures do
         expect(part).to include("- **Organization (Part A):** an owner or a workflow fetches it, see \"Updates\" in Part A; members do nothing. " \
