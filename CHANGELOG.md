@@ -2,6 +2,12 @@
 
 All notable changes to the `loop-and-ship` plugin (called `digital-product-factory` until 0.19.0). Versions match `plugins/loop-and-ship/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 1.2.1 (2026-12-23)
+
+- **The plugin carries its logo** (`icon` in `plugin.json`): the mark with two lines, in a gradient from green to blue, as a square PNG with a transparent background, so it can stand free in a light and in a dark list. Anthropic documents the field for its own plugin directory; whether Claude's plugin list also shows it for a marketplace you added yourself is not documented and is looked at after this release. The source of the picture is `design/plugin-icon.svg`.
+- No skill changed apart from the version line in `ground-rules`. No evals: a test checks the icon's place, size and transparency, and that it is the approved picture.
+- Refs #269. Source: Sven Kräuter with Claude, control room, 2026-12-23.
+
 ## 1.2.0 (2026-12-22)
 
 - **The workflow for GitHub Pages goes through on the first run** (`github-pages-hosting`): upload and deploy are two jobs, a failed deploy is tried once more after a minute, and each of GitHub's actions is named at its current major version (`checkout@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5`). Before, one job did both: `deploy-pages` asks only once for the uploaded page, and right after the upload GitHub sometimes does not list it yet, so a release could end with "No artifacts named "github-pages" were found for this workflow run".
