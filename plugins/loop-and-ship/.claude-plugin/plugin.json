@@ -2,7 +2,7 @@
   "name": "loop-and-ship",
   "displayName": "Loop and Ship",
   "description": "A multiplayer process harness for AI-powered product development: from story map card to live, test-first, with the team in the loop where it already talks. Every lesson becomes a new card, so each round improves the product and the way you build it.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": {
     "name": "Sven Kräuter",
     "url": "https://github.com/5v3n"
@@ -10,6 +10,7 @@
   "homepage": "https://loopandship.com",
   "repository": "https://github.com/5v3n/loop-and-ship",
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
   "skills": [
     "./skills/commands/setup",
     "./skills/commands/to-card",
