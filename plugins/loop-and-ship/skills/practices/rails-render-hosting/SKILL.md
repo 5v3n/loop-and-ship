@@ -23,7 +23,7 @@ How to run a Rails 8 app on Render with a staging and a production environment, 
 
 ## Service settings (same on both)
 
-- Build Command: `./bin/render-build.sh` (template in `scripts/render-build.sh`: `bundle install`, `assets:precompile`, `assets:clean`, `db:migrate`). Render's Rails preset has no `db:migrate`.
+- Build Command: `bash bin/render-build.sh` (template in `scripts/render-build.sh`, copied to `bin/`; with `bash` in front it runs without the executable bit: `bundle install`, `assets:precompile`, `assets:clean`, `db:migrate`). Render's Rails preset has no `db:migrate`.
 - Start Command: `bundle exec puma -C config/puma.rb`
 - Health Check Path: `/up`
 - Instance type: pick **Free** deliberately if that is the plan; the form suggests a paid tier.
@@ -96,4 +96,5 @@ Without previews, accept changes on staging (see the guardrails in `release`).
 
 ## Versions
 
+- **2026-12-23** (Sven Kräuter, Claude): Build Command with `bash` in front (card 250): the plugin carries no executable file any more.
 - **2026-12-06** (Sven Kräuter, Claude): First public version, generalized from the PhoDoodle3000 hosting skill (in use since 2026-12-03, staging and production since 2026-12-05).

@@ -2,6 +2,15 @@
 
 All notable changes to the `loop-and-ship` plugin (called `digital-product-factory` until 0.19.0). Versions match `plugins/loop-and-ship/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 1.2.2 (2026-12-23)
+
+- **You install only what you use.** The plugin's folder holds the manifest with its icon and the 16 skills: 22 files instead of 552, and none of them is executable. The eval cases moved to `evals/` at the top of the repository. Before, whoever installed from a marketplace got all of them, 80 executable scripts included, and an organization's plugin page warned about them. No skill was removed, nothing to do for you.
+- **Build Command for Rails on Render is `bash bin/render-build.sh`** (`rails-render-hosting`), so the script also runs when a copy of it is not executable. A service that uses `./bin/render-build.sh` keeps working.
+- **For contributors:** `bin/eval` puts plugin and cases together in the card's worktree and is the one way to run them. Its free run now stops at every case that does not load, whatever the message says; it missed a `case.yaml` that cannot be read as YAML.
+- **Install instructions** (landing page, README, walkthrough): the step about three small scripts is gone, and "Updates" says how a new version arrives in an organization, in your own account and in Claude Code, as tried since 1.1.0.
+- No evals run: no skill does anything new; tests cover the installed folder, the runner, the build script and the texts.
+- Refs #250. Source: Sven's look at the plugin in an organization, 2026-12-21; Sven Kräuter with Claude, 2026-12-23.
+
 ## 1.2.1 (2026-12-23)
 
 - **The plugin carries its logo** (`icon` in `plugin.json`): the mark with two lines, in a gradient from green to blue, as a square PNG with a transparent background, so it can stand free in a light and in a dark list. Anthropic documents the field for its own plugin directory; whether Claude's plugin list also shows it for a marketplace you added yourself is not documented and is looked at after this release. The source of the picture is `design/plugin-icon.svg`.

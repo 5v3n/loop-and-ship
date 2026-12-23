@@ -30,7 +30,7 @@ trap 'rm -rf "$work"' EXIT
 # The tagged files only: LICENSE, the marketplace and the plugin.
 mkdir -p "$work/tree"
 git -C "$root" archive --format=tar "$ref" -- LICENSE .claude-plugin "plugins/$plugin" | tar -x -C "$work/tree"
-rm -rf "$work/tree/plugins/$plugin/evals"
+rm -rf "$work/tree/plugins/$plugin/evals" # tags up to v1.2.1 hold the eval cases there
 
 # The plugin in one top folder (claude.ai upload), which is also a marketplace whose one
 # plugin is the folder itself (Claude Code: /plugin marketplace add ./loop-and-ship).

@@ -116,15 +116,15 @@ Loop and Ship tracks itself (see [`docs/loop-and-ship.md`](docs/loop-and-ship.md
 
 ## Evals
 
-The skills' specs are evals in [`plugins/loop-and-ship/evals/`](plugins/loop-and-ship/evals), one folder per skill and case. Run them with a signed-in Claude Code (v2.1.269 or later) through `bin/eval`, with a name for the run (e.g. the card number) and the branch:
+The skills' specs are evals in [`evals/`](evals), one folder per skill and case. They are not part of the plugin people install. Run them with a signed-in Claude Code (v2.1.269 or later) through `bin/eval`, with a name for the run (e.g. the card number) and the branch:
 
 ```bash
 bin/eval 52 feature/52-kaizen --runs 2
 ```
 
-`bin/eval` checks the branch out at its pushed commit in a git worktree of its own next to the repo (`../worktrees/<name>`, or `$LOOP_AND_SHIP_WORKTREES`), so the checkout you work in never switches under a running eval. It first makes a free validation run of every case and stops at an invalid one, then runs `claude plugin eval ./plugins/loop-and-ship --scaffold --allow-tools Write` with your flags.
+`bin/eval` checks the branch out at its pushed commit in a git worktree of its own next to the repo (`../worktrees/<name>`, or `$LOOP_AND_SHIP_WORKTREES`), so the checkout you work in never switches under a running eval. There it copies the cases into the plugin, because the CLI takes them only from inside it. It first makes a free validation run of every case and stops when one does not load, then runs `claude plugin eval` with `--scaffold --allow-tools Write` and your flags. Only the free check: add `--max-cost-usd 0`.
 
-Each case runs with and without the plugin and reports the difference. `--scaffold` places each case's input files (scripts written in this repo); every run is a real, billed model call (`--max-cost-usd` sets a ceiling). Reports land in `evals/results/`, which git ignores.
+Each case runs with and without the plugin and reports the difference. `--scaffold` places each case's input files (scripts written in this repo); every run is a real, billed model call (`--max-cost-usd` sets a ceiling). Reports land in the worktree, in `plugins/loop-and-ship/evals/results/`, which git ignores.
 
 ## Releases
 
@@ -149,7 +149,7 @@ You need a Claude account.
 1. Open the [Plugins page on claude.ai](https://claude.ai/plugins) (**Plugins** in the sidebar) and click **Add** (top right), then **Add marketplace**.
 2. Enter the repository, `5v3n/loop-and-ship`, and start the sync. If Claude asks for GitHub, connect your GitHub account.
 3. **Not done yet:** this added the marketplace, not the plugin. Claude now shows Loop and Ship. Press the **+** next to it; on a computer it appears only when the pointer is over the row.
-4. Claude asks you to confirm, because the plugin contains components that run code: [three small scripts](plugins/loop-and-ship), two for the flow dashboard and one build script. Confirm. You are done when Claude says that Loop and Ship was added and is ready to use.
+4. If Claude asks you to confirm, confirm. You are done when Claude says that Loop and Ship was added and is ready to use.
 5. Open a **new chat** and write: "Load ground-rules and tell me which version of Loop and Ship is installed." Claude should load the skill from the plugin and name the version. "Unknown skill" means the plugin is not active: back to step 3.
 6. Connect your tools once under **Settings → Connectors**: the story map (e.g. Miro, pick the team the board belongs to), the tracker (e.g. Linear or GitHub Issues), the team chat (e.g. Slack, pick the right workspace) and GitHub, so Claude can read your product's repository.
 7. Start: "Set up Loop and Ship for my product" writes the product's `docs/loop-and-ship.md` (people, story map, tracker, chat). For a product that already has one: "Where does card 12 stand?"
@@ -158,13 +158,13 @@ The longer version, also for organizations and with troubleshooting: [docs/insta
 
 ### Updates
 
-A release reaches you differently depending on how you installed Loop and Ship (checked with v0.12.0 on 2026-12-09):
+A release reaches you differently depending on how you installed Loop and Ship (tried from 2026-12-21 to 2026-12-23, with 1.1.0 to 1.2.1):
 
 | Installed via | How a new release arrives |
 |---|---|
-| claude.ai organization (Team, Enterprise) | not known yet for the private repository that lists Loop and Ship: organization sync reacts to changes of that repository, so a release here may need a sync by hand (Organization settings → Plugins & skills → Marketplaces); checked with the next release |
-| claude.ai, your own account (web or desktop app) | only after **Plugins → loop-and-ship → ⋯ → Check for updates**; then it is active at once |
-| Claude Code | `/plugin marketplace update`, then `/plugin update loop-and-ship@loop-and-ship` |
+| claude.ai organization (Team, Enterprise) | not by itself: organization sync reacts to commits in your private repository, not to a release here. After a release, an owner chooses **Check for updates** on the marketplace's page (Organization settings → Plugins & skills → Marketplaces). A commit to the private repository does the same, and a workflow there can make it. The plugin's page then shows the new version after a reload |
+| claude.ai, your own account (web or desktop app) | **Plugins → loop-and-ship → ⋯ → Check for updates**; then it is active at once. Do not wait for it to arrive by itself: a marketplace added with 1.1.1 still had it more than 14 hours after 1.2.0. Not known yet: whether **Sync automatically** changes that |
+| Claude Code | by itself once auto-update is on for the marketplace (`/plugin`, then **Marketplaces**; it is off until you turn it on), for the next session. Without it: `/plugin marketplace update`, then `/plugin update loop-and-ship@loop-and-ship` |
 
 Check the version in a new chat: "Load ground-rules and tell me which version of Loop and Ship is installed."
 

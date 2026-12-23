@@ -8,13 +8,13 @@ The same five ways as on the landing page and in the README, in the same order. 
 
 | Way | For | How | Last tried |
 |---|---|---|---|
-| Your own claude.ai account | Pro or Max, web or desktop app | Part B, then Part C | 2026-12-22 (Sven, with v1.1.1, on a computer, as a member of an organization) |
-| Your team or organization on claude.ai | Team or Enterprise | every member: Part B, then Part C; or an owner, for everyone at once: Part A, then each member Part C | 2026-12-21 (Sven, with v1.0.0: the way for owners, a private repository that lists Loop and Ship, see Part A); for members 2026-12-22, as in the way above |
-| Claude Code | In the terminal | `/plugin marketplace add 5v3n/loop-and-ship`, then `/plugin install loop-and-ship@loop-and-ship` | 2026-12-09 (Sven, with v0.12.0, see Updates in the README) |
-| Any other agent | Codex, Cursor, Copilot and many more, through the skills CLI | `npx skills add 5v3n/loop-and-ship` | 2026-12-19 (Claude, card 207: `--list` showed all skills, `--skill ground-rules -a claude-code` installed it) |
-| Without a marketplace | When your organization blocks marketplaces and npx | `loop-and-ship.zip` from the [latest release](https://github.com/5v3n/loop-and-ship/releases/latest); on claude.ai: Plugins, Add, Upload plugin | 2026-12-19 (Claude, card 207: v0.22.0, the zip holds the plugin with its manifest) |
+| Your own claude.ai account | Pro or Max, web or desktop app | Part B, then Part C | 2026-12-23 (Sven, with v1.2.0, on a computer, as a member of an organization) |
+| Your team or organization on claude.ai | Team or Enterprise | every member: Part B, then Part C; or an owner, for everyone at once: Part A, then each member Part C | 2026-12-21 (Sven, with v1.0.0: the way for owners, a private repository that lists Loop and Ship, see Part A); for members 2026-12-23, as in the way above |
+| Claude Code | In the terminal | `/plugin marketplace add 5v3n/loop-and-ship`, then `/plugin install loop-and-ship@loop-and-ship` | 2026-12-21 (Sven: 1.1.0 arrived by itself with auto-update on, see Part D) |
+| Any other agent | Codex, Cursor, Copilot and many more, through the skills CLI | `npx skills add 5v3n/loop-and-ship` | 2026-12-21 (Sven, with v1.1.0) |
+| Without a marketplace | When your organization blocks marketplaces and npx | `loop-and-ship.zip` from the [latest release](https://github.com/5v3n/loop-and-ship/releases/latest); on claude.ai: Plugins, Add, Upload plugin | 2026-12-23 (Sven, with v1.2.1, uploaded on claude.ai) |
 
-Since 2026-12-21 the repository is public: no way needs access to it. The way for owners changed with that and was tried again the same day, the way for your own account on 2026-12-22; the other three were last tried while the repository was private.
+Since 2026-12-21 the repository is public: no way needs access to it, and all five were tried since then.
 
 Who does what:
 
@@ -61,9 +61,9 @@ Organization sync takes only private or internal repositories, and this reposito
 6. Set who gets it: the **Default access** column on the Marketplaces page (German: **Standardzugriff**). A new marketplace may start as **Not available** (German: **Nicht verfügbar**), and then nobody gets the plugin: choose **Available** or **Added by default** (German: **Verfügbar** or **Standardmäßig hinzugefügt**).
    📷 A6: the Default access column
 
-Done. Tell the team they can go on with Part C.
+Done. Tell the team they can go on with Part C, and that nobody needs Part B: whoever adds the marketplace again for their own account has the plugin twice, in two versions.
 
-**Updates:** whether a new release of Loop and Ship arrives by itself is not known yet. Organization sync reacts to changes of the repository it syncs, which is your private one, and that does not change when Loop and Ship is released. Until this is checked with the next release: after a release, open the marketplace's menu on the Marketplaces page and sync by hand.
+**Updates:** a new release of Loop and Ship does not arrive by itself: organization sync reacts to commits in the repository it syncs, which is your private one. After a release, open the marketplace's page and choose **Check for updates**; a moment later the new version is there (tried on 2026-12-21 with 1.1.0). Any commit to your private repository does the same, and a workflow in it can make that commit: 1.2.0 came that way without anyone starting it, and the plugin's page showed the next one, 1.2.1, after a reload.
 
 **Moving from before 2026-12-21:** an organization that added `5v3n/loop-and-ship` itself while it was private keeps the version it has, but that marketplace can no longer be synced. Add the private repository as above, set its default access, then remove the old marketplace.
 
@@ -77,7 +77,7 @@ Works on any plan, also as a member of a Team or Enterprise organization, and ne
    📷 B2: the "Add marketplace" dialog filled in
 3. **Not done yet:** this added the **marketplace**, not the plugin; without this step, the skills are missing in every chat. After the sync, Claude shows **Loop and Ship** by itself. Press the **+** next to it; on a computer it appears only when the pointer is over the row.
    📷 B3: the plugin with the + button
-4. Claude asks you to confirm, because the plugin contains components that run code: [three small scripts](../plugins/loop-and-ship), two for the flow dashboard and one build script. Confirm. You are done when Claude says that Loop and Ship was added and is ready to use. It works in every new chat.
+4. If Claude asks you to confirm, confirm. You are done when Claude says that Loop and Ship was added and is ready to use. It works in every new chat.
 
 ## Part C: Check that it works and connect your tools
 
@@ -96,9 +96,10 @@ Works on any plan, also as a member of a Team or Enterprise organization, and ne
 
 ## Part D: Updates
 
-- **Organization (Part A):** not known yet whether new releases arrive by themselves, see "Updates" in Part A; until it is checked, sync the marketplace by hand after a release. Owners see each version under **Versions** in the plugin's admin page.
-- **Your own account (Part B):** new releases do **not** arrive by themselves. Open **Plugins**, then **loop-and-ship**, the **⋯** menu and **Check for updates** (German: **Nach Updates prüfen**). The new version is active at once; the version list under **Files** shows it as current. If the page still shows the old one, reload it.
+- **Organization (Part A):** an owner or a workflow fetches it, see "Updates" in Part A; members do nothing. Owners see each version under **Versions** in the plugin's admin page.
+- **Your own account (Part B):** do not wait for a new release to arrive by itself: a marketplace added with 1.1.1 still had it more than 14 hours after 1.2.0 (not known yet: whether **Sync automatically** changes that). Open **Plugins**, then **loop-and-ship**, the **⋯** menu and **Check for updates** (German: **Nach Updates prüfen**). The new version is active at once; the version list under **Files** shows it as current. If the page still shows the old one, reload it.
   📷 D1: the ⋯ menu with Check for updates
+- **Claude Code:** by itself once auto-update is on for the marketplace (`/plugin`, then **Marketplaces**; it is off until you turn it on). A running session keeps the version it started with. 1.1.0 came that way within 42 minutes.
 - After an update, check the version in a **new chat** (Part C, step 4).
 
 ## If something does not work

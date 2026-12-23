@@ -25,7 +25,7 @@ Open pull requests against `main`. GitHub proposes `production`, the branch peop
 Loop and Ship works story first: the spec comes before the change, and it fails before it passes.
 
 - **The page and the scripts** (`site/`, `bin/`) have specs in RSpec. Write the spec for your card, see it fail, then make it pass. Run the whole suite with `bundle install` once, then `bundle exec rspec`.
-- **A skill** (`plugins/loop-and-ship/skills/`) has eval cases in `plugins/loop-and-ship/evals/<skill>/`. Whoever changes a skill writes its eval cases and runs them: `claude plugin eval ./plugins/loop-and-ship --trust-plugin --case <case name> --runs 1` runs one case with and without the plugin. `bin/eval <issue> <branch> --case <case name> --runs 1` does the same in a worktree of its own, at the commit you pushed, after a free check that every case loads. One `--case` per call: with several, only the last one runs.
+- **A skill** (`plugins/loop-and-ship/skills/`) has eval cases in `evals/<skill>/`, outside the plugin, so people who install it do not get them. Whoever changes a skill writes its eval cases, pushes and runs them: `bin/eval <issue> <branch> --case <case name> --runs 1` puts plugin and cases together in a worktree of its own, at the commit you pushed, checks for free that every case loads, and then runs the one case with and without the plugin. One `--case` per call: with several, only the last one runs. Only the free check: `bin/eval <issue> <branch> --max-cost-usd 0`.
 - In the pull request, report each case with and without your change, so the review sees that the case fails without it and passes with it.
 
 A change to a skill also raises the plugin's version in `plugins/loop-and-ship/.claude-plugin/plugin.json` and gets a section in `CHANGELOG.md`.
