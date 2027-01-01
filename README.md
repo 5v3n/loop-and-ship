@@ -7,7 +7,7 @@
 
 **Build at AI speed. Stay in control without the long waits.**
 
-Loop and Ship gives your team and Claude one way of working, from the idea in your chat to the release. You decide what gets built and what goes live, and routine go-aheads follow rules you set. The median card goes live 52 minutes after the go-ahead.
+Loop and Ship is a Claude plugin that runs your product workflow from idea to automated tests, build, review and release. It adapts to the tracker, statuses and chat you already use. You decide what gets built and what goes live. Claude does the routine steps in between. The median card goes live 52 minutes after the go-ahead.
 
 ![A timeline of 24 hours from the go-ahead. Half of the cards are live after 52 minutes, 85 percent after 3.1 hours, 97 percent within the day. One day is the mark of the top group in DORA's 2024 report. Measured on 66 cards of two products.](docs/delivery-time.svg)
 

@@ -52,7 +52,7 @@ code { font-size: 0.89em; }
 h1, h2 { margin: 0; font-weight: 700; letter-spacing: -0.02em; }
 /* pretty: no heading leaves one word alone on its last line (card 256). */
 h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.05; font-stretch: 125%; text-wrap: pretty; }
-h2 .together { white-space: nowrap; }
+h2 .together, .lead .together { white-space: nowrap; }
 
 .wrap { max-width: 1200px; margin: 0 auto; padding-left: 40px; padding-right: 40px; }
 .section { padding-top: 96px; padding-bottom: 96px; }
