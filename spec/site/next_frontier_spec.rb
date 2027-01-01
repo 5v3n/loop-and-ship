@@ -60,8 +60,9 @@ RSpec.describe "193 - Landing page: the next frontier is faster decisions", stor
       within("[data-testid=hero]") do
         aggregate_failures do
           expect(page).to have_css("h1", exact_text: Card193::HEADLINE)
-          expect(page).to have_css("[data-testid=eyebrow]", exact_text: "A multiplayer process harness for AI-powered product development")
-          expect(page).to have_text("You decide what gets built and what goes live, and routine go-aheads follow rules you set.")
+          # card 267 (hero MVP): the line says who it is for, the lead names the decisions and the routine steps
+          expect(page).to have_css("[data-testid=eyebrow]", exact_text: "For product teams and solo builders")
+          expect(page).to have_text("You decide what gets built and what goes live. Claude does the routine steps in between.")
           expect(page).to have_link("Set up your loop", href: "#start")
           expect(page).to have_link("View on GitHub", href: REPO_URL)
           expect(page).to have_css("figure[data-testid=loop]")

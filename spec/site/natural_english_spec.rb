@@ -12,9 +12,11 @@
 # hero's lead; the heading "How a card moves from thread to live" and the paragraph
 # and the two list entries on whose go-ahead counts left the page, and their rows
 # left this table.
-DESCRIPTION_247 = "Loop and Ship gives your team and Claude one way of working, from the idea in your chat to the " \
-                  "release. You decide what gets built and what goes live, and routine go-aheads follow rules you set. " \
-                  "The median card goes live 52 minutes after the go-ahead."
+# Card 267 (hero MVP, design version 1798809324-12d2): the lead, and with it the description, is the one below.
+DESCRIPTION_247 = "Loop and Ship is a Claude plugin that runs your product workflow from idea to automated tests, build, " \
+                  "review and release. It adapts to the tracker, statuses and chat you already use. You decide what " \
+                  "gets built and what goes live. Claude does the routine steps in between. The median card goes live " \
+                  "52 minutes after the go-ahead."
 
 # [where, today, proposed]
 REVISED_TEXTS = [
