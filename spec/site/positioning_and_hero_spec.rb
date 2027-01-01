@@ -44,20 +44,22 @@ module Card247
            "2 of 3 places", "8 times in a day"].freeze
   BAR_OF_WAITS = ["Claude works", "Waiting for a review", "Waiting for the go-ahead to release", "People work", "86 %"].freeze
 
-  # 2. Hero, variant B of the draft.
-  HERO_VARIANT = "B"
-  LINE = "A multiplayer process harness for AI-powered product development"
+  # 2. Hero, variant B of the draft. Card 267 (hero MVP, design version 1798809324-12d2) replaced its line,
+  # lead, last line and title: the hero is variant C since then.
+  HERO_VARIANT = "C"
+  LINE = "For product teams and solo builders"
   HEADLINE = SECTIONS[0][1]
-  LEAD = "Loop and Ship gives your team and Claude one way of working, from the idea in your chat to the release. " \
-         "You decide what gets built and what goes live, and routine go-aheads follow rules you set. " \
-         "The median card goes live 52 minutes after the go-ahead."
+  LEAD = "Loop and Ship is a Claude plugin that runs your product workflow from idea to automated tests, build, " \
+         "review and release. It adapts to the tracker, statuses and chat you already use. You decide what gets " \
+         "built and what goes live. Claude does the routine steps in between. The median card goes live 52 minutes " \
+         "after the go-ahead."
   # The term that needs explaining is "harness"; this is its explanation.
   HARNESS = "An agent harness gives AI the tools, rules and feedback loops it needs to work reliably. " \
             "Loop and Ship applies the same principle to your whole product development process."
-  PLUGIN = "A plugin for Claude. It works in Slack threads and GitHub issues, on claude.ai and in Claude Code."
+  PLUGIN = "It works in Slack threads and GitHub issues, on claude.ai and in Claude Code." # card 267
   # Proposed with the spec (the design shows neither): the title is the name and the
   # line above the headline, as today's title is; the description is the hero's lead.
-  TITLE = "Loop and Ship: a multiplayer process harness for AI-powered product development"
+  TITLE = "Loop and Ship: a Claude plugin for product teams and solo builders" # card 267
   DESCRIPTION = LEAD
 
   # 3. The claim with two charts.
@@ -413,11 +415,9 @@ RSpec.describe "247 - Landing page and README: positioning and hero", story: "24
     context "when the page shows up in search results and link previews" do
       def meta(key) = first("meta[property='#{key}'], meta[name='#{key}']", visible: :all, minimum: 0)&.[](:content)
 
-      it "carries the name and the hero's line as its title" do
-        line = squish(first("[data-testid=hero] [data-testid=eyebrow]").text)
+      it "carries the name, what it is and for whom as its title" do # card 267: no longer the name and the hero's line
         aggregate_failures do
           expect(page.title).to eq(Card247::TITLE)
-          expect(page.title).to eq("Loop and Ship: #{line[0].downcase}#{line[1..]}")
           expect(meta("og:title")).to eq(Card247::TITLE)
         end
       end
@@ -880,7 +880,9 @@ RSpec.describe "247 - Landing page and README: positioning and hero", story: "24
       it "reads that the team asks for it in the thread, and nowhere on the page that something is automatic" do
         aggregate_failures do
           expect(find("#waits")).to have_text('Ask for it in the thread: "Show me the flow dashboard."')
-          expect(squish(find("main").text(:all)).scan(/\S*automat\S*/i)).to eq([])
+          # card 267: the hero names "automated tests", the step between idea and build; they are tests a machine
+          # runs, not something that is said to run by itself.
+          expect(squish(find("main").text(:all)).gsub("automated tests", "").scan(/\S*automat\S*/i)).to eq([])
         end
       end
     end
@@ -898,7 +900,7 @@ RSpec.describe "247 - Landing page and README: positioning and hero", story: "24
         end
       end
 
-      it "finds which hero the page shows written on the hero: B" do
+      it "finds which hero the page shows written on the hero: C" do # card 267: B before
         expect(find("[data-testid=hero]")["data-hero-variant"]).to eq(Card247::HERO_VARIANT)
       end
     end
@@ -964,7 +966,7 @@ RSpec.describe "247 - Landing page and README: positioning and hero", story: "24
       def heroes(events) = events.map { |e| [e["event"], e["properties"]["hero_variant"]] }
 
       context "when a visitor opens the page, clicks around and leaves" do
-        it "sends with every event, from the page view on, which hero the visitor saw: B" do
+        it "sends with every event, from the page view on, which hero the visitor saw: C" do
           events = events_of_a_visit
           aggregate_failures do
             expect(events.map { |e| e["event"] }).to include(*Card247::COUNTED)
@@ -990,14 +992,14 @@ RSpec.describe "247 - Landing page and README: positioning and hero", story: "24
         end
       end
 
-      context "when the page later shows another hero, C, and nothing else changes" do
-        it "sends C with every event" do
-          with_hero("C") do |address, named|
+      context "when the page later shows another hero, D, and nothing else changes" do
+        it "sends D with every event" do
+          with_hero("D") do |address, named|
             events = events_of_a_visit(address)
             aggregate_failures do
               expect(named).to be(true), "the hero does not name its variant, so no other can be put in its place"
               expect(events.map { |e| e["event"] }).to include(*Card247::COUNTED)
-              expect(heroes(events).reject { |_, hero| hero == "C" }).to eq([])
+              expect(heroes(events).reject { |_, hero| hero == "D" }).to eq([])
             end
           end
         end

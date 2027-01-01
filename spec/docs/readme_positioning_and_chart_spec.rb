@@ -25,9 +25,13 @@ module Card247Readme
 
   LINE = "A multiplayer process harness for AI-powered product development"
   CLAIM = "Build at AI speed. Stay in control without the long waits."
-  LEAD = "Loop and Ship gives your team and Claude one way of working, from the idea in your chat to the release. " \
-         "You decide what gets built and what goes live, and routine go-aheads follow rules you set. " \
-         "The median card goes live 52 minutes after the go-ahead."
+  # Card 267 (hero MVP): the page's line above the headline says who it is for; the README keeps its own
+  # first line until it follows the page, and opens with the page's new lead.
+  PAGE_LINE = "For product teams and solo builders"
+  LEAD = "Loop and Ship is a Claude plugin that runs your product workflow from idea to automated tests, build, " \
+         "review and release. It adapts to the tracker, statuses and chat you already use. You decide what gets " \
+         "built and what goes live. Claude does the routine steps in between. The median card goes live 52 minutes " \
+         "after the go-ahead."
   HARNESS = "An agent harness gives AI the tools, rules and feedback loops it needs to work reliably. " \
             "Loop and Ship applies the same principle to your whole product development process."
   # The alternative text: the approved drawing's own description.
@@ -102,7 +106,7 @@ RSpec.describe "247 - Landing page and README: positioning and hero, in the READ
   context "when someone opens the repository on GitHub" do
     it "reads the line that says what Loop and Ship is, the claim and its explanation, as the page's hero has them" do
       aggregate_failures do
-        expect(Card247Readme.on_the_page("[data-testid=hero] [data-testid=eyebrow]")).to eq(Card247Readme::LINE)
+        expect(Card247Readme.on_the_page("[data-testid=hero] [data-testid=eyebrow]")).to eq(Card247Readme::PAGE_LINE) # card 267
         expect(Card247Readme.on_the_page("[data-testid=hero] h1")).to eq(Card247Readme::CLAIM)
         expect(Card247Readme.on_the_page("[data-testid=hero]")).to include(Card247Readme::LEAD, Card247Readme::HARNESS)
         expect(top).to include("**#{Card247Readme::LINE}.**", "**#{Card247Readme::CLAIM}**", Card247Readme::LEAD, Card247Readme::HARNESS)
