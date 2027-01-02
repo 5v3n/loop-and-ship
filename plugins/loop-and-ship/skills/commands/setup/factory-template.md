@@ -57,7 +57,7 @@ Cards users see get a design draft, approved before the spec (`to-card`, "Design
 |---|---|
 | Tool | <Linear / GitHub Issues / GitLab issues, with the plan (e.g. Free) / other> |
 | Team / project | <team (KEY)>, project <id> |
-| Issue key in commits | `Linear: <KEY>-NN` |
+| Issue key in commits | <Linear: `Linear: <KEY>-NN` / GitHub or GitLab issues: `Refs #NN`>, also in pull requests; no word that closes the issue at the merge |
 | Labels | non-functional: "<label>"; open question: "<label>"; bug: "<label>" |
 | Statuses | the status table below, as the tracker has them |
 

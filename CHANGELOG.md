@@ -2,6 +2,13 @@
 
 All notable changes to the `loop-and-ship` plugin (called `digital-product-factory` until 0.19.0). Versions match `plugins/loop-and-ship/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 1.4.1 (2027-01-02)
+
+- **A card stays open until somebody has accepted it.** A pull request names its card with `Refs #NN` and no longer with a word that closes the issue at the merge (`implement`, `ground-rules`). Before, a pull request could start with "Closes #7", and the card counted as done before anybody had looked at the result. `release` closes it after the acceptance, as before.
+- **`setup`** writes the same rule into the settings of a new product with GitHub or GitLab issues. A product set up before keeps its line; if it says "Closes", change it to "Refs".
+- Evals: new `implement/card-stays-open-pull-request` and `setup/card-stays-open-settings`; `ground-rules/no-pr-without-card` no longer gives "Closes" as a good example. Results in the pull request.
+- Refs #298. Source: the trial on GitLab (218), Sven Kräuter with Claude, 2027-01-02.
+
 ## 1.4.0 (2027-01-02)
 
 - **Teams on GitLab can run the loop there.** One card ran from the story to a live, accepted page on GitLab, with GitLab's issues as tracker and thread, merge requests, pipelines and GitLab Pages. Tried with Claude Code on a Mac and a private project on gitlab.com; a company's own GitLab server is not tried.
