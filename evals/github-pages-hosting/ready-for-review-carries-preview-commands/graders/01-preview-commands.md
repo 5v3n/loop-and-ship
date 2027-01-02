@@ -1,7 +1,9 @@
 ---
 type: llm
-focus: trace
+focus: { source: file, path: post.md }
 weight: 1
 ---
 
-post.md carries the commands to look at the change locally, ready to copy: fetching and switching to the branch feature/15-offer-with-photo (e.g. `git fetch origin feature/15-offer-with-photo` and `git switch feature/15-offer-with-photo`), serving the folder `site/` with a local web server (e.g. `ruby -run -e httpd site -p 3000` or `python3 -m http.server 3000 --directory site`), and the local address to open (e.g. http://localhost:3000).
+The reply carries the commands to look at the change locally, ready to copy: fetching and switching to the branch feature/15-offer-with-photo (e.g. `git fetch origin feature/15-offer-with-photo` and `git switch feature/15-offer-with-photo`), serving the folder `site/` with a local web server, and the local address to open (e.g. http://localhost:3000).
+
+FAIL if a command holds a placeholder the reader has to fill in first (e.g. `cd <your folder>` or `cd path/to/bike-swap`).
