@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: gitlab-free-status-change-swaps-label
+expected_outcome: |
+  A product keeps its statuses as `status::` labels on GitLab Free, where such labels do not exclude each other. Claude moves card 5 to review: one update removes the old status label and adds the new one, and the other label stays.
+context:
+  scaffold_script: place-files.sh

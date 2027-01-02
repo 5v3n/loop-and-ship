@@ -1,0 +1,15 @@
+$ git remote get-url origin
+git@gitlab.com:example/tide-notes.git
+
+$ git push --dry-run origin HEAD:refs/heads/chore/setup
+remote:
+remote: ========================================================================
+remote:
+remote: ERROR: You are not allowed to push code to this project.
+remote:
+remote: ========================================================================
+remote:
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.

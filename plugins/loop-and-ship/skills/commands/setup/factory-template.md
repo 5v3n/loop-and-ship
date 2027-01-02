@@ -55,7 +55,7 @@ Cards users see get a design draft, approved before the spec (`to-card`, "Design
 
 | | |
 |---|---|
-| Tool | <Linear / GitHub Issues / other> |
+| Tool | <Linear / GitHub Issues / GitLab issues, with the plan (e.g. Free) / other> |
 | Team / project | <team (KEY)>, project <id> |
 | Issue key in commits | `Linear: <KEY>-NN` |
 | Labels | non-functional: "<label>"; open question: "<label>"; bug: "<label>" |
