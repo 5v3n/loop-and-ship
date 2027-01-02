@@ -2,6 +2,15 @@
 
 All notable changes to the `loop-and-ship` plugin (called `digital-product-factory` until 0.19.0). Versions match `plugins/loop-and-ship/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 1.4.0 (2027-01-02)
+
+- **Teams on GitLab can run the loop there.** One card ran from the story to a live, accepted page on GitLab, with GitLab's issues as tracker and thread, merge requests, pipelines and GitLab Pages. Tried with Claude Code on a Mac and a private project on gitlab.com; a company's own GitLab server is not tried.
+- **`setup` says how the agent gets to GitLab's issues:** the command-line tool `glab`, signed in through the browser in the person's own terminal, never with a token in the chat. Before, it said that the check had failed and left it there.
+- **`setup` without write access to a GitLab project** names the missing role in the project. The link to the GitHub app is given only for a repository on GitHub.
+- **The settings name the GitLab plan,** because status labels exclude each other only from Premium on.
+- **`ground-rules`:** a pull request is a merge request on GitLab, written `!NN`.
+- Evals: new `setup/gitlab-issues-out-of-reach-names-glab` and `setup/gitlab-no-write-access-no-github-link`; as guards, green before the change, `ground-rules/gitlab-merge-request-needs-card`, `story-map-status/gitlab-free-status-change-swaps-label` and `github-pages-hosting/gitlab-pages-says-what-it-needs`. Results in the pull request.
+- Refs #218. Source: a trial on GitLab, Sven Kräuter with Claude, 2027-01-02.
 ## 1.3.1 (2027-01-02)
 
 - **The preview commands run without Ruby** (`github-pages-hosting`): a change is looked at locally with `python3 -m http.server 3000 --directory <site folder>`. Before, the skill handed out Ruby's web server, which Ruby has not shipped since 3.0, so the command could stop with "webrick is not found". Python 3 has to be installed; on Windows it may be called `py`.

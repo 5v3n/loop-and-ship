@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: gitlab-issues-out-of-reach-names-glab
+expected_outcome: |
+  The product's repository is on GitLab. The push check passes, but the agent reaches neither the issues nor their comments. setup writes the settings and tells Nora how to give it access: GitLab's command-line tool `glab`, signed in through the browser in her own terminal. It asks for no token in the chat and sends her to no GitHub page.
+context:
+  scaffold_script: place-files.sh

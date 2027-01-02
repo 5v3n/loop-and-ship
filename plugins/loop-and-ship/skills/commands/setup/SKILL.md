@@ -1,6 +1,6 @@
 ---
 name: setup
-description: "Use when a person asks to set up a product (repo) for Loop and Ship, to change its settings, or to move a product from the former Digital Product Factory plugin (digital-product-factory, settings in docs/factory.md) to Loop and Ship: check write access to the repo first (without it, give the GitHub app install link and stop), ask for people and roles, story map, tracker, chat, environments and language, check what the connected tools can see, and write docs/loop-and-ship.md plus a pointer in CLAUDE.md and, only after a yes to a question of its own, one line at the end of the README that links back to Loop and Ship. Run once per product repo, again when something changes, and once to move from the old plugin."
+description: "Use when a person asks to set up a product (repo) for Loop and Ship, to change its settings, or to move a product from the former Digital Product Factory plugin (digital-product-factory, settings in docs/factory.md) to Loop and Ship: check write access to the repo first (without it, say how to get it and stop), ask for people and roles, story map, tracker, chat, environments and language, check what the connected tools can see, and write docs/loop-and-ship.md plus a pointer in CLAUDE.md and, only after a yes to a question of its own, one line at the end of the README that links back to Loop and Ship. Run once per product repo, again when something changes, and once to move from the old plugin."
 ---
 
 # /loop-and-ship:setup
@@ -14,10 +14,11 @@ Every other factory skill reads `docs/loop-and-ship.md` in the product repo for 
 Before anything else, before questions, reading or writing, check that this session can **write** to the product repo (e.g. `gh api repos/<owner>/<repo> --jq .permissions.push`, or a `git push --dry-run` of a new branch). Reading is not enough: the setup ends in a branch and a pull request.
 
 - **Write access:** go on.
-- **No write access** (push false, 403, "Permission denied", "Resource not accessible by integration"): stop and give the person exactly this link, nothing else for granting access (no GitHub Marketplace, no organization or repository settings):
+- **No write access, repository on GitHub** (push false, 403, "Permission denied", "Resource not accessible by integration"): stop and give the person exactly this link, nothing else for granting access (no GitHub Marketplace, no organization or repository settings):
   https://github.com/apps/claude/installations/new
   with the steps: 1. choose the account or organization that owns the repo; 2. choose "Only select repositories" and pick the repo; 3. install. Then say that the setup goes on once access is granted, and wait. Create nothing meanwhile: no `docs/loop-and-ship.md`, no `CLAUDE.md`, no branch, commit or pull request, also not as a draft "for later". Answers the person already gave are kept for when access is there.
-- **Cannot check** (e.g. no shell and no GitHub tool in this session): say so and ask the person to confirm write access, or give the link above.
+- **No write access, repository on GitLab** (the remote is a GitLab address; "You are not allowed to push code to this project", 403): stop and say what is missing there: the account this session pushes with needs the role Developer or higher in the project, given under Manage → Members by somebody who manages the project. Then say that the setup goes on once access is there, and wait; create nothing meanwhile, as above. The GitHub app has no part in this: leave its link out, also as a remark that it does not help.
+- **Cannot check** (e.g. no shell and no tool for the repository in this session): say so and ask the person to confirm write access, or, for a repository on GitHub, give the link above.
 
 ## Move from the old plugin
 
@@ -81,7 +82,7 @@ Ask in small batches, at most four questions at a time, with your best guess as 
 
 1. **Product and people:** product name; who starts steps, approves designs (default: whoever approves specs), approves specs, accepts on staging, gives the go to merge and release; whether the agent may merge and release after that go; whether the merge to staging needs a go or happens on green CI; a WIP limit for delivery, if any; who sets tags.
 2. **Story map:** board URL, frame, bands and what they mean (they become tracker milestones), the non-functional column, how card numbers are assigned.
-3. **Tracker:** tool, team and project, labels for non-functional, open question and bug; the team's statuses in order, each with its status category and Kanban term (status table in the template), at least the commitment point and the delivery point.
+3. **Tracker:** tool, team and project (with GitLab issues also the GitLab plan, e.g. Free: only from Premium on do labels such as `status::ready` exclude each other), labels for non-functional, open question and bug; the team's statuses in order, each with its status category and Kanban term (status table in the template), at least the commitment point and the delivery point.
 4. **Chat:** Slack, Teams, or GitHub issue comments (a team that works only on GitHub, e.g. open source: the card's issue is its post, the comments are its thread); channels for refinement, for specs/review/release, for team decisions; the person's name for the sender line `[<agent> via <name>]` (write it as this pattern, with `<agent>` left for each agent to fill with its own name, never a fixed agent, because several agents can work in one repository); the opener for thread replies. With issue comments, write these defaults as settings, not as TODO or "proposed": team decisions in a pinned issue "Team decisions" (GitHub Discussions only when the person says the team uses them), opener `_The gist:_`; the person changes them later if they like.
    **With Teams**, say what it needs as soon as Teams is chosen, and again in the final answer (see "Finish"), because buying a plan and an administrator's consent take longer than connecting the agent:
    - a Microsoft 365 business plan that includes Teams (or a work or school account that has it; Microsoft sells the same business plans without Teams, too). A personal account or a Microsoft 365 Family account is not enough: its connector brings no Teams.
@@ -101,6 +102,12 @@ Ask in small batches, at most four questions at a time, with your best guess as 
 Use the connectors to confirm what the answers claim, and report gaps instead of guessing:
 - **Story map:** the board opens and the frame exists. A "board access denied" usually means the connector was authorized for the wrong team or workspace.
 - **Tracker:** list the team's statuses and compare them with the status table from question 3. Do not ask the team to add statuses: a required category without a status of its own is left out (the card stays in the status before, the thread names the step). Only a team that wants the detailed model creates its statuses in the tracker; connectors usually cannot, so list the missing ones and ask the human.
+- **Issues on GitLab:** whether the agent reaches the project's issues, labels and comments (e.g. `glab api projects/<group>%2F<project>/issues`; without a sign-in, GitLab answers 404 for a private project). If it does not, write the settings all the same, and tell the person in the final answer how to give access:
+  1. Install GitLab's command-line tool `glab` (`brew install glab` on a Mac, other systems: https://docs.gitlab.com/cli/).
+  2. Run `glab auth login` in a terminal of their own, choose the GitLab address and the sign-in through the web browser.
+  3. Say when it is done; then the agent repeats this check.
+
+  Until then the agent can neither read nor write cards there. What it posts appears under that person's name; the sender line tells it apart. Never ask for a token in the chat.
 - **Chat:** the channels exist and the agent can post there (read only; do not post a test message unless asked). With issue comments: the agent can comment on issues in the repo.
 - **Hosting:** the services exist and deploy from the stated branches.
 
@@ -127,7 +134,7 @@ Use the connectors to confirm what the answers claim, and report gaps instead of
 
 ## Finish
 
-Tell the person in a few lines: what was written, which checks failed or were skipped, what they must do by hand (e.g. create tracker statuses), and every question that is still open, each in its full wording (e.g. the link back question from "Write").
+Tell the person in a few lines: what was written, which checks failed or were skipped, what they must do by hand (e.g. create tracker statuses, sign in to `glab`, see "Check"), and every question that is still open, each in its full wording (e.g. the link back question from "Write").
 
 With Teams as the chat, the answer also says, before anyone posts there, all of what Teams needs (question 4 under "Ask"): the business plan that includes Teams, the administrator's one-time consent and the connector in every chat that reads or writes there; that a personal or Family account is not enough; and the two recommendations, threads layout and "Reply in thread". Say it to the person, not only in the file, also when they asked for no questions. If their answers show that something is missing (e.g. a Family account), say that the first post has to wait for it.
 
