@@ -34,6 +34,9 @@ module Card206
       href: REPO_URL,                                                 target: "nav-github" },
     { place: "the hero",              within: "[data-testid=hero]",                   text: "View on GitHub",
       href: REPO_URL,                                                 target: "hero-repository" },
+    # since 289 (landing page and README name Teams): the link to what Teams needs, in the README
+    { place: "the hero",              within: "[data-testid=hero]",                   text: "What Teams needs",
+      href: "#{REPO_URL}#microsoft-teams",                            target: "hero-teams-needs" },
     { place: "the proof",             within: "#proof",                               text: "Read card 105 on GitHub",
       href: "#{REPO_URL}/issues/105",                                 target: "proof-card" },
     # since 261 (install ways: a next step to click or copy)
@@ -153,7 +156,7 @@ end
 RSpec.describe "206 - Launch switch: links lead to the repo, the fake door goes", story: "206" do
   describe "1. Every link to the repository opens it; no \"Coming soon\" note appears any more" do
     context "when a visitor looks for the way to the repository" do
-      it "finds ten links to it and its test runs, from the header to the footer, none of them marked as coming soon" do
+      it "finds eleven links to it and its test runs, from the header to the footer, none of them marked as coming soon" do # ten before card 289
         visit "/"
         links = all("a[href^='#{REPO_URL}']", visible: :all)
         aggregate_failures do
@@ -261,7 +264,7 @@ RSpec.describe "206 - Launch switch: links lead to the repo, the fake door goes"
       include Card206::Browser
       after { reduce_motion(false) }
 
-      it "counts each of the ten links once as #{Card206::EVENT}, under the link's own id, and never as coming soon" do
+      it "counts each of the eleven links once as #{Card206::EVENT}, under the link's own id, and never as coming soon" do
         counted = []
         gone = []
         Card206::LINKS.each do |link|
