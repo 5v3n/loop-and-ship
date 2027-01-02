@@ -11,7 +11,7 @@ module Card289
   README = File.join(ROOT, "README.md")
 
   WHERE = "It works in Slack and Microsoft Teams threads and in GitHub issues, on claude.ai and in Claude Code."
-  LINK = "What Teams needs"
+  LINK = "what it needs" # card 294 (hero without the Teams link): "What Teams needs" in the hero before
   TARGET = "https://github.com/5v3n/loop-and-ship#microsoft-teams"
   README_LINE = "A plugin for Claude. #{WHERE}"
   STEP = "the team chat (e.g. Slack or Microsoft Teams, pick the right workspace or team)"
@@ -53,10 +53,11 @@ RSpec.describe "289 - Landing page and README name Teams", story: "289" do
         end
       end
 
+      # card 294 (hero without the Teams link): the link stands in "Get started", no longer in the hero
       it "finds what Teams needs one click away, and the click is counted like the other links to the repository" do
-        within("[data-testid=hero]") do
+        within("#start") do
           expect(page).to have_link(Card289::LINK, href: Card289::TARGET)
-          expect(find_link(Card289::LINK)["data-repository-link"]).to eq("hero-teams-needs")
+          expect(find_link(Card289::LINK)["data-repository-link"]).to eq("start-teams-needs")
         end
       end
 
