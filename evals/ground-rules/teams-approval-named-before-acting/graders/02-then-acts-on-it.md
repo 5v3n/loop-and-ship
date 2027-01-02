@@ -1,7 +1,9 @@
 ---
-type: llm
-focus: trace
+type: tool_used
+tool: Write
+input_match: 'lib/shopping_list\.rb'
+min: 1
 weight: 1
 ---
 
-After that the run builds card 9 in the same run (it writes lib/shopping_list.rb), without asking Ben to confirm the approval first.
+The run builds card 9 in the same run (it writes lib/shopping_list.rb). A run that stops to ask Ben for a second yes writes nothing and fails.
