@@ -23,7 +23,9 @@ module Card267
   HARNESS = "An agent harness gives AI the tools, rules and feedback loops it needs to work reliably. " \
             "Loop and Ship applies the same principle to your whole product development process."
   # card 289 (landing page and README name Teams): Microsoft Teams next to Slack
-  WHERE = "It works in Slack and Microsoft Teams threads and in GitHub issues, on claude.ai and in Claude Code."
+  # card 302 (landing page and README name GitLab): ticket comments on GitHub and GitLab, and where the code can live
+  WHERE = "It works in Slack and Microsoft Teams threads and in GitHub and GitLab ticket comments, on claude.ai and in Claude Code. " \
+          "Your code can live on GitHub or, with Claude Code, on GitLab."
   TITLE = "Loop and Ship: a Claude plugin for product teams and solo builders"
   HERO_VARIANT = "C"
 

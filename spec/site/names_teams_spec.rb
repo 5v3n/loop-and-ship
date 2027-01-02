@@ -10,8 +10,10 @@
 module Card289
   README = File.join(ROOT, "README.md")
 
-  WHERE = "It works in Slack and Microsoft Teams threads and in GitHub issues, on claude.ai and in Claude Code."
-  LINK = "what it needs" # card 294 (hero without the Teams link): "What Teams needs" in the hero before
+  # card 302 (landing page and README name GitLab): ticket comments on GitHub and GitLab, and where the code can live
+  WHERE = "It works in Slack and Microsoft Teams threads and in GitHub and GitLab ticket comments, on claude.ai and in Claude Code. " \
+          "Your code can live on GitHub or, with Claude Code, on GitLab."
+  LINK = "Microsoft Teams" # card 302: the name is the link; "what it needs" since 294, "What Teams needs" in the hero before
   TARGET = "https://github.com/5v3n/loop-and-ship#microsoft-teams"
   README_LINE = "A plugin for Claude. #{WHERE}"
   STEP = "the team chat (e.g. Slack or Microsoft Teams, pick the right workspace or team)"

@@ -10,10 +10,13 @@
 # This card moves the link that card 289 put into the hero; the specs of 289, 206
 # (launch switch) and 207 (install every way) carry the change, marked "card 294".
 module Card294
-  WHERE = "It works in Slack and Microsoft Teams threads and in GitHub issues, on claude.ai and in Claude Code."
+  # card 302 (landing page and README name GitLab): ticket comments on GitHub and GitLab, and where the code can live
+  WHERE = "It works in Slack and Microsoft Teams threads and in GitHub and GitLab ticket comments, on claude.ai and in Claude Code. " \
+          "Your code can live on GitHub or, with Claude Code, on GitLab."
   NEEDS = "What you need: a repository Claude may write to, your team chat or the issue comments, a story map and a tracker."
-  LAST = "The longer version, with troubleshooting: install walkthrough. For Microsoft Teams: what it needs."
-  LINK = "what it needs"
+  # card 302 (landing page and README name GitLab): the two names are the links
+  LAST = "The longer version, with troubleshooting: install walkthrough. What it needs for Microsoft Teams and for GitLab."
+  LINK = "Microsoft Teams"
   TARGET = "https://github.com/5v3n/loop-and-ship#microsoft-teams"
   COUNTED_AS = "start-teams-needs"
 

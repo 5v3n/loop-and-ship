@@ -56,8 +56,11 @@ module Card206
       href: "#{REPO_URL}/blob/production/docs/install-walkthrough.md", target: "install-walkthrough" },
     # since 289 (landing page and README name Teams): the link to what Teams needs, in the README;
     # since 294 (hero without the Teams link) in the install section's last line, no longer in the hero
-    { place: "the install section",   within: "#start",                               text: "what it needs",
+    # since 302 (landing page and README name GitLab) the two names are the links, and GitLab has one
+    { place: "the install section",   within: "#start",                               text: "Microsoft Teams",
       href: "#{REPO_URL}#microsoft-teams",                            target: "start-teams-needs" },
+    { place: "the install section",   within: "#start",                               text: "GitLab",
+      href: "#{REPO_URL}#gitlab",                                     target: "start-gitlab-needs" },
     { place: "the footer",            within: "footer",                               text: "Repository",
       href: REPO_URL,                                                 target: "footer-repository" },
     { place: "the footer",            within: "footer",                               text: "Changelog",
@@ -65,8 +68,8 @@ module Card206
   ].freeze
 
   # The last thing a visitor reads in the install section, outside the five ways.
-  # since 294 (hero without the Teams link) with what Teams needs
-  INSTALL_SECTION_ENDS_WITH = "The longer version, with troubleshooting: install walkthrough. For Microsoft Teams: what it needs."
+  # since 294 (hero without the Teams link) with what Teams needs, since 302 also what GitLab needs
+  INSTALL_SECTION_ENDS_WITH = "The longer version, with troubleshooting: install walkthrough. What it needs for Microsoft Teams and for GitLab."
 
   # What the privacy notice says the page counts, from launch day on.
   PRIVACY_COUNTS = "To learn which parts of the page people use, this page counts page views, clicks on the page " \
@@ -158,7 +161,7 @@ end
 RSpec.describe "206 - Launch switch: links lead to the repo, the fake door goes", story: "206" do
   describe "1. Every link to the repository opens it; no \"Coming soon\" note appears any more" do
     context "when a visitor looks for the way to the repository" do
-      it "finds eleven links to it and its test runs, from the header to the footer, none of them marked as coming soon" do # ten before card 289
+      it "finds twelve links to it and its test runs, from the header to the footer, none of them marked as coming soon" do # ten before card 289, eleven before card 302
         visit "/"
         links = all("a[href^='#{REPO_URL}']", visible: :all)
         aggregate_failures do
@@ -190,7 +193,7 @@ RSpec.describe "206 - Launch switch: links lead to the repo, the fake door goes"
     before { visit "/" }
 
     context "when a visitor reads the install section" do
-      it "reads the install walkthrough and what Teams needs as its last line, and nothing about coming soon" do # card 294
+      it "reads the install walkthrough and what Teams and GitLab need as its last line, and nothing about coming soon" do # cards 294, 302
         outside_the_ways = all("#start p").reject { |p| p.has_ancestor?("details", wait: 0) }.map { |p| Card206.squish(p.text) }
         aggregate_failures do
           expect(outside_the_ways.last).to eq(Card206::INSTALL_SECTION_ENDS_WITH)
@@ -266,7 +269,7 @@ RSpec.describe "206 - Launch switch: links lead to the repo, the fake door goes"
       include Card206::Browser
       after { reduce_motion(false) }
 
-      it "counts each of the eleven links once as #{Card206::EVENT}, under the link's own id, and never as coming soon" do
+      it "counts each of the twelve links once as #{Card206::EVENT}, under the link's own id, and never as coming soon" do
         counted = []
         gone = []
         Card206::LINKS.each do |link|

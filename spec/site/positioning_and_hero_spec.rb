@@ -56,7 +56,8 @@ module Card247
   # The term that needs explaining is "harness"; this is its explanation.
   HARNESS = "An agent harness gives AI the tools, rules and feedback loops it needs to work reliably. " \
             "Loop and Ship applies the same principle to your whole product development process."
-  PLUGIN = "It works in Slack and Microsoft Teams threads and in GitHub issues, on claude.ai and in Claude Code." # cards 267, 289
+  PLUGIN = "It works in Slack and Microsoft Teams threads and in GitHub and GitLab ticket comments, on claude.ai and in Claude Code. " \
+           "Your code can live on GitHub or, with Claude Code, on GitLab." # cards 267, 289, 302
   # Proposed with the spec (the design shows neither): the title is the name and the
   # line above the headline, as today's title is; the description is the hero's lead.
   TITLE = "Loop and Ship: a Claude plugin for product teams and solo builders" # card 267

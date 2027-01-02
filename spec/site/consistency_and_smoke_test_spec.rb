@@ -45,7 +45,7 @@ RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, 
     it "names only the chats the factory has been tried in" do
       within("[data-testid=hero]") do
         expect(page).to have_text("Slack and Microsoft Teams threads")
-        expect(page).to have_text("GitHub issues")
+        expect(page).to have_text("GitHub and GitLab ticket comments") # card 302: "GitHub issues" before; GitLab tried end to end (218)
       end
     end
   end
