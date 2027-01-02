@@ -15,7 +15,7 @@ An agent harness gives AI the tools, rules and feedback loops it needs to work r
 
 What if Heinemeier Hansson, Matt Pocock and Jeff Gothelf had a brainchild? Meet Loop and Ship.
 
-A plugin for Claude. It works in Slack threads and GitHub issues, on claude.ai and in Claude Code. More at [loopandship.com](https://loopandship.com/?utm_source=github&utm_medium=readme).
+A plugin for Claude. It works in Slack and Microsoft Teams threads and in GitHub issues, on claude.ai and in Claude Code. More at [loopandship.com](https://loopandship.com/?utm_source=github&utm_medium=readme).
 
 ## Contents
 
@@ -27,6 +27,7 @@ A plugin for Claude. It works in Slack threads and GitHub issues, on claude.ai a
 - [The plugin](#the-plugin)
 - [Where it runs](#where-it-runs)
 - [What a session needs](#what-a-session-needs)
+- [Microsoft Teams](#microsoft-teams)
 - [Backlog](#backlog)
 - [Evals](#evals)
 - [Releases](#releases)
@@ -110,6 +111,15 @@ Whoever asks Claude to run a step, in chat or anywhere else, needs a session wit
 - the connectors for story map, tracker and chat, authorized for the right team or workspace,
 - `docs/loop-and-ship.md` in the product repo (`/loop-and-ship:setup`).
 
+## Microsoft Teams
+
+Loop and Ship works in Microsoft Teams threads. Before the first post, Teams needs:
+- a Microsoft 365 business plan that includes Teams; a personal or Family account is not enough,
+- the one-time consent of an administrator of your Microsoft tenant to Claude's Microsoft 365 connector,
+- that connector in every chat that reads or writes there.
+
+Claude cannot be mentioned in a Teams channel yet, so someone asks it to read the thread. Teams shows you as the sender of what Claude posts for you; every such post starts with `[Claude via <your name>]`.
+
 ## Backlog
 
 Loop and Ship tracks itself (see [`docs/loop-and-ship.md`](docs/loop-and-ship.md)): open work lives in [GitHub Issues](https://github.com/5v3n/loop-and-ship/issues), ordered on the [story map](https://miro.com/app/board/uXjVEFBXO_k=/). New ideas become cards on your story map and in the backlog with `/to-card`. Its rules make sure it all stays up to date while you move fast without breaking things.
@@ -151,7 +161,7 @@ You need a Claude account.
 3. **Not done yet:** this added the marketplace, not the plugin. Claude now shows Loop and Ship. Press the **+** next to it; on a computer it appears only when the pointer is over the row.
 4. You are done when Claude says that Loop and Ship was added and is ready to use.
 5. Open a **new chat** and write: "Load ground-rules and tell me which version of Loop and Ship is installed." Claude should load the skill from the plugin and name the version. "Unknown skill" means the plugin is not active: back to step 3.
-6. Connect your tools once under **Settings → Connectors**: the story map (e.g. Miro, pick the team the board belongs to), the tracker (e.g. Linear or GitHub Issues), the team chat (e.g. Slack, pick the right workspace) and GitHub, so Claude can read your product's repository.
+6. Connect your tools once under **Settings → Connectors**: the story map (e.g. Miro, pick the team the board belongs to), the tracker (e.g. Linear or GitHub Issues), the team chat (e.g. Slack or Microsoft Teams, pick the right workspace or team) and GitHub, so Claude can read your product's repository.
 7. Start: "Set up Loop and Ship for my product" writes the product's `docs/loop-and-ship.md` (people, story map, tracker, chat). For a product that already has one: "Where does card 12 stand?"
 
 The longer version, also for organizations and with troubleshooting: [docs/install-walkthrough.md](docs/install-walkthrough.md) (screenshots to come).
