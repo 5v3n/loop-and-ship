@@ -15,7 +15,7 @@ An agent harness gives AI the tools, rules and feedback loops it needs to work r
 
 What if Heinemeier Hansson, Matt Pocock and Jeff Gothelf had a brainchild? Meet Loop and Ship.
 
-A plugin for Claude. It works in Slack and Microsoft Teams threads and in GitHub issues, on claude.ai and in Claude Code. More at [loopandship.com](https://loopandship.com/?utm_source=github&utm_medium=readme).
+A plugin for Claude. It works in Slack and Microsoft Teams threads and in GitHub and GitLab ticket comments, on claude.ai and in Claude Code. Your code can live on GitHub or, with Claude Code, on GitLab. More at [loopandship.com](https://loopandship.com/?utm_source=github&utm_medium=readme).
 
 ## Contents
 
@@ -28,6 +28,7 @@ A plugin for Claude. It works in Slack and Microsoft Teams threads and in GitHub
 - [Where it runs](#where-it-runs)
 - [What a session needs](#what-a-session-needs)
 - [Microsoft Teams](#microsoft-teams)
+- [GitLab](#gitlab)
 - [Backlog](#backlog)
 - [Evals](#evals)
 - [Releases](#releases)
@@ -107,7 +108,7 @@ Most skill collections target one developer in the CLI. This one is built for a 
 
 Whoever asks Claude to run a step, in chat or anywhere else, needs a session with:
 - this plugin enabled (an organization marketplace with default access does this for everyone),
-- access to the product repo (GitHub app access for that repo),
+- access to the product repo (on GitHub: GitHub app access for that repo; on GitLab: see [GitLab](#gitlab)),
 - the connectors for story map, tracker and chat, authorized for the right team or workspace,
 - `docs/loop-and-ship.md` in the product repo (`/loop-and-ship:setup`).
 
@@ -119,6 +120,15 @@ Loop and Ship works in Microsoft Teams threads. Before the first post, Teams nee
 - that connector in every chat that reads or writes there.
 
 Claude cannot be mentioned in a Teams channel yet, so someone asks it to read the thread. Teams shows you as the sender of what Claude posts for you; every such post starts with `[Claude via <your name>]`.
+
+## GitLab
+
+Loop and Ship works with a repository on GitLab: its work items (issues) as tracker and thread, merge requests, pipelines and GitLab Pages. It needs:
+- Claude Code on your own machine; Claude on the web cannot work in a GitLab repository yet,
+- GitLab's command-line tool [`glab`](https://docs.gitlab.com/cli/), signed in through the browser with `glab auth login`,
+- the role Developer or higher in the project.
+
+On gitlab.com, a new account may have to verify its identity before its first pipeline runs. Tried with Claude Code on a Mac and a private project on gitlab.com; a company's own GitLab server is not tried. GitLab shows you as the author of what Claude posts for you; every such post starts with `[Claude via <your name>]`.
 
 ## Backlog
 
