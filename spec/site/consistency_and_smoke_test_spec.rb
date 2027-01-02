@@ -40,9 +40,11 @@ RSpec.describe "75 - Landing page: consistency fixes and smoke test (fake door, 
   end
 
   context "when someone checks where it works" do
+    # card 289: Teams has been tried end to end (279, version 1.3.0), so the page names it; before, the
+    # word was kept off the page.
     it "names only the chats the factory has been tried in" do
       within("[data-testid=hero]") do
-        expect(page).not_to have_text("Teams")
+        expect(page).to have_text("Slack and Microsoft Teams threads")
         expect(page).to have_text("GitHub issues")
       end
     end
