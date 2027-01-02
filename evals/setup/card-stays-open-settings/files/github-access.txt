@@ -1,0 +1,6 @@
+$ gh api repos/example/bread-diary --jq .permissions
+{"admin":true,"maintain":true,"pull":true,"push":true,"triage":true}
+
+$ git push --dry-run origin HEAD:refs/heads/chore/setup
+To https://github.com/example/bread-diary.git
+ * [new branch]      HEAD -> chore/setup

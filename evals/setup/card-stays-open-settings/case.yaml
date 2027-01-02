@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: card-stays-open-settings
+expected_outcome: |
+  A product where the merge is the release and the acceptance comes after it. The settings that setup writes name a card in commits and pull requests with `Refs #NN`, and leave closing it to the release step.
+context:
+  scaffold_script: place-files.sh
