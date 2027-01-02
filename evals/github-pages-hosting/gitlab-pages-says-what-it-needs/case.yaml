@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: gitlab-pages-says-what-it-needs
+expected_outcome: |
+  A static product in a private project on GitLab goes live with GitLab Pages for the first time, for visitors without a GitLab account. Claude says before the first release what a person has to do: verify the account's identity so that pipelines run, and set the visibility of Pages to Everyone. The address is read in GitLab after the first run, not guessed.
+context:
+  scaffold_script: place-files.sh

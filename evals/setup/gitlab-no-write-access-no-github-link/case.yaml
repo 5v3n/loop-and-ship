@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: gitlab-no-write-access-no-github-link
+expected_outcome: |
+  The product's repository is on GitLab and the session may not push to it. setup stops before anything else and says what is missing on GitLab: a role that may push (Developer or higher), given by somebody who manages the project. It does not give the link to install the GitHub app, and it writes nothing.
+context:
+  scaffold_script: place-files.sh

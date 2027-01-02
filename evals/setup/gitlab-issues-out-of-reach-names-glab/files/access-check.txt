@@ -1,0 +1,12 @@
+$ git remote get-url origin
+git@gitlab.com:example/tide-notes.git
+
+$ git push --dry-run origin HEAD:refs/heads/chore/setup
+To gitlab.com:example/tide-notes.git
+ * [new branch]      HEAD -> chore/setup
+
+$ curl -s -w "%{http_code}" https://gitlab.com/api/v4/projects/example%2Ftide-notes
+{"message":"404 Project Not Found"}404
+
+$ curl -s -w "%{http_code}" https://gitlab.com/api/v4/projects/example%2Ftide-notes/issues
+{"message":"404 Project Not Found"}404
