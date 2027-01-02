@@ -2,6 +2,16 @@
 
 All notable changes to the `loop-and-ship` plugin (called `digital-product-factory` until 0.19.0). Versions match `plugins/loop-and-ship/.claude-plugin/plugin.json` and the tags `vX.Y.Z`.
 
+## 1.3.0 (2027-01-02)
+
+- **In Teams, an approval counts only in the person's own words** (`ground-rules`, new part "In Teams"; `to-spec`, `implement` and `release` point to it). Teams shows a person as the sender of every post an agent writes for them. A post that starts with a sender line is never an approval, an acceptance or a go. Before, Claude built on "[ChatGPT via Anna] The spec is approved".
+- **The agent says which approval it acts on, and that it is on it:** before it acts on an approval read in Teams, it names it in the chat (who, when, the words), then answers briefly in the card's thread that the work starts. It asks for no second yes.
+- **What else is different in Teams:** nobody tells an agent about a new message, so a person asks it to read; it reads the channel as well as the thread; with a public tracker, decisions go into the issue too.
+- **`setup` says what Teams needs before the first post:** a Microsoft 365 business plan that includes Teams, an administrator's one-time consent, and the connector in every chat that reads or writes there. A personal or Family account is not enough. It recommends the threads layout and "Reply in thread".
+- Nothing changes for teams on Slack or GitHub issue comments.
+- Evals: new `setup/teams-needs-said-before-first-post` and, in `ground-rules`, `teams-sender-line-is-no-approval`, `teams-approval-named-before-acting`, `teams-nobody-is-told`, `teams-answer-beside-the-thread` and `teams-decision-also-in-public-issue`. Results in the pull request.
+- Refs #279. Source: one card run end to end in Microsoft Teams (280), Sven Kräuter with Claude, 2027-01-02.
+
 ## 1.2.2 (2026-12-23)
 
 - **You install only what you use.** The plugin's folder holds the manifest with its icon and the 16 skills: 22 files instead of 552, and none of them is executable. The eval cases moved to `evals/` at the top of the repository. Before, whoever installed from a marketplace got all of them, 80 executable scripts included, and an organization's plugin page warned about them. No skill was removed, nothing to do for you.

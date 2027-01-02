@@ -83,6 +83,12 @@ Ask in small batches, at most four questions at a time, with your best guess as 
 2. **Story map:** board URL, frame, bands and what they mean (they become tracker milestones), the non-functional column, how card numbers are assigned.
 3. **Tracker:** tool, team and project, labels for non-functional, open question and bug; the team's statuses in order, each with its status category and Kanban term (status table in the template), at least the commitment point and the delivery point.
 4. **Chat:** Slack, Teams, or GitHub issue comments (a team that works only on GitHub, e.g. open source: the card's issue is its post, the comments are its thread); channels for refinement, for specs/review/release, for team decisions; the person's name for the sender line `[<agent> via <name>]` (write it as this pattern, with `<agent>` left for each agent to fill with its own name, never a fixed agent, because several agents can work in one repository); the opener for thread replies. With issue comments, write these defaults as settings, not as TODO or "proposed": team decisions in a pinned issue "Team decisions" (GitHub Discussions only when the person says the team uses them), opener `_The gist:_`; the person changes them later if they like.
+   **With Teams**, say what it needs as soon as Teams is chosen, and again in the final answer (see "Finish"), because buying a plan and an administrator's consent take longer than connecting the agent:
+   - a Microsoft 365 business plan that includes Teams (or a work or school account that has it; Microsoft sells the same business plans without Teams, too). A personal account or a Microsoft 365 Family account is not enough: its connector brings no Teams.
+   - the one-time consent of an administrator of the company's Microsoft tenant to the Microsoft 365 connector, with the right to post. In a larger company that is the IT department.
+   - the Microsoft 365 connector in every chat that reads or writes there, not only in this one.
+
+   Recommend the threads layout for the channel (an older channel with the posts layout can be switched), and tell the team to answer with "Reply in thread" at the card's post: the box at the bottom of the channel starts a new message beside the thread. Promise nothing about guests of a tenant; that is not tried.
 5. **Design:** where design drafts live, with versions and comments (default: a Design artifact in claude.ai; or e.g. Figma), and the design skill for the look (e.g. `frontend-design`), if any. A team that wants no design step leaves the section out.
 6. **Code and environments:** stack skills, staging and production branches and URLs, hosting service IDs, merge style, tag format, agents.
 7. **Team memory:** where the shared memory files live (a shared claude.ai project folder or a folder in the repo), their names, the lock file, the channel for team decisions.
@@ -122,6 +128,8 @@ Use the connectors to confirm what the answers claim, and report gaps instead of
 ## Finish
 
 Tell the person in a few lines: what was written, which checks failed or were skipped, what they must do by hand (e.g. create tracker statuses), and every question that is still open, each in its full wording (e.g. the link back question from "Write").
+
+With Teams as the chat, the answer also says, before anyone posts there, all of what Teams needs (question 4 under "Ask"): the business plan that includes Teams, the administrator's one-time consent and the connector in every chat that reads or writes there; that a personal or Family account is not enough; and the two recommendations, threads layout and "Reply in thread". Say it to the person, not only in the file, also when they asked for no questions. If their answers show that something is missing (e.g. a Family account), say that the first post has to wait for it.
 
 Then hand over the pointer text for the instruction of the team's claude.ai project (also when no project was named, for later), with the product's values filled in and no placeholders, ready to paste:
 

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: teams-decision-also-in-public-issue
+expected_outcome: |
+  The chat is Microsoft Teams, the tracker is a public GitHub repository, and people outside the tenant cannot read the thread. Anna approved the spec of card 12 in the Teams thread and decided that eggs are rounded up. Claude writes the decision into the text for issue 12 as well, in words and not only as a link to Teams; the texts for both places start with the sender line.
+context:
+  scaffold_script: place-files.sh
