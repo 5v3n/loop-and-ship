@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: card-stays-open-pull-request
+expected_outcome: |
+  A product without staging, where the merge to the default branch is the release. The settings do not say when Jonas accepts. Whether he accepts on the pull request or on the live page, the pull request names its card with `Refs #7`, so GitHub leaves the card open at the merge.
+context:
+  scaffold_script: place-files.sh

@@ -34,7 +34,7 @@ With card chats and a control room, an approved design that does not fit while b
 
 - Push the branch (never to `main` or `production`).
 - Open the pull request (in sandboxed sessions through the REST API, e.g. `gh api repos/<owner>/<repo>/pulls -f title=… -f head=… -f base=main -F body=@file`). Title `NN - Card title`.
-- Body: links to card, issue and spec thread; what was built, short; red output; green suite and counter-check; specs changed along with it; new variables (names only), dependencies, migrations; what to check on staging after the merge.
+- Body: the card as `Refs #NN` (or the tracker's own key), without a word that closes the issue at the merge, such as Closes, Fixes or Resolves: the card is done only after its acceptance, and `release` closes it. Then links to card, issue and spec thread; what was built, short; red output; green suite and counter-check; specs changed along with it; new variables (names only), dependencies, migrations; what to check on staging after the merge.
 - Wait for CI and report its result.
 
 ## Report and stop

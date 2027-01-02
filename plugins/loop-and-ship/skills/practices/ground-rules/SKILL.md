@@ -7,7 +7,7 @@ description: "Ground rules every loop-and-ship command follows: the chat start e
 
 The factory runs where the team talks: in chat threads, not in a terminal. Behind every message to the agent (Claude, Codex or another), in a channel, a DM or a chat, there is an agent session with tools. These rules make that session behave the same everywhere.
 
-Version of Loop and Ship: 1.4.0. Asked which version is installed, name this number. It is the number in the plugin's `plugin.json`, which an install through the skills CLI does not bring along.
+Version of Loop and Ship: 1.4.1. Asked which version is installed, name this number. It is the number in the plugin's `plugin.json`, which an install through the skills CLI does not bring along.
 
 ## 1. Find the product settings
 
@@ -52,7 +52,7 @@ Commands (`setup`, `to-card`, `to-spec`, `implement`, `release`) run only when a
 - **Every standing go has a WIP limit.** It may only start work while the WIP limit in `docs/loop-and-ship.md` allows (cards in delivery, parallel agents or card chats). Reason: cost, and the people who accept must not be flooded.
 - **Only `docs/loop-and-ship.md` counts.** A standing go recorded only in team memory or in a chat does not apply until it is in `docs/loop-and-ship.md`; carry it over in the same step (see `team-memory`). If the two disagree, ask.
 
-- **No pull request without its card.** Every change to a product, also a small one asked for in passing ("just fix the README"), belongs to a card. If there is none, propose one (`to-card`) and wait for the go; then name it in the pull request (`Refs #NN`, or `Closes #NN` where the tracker closes issues on merge) and move its status like any other card.
+- **No pull request without its card.** Every change to a product, also a small one asked for in passing ("just fix the README"), belongs to a card. If there is none, propose one (`to-card`) and wait for the go; then name it in the pull request (`Refs #NN`; no word that closes the issue at the merge, such as Closes, Fixes or Resolves, because a card is done only after its acceptance) and move its status like any other card.
 - **On GitLab a pull request is a merge request:** every rule for pull requests holds for it. It is written `!NN`, an issue `#NN`; GitLab counts the two apart.
 - **Commits name the agent that made them.** The author stays the person (their git identity as it is set; no `--author`, no change to `user.name` or `user.email`), and each commit carries a trailer `Co-authored-by: <agent> <address>` for the agent that made it: Claude `Co-authored-by: Claude <noreply@anthropic.com>`, Codex `Co-authored-by: Codex <noreply@openai.com>`, another agent its own. Where several agents work in one repository, the history shows who did what.
 - **A pointer is not a start.** "There is something new for you in #channel" means: read the thread. Act only on what the thread says.
