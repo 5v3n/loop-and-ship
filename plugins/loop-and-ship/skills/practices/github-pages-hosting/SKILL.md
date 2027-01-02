@@ -83,16 +83,17 @@ jobs:
 
 ## Looking at a change before it is live
 
-Without staging, a change is looked at locally on its branch. **Every Ready for Review reply carries the commands, ready to copy, for a fresh terminal**: the `cd` into the repository first, then fetch and switch to the pull request's branch, serve the site's folder, and the address to open. Use the preview command from `docs/loop-and-ship.md` if it names one; otherwise:
+Without staging, a change is looked at locally on its branch. **Every Ready for Review reply carries the commands, ready to copy, for a fresh terminal**: fetch and switch to the pull request's branch, serve the site's folder, and the address to open. Use the preview command from `docs/loop-and-ship.md` if it names one; otherwise write "In your clone of the repository:" and below it:
 
 ```
-cd <the repository on the person's computer>
 git fetch origin <branch>
 git switch <branch>
-ruby -run -e httpd <site folder> -p 3000 --bind-address=0.0.0.0
+python3 -m http.server 3000 --directory <site folder>
 ```
 
-Open http://localhost:3000 (`python3 -m http.server 3000 --directory <site folder>` works too). On a phone: the computer's IP with `http://`. After switching branches, reload hard (Cmd+Shift+R) or use a private tab. Back with `git switch main`. Never send a copied snapshot of the files instead: it goes stale with the next commit.
+Open http://localhost:3000. On a phone: the computer's IP with `http://`. After switching branches, reload hard (Cmd+Shift+R) or use a private tab. Back with `git switch main`. Never send a copied snapshot of the files instead: it goes stale with the next commit.
+
+**The thread belongs to everybody, a folder to one person.** In the thread, say "in your clone of the repository" and write no path from a person's computer and no `cd` with a placeholder, also when you know the path: for everybody else the command fails, and a path can hold a user name or a client's name. In the chat with the person, the full `cd` for their computer is fine.
 
 ## Release: the merge to `main`
 
@@ -115,5 +116,6 @@ For a team that wants to collect merges on `main` before they go live, Pages can
 
 ## Versions
 
+- **2027-01-02** (Sven Kräuter, Claude): The preview commands serve the site with Python instead of Ruby, whose web server no longer comes with it, and the thread says "in your clone of the repository" instead of one person's folder (card 297). Source: a setup trial with a static site on macOS.
 - **2026-12-22** (Sven Kräuter, Claude): Workflow with two jobs, a second try and the current versions of GitHub's actions; a fresh run after a failed one; a hint while a product still has the old workflow (card 265). Source: Loop and Ship's own failed Pages runs of 15, 21 and 22 December 2026 (card 263).
 - **2026-12-19** (Sven Kräuter, Claude): New stack skill (card 67). Source: Loop and Ship's own landing page (`pages.yml`, cards 69, 160, 166, 185) and Jule's Good Vibes to Go (setup chat, 2026-12-11). Default changed in the review to `main` as the live branch, `production` as the next stage (Sven, 2026-12-19).

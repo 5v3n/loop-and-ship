@@ -11,6 +11,12 @@ All notable changes to the `loop-and-ship` plugin (called `digital-product-facto
 - **`ground-rules`:** a pull request is a merge request on GitLab, written `!NN`.
 - Evals: new `setup/gitlab-issues-out-of-reach-names-glab` and `setup/gitlab-no-write-access-no-github-link`; as guards, green before the change, `ground-rules/gitlab-merge-request-needs-card`, `story-map-status/gitlab-free-status-change-swaps-label` and `github-pages-hosting/gitlab-pages-says-what-it-needs`. Results in the pull request.
 - Refs #218. Source: a trial on GitLab, Sven Kräuter with Claude, 2027-01-02.
+## 1.3.1 (2027-01-02)
+
+- **The preview commands run without Ruby** (`github-pages-hosting`): a change is looked at locally with `python3 -m http.server 3000 --directory <site folder>`. Before, the skill handed out Ruby's web server, which Ruby has not shipped since 3.0, so the command could stop with "webrick is not found". Python 3 has to be installed; on Windows it may be called `py`.
+- **The thread shows nobody's folders** (`github-pages-hosting`, `implement`): the Ready for Review reply says "in your clone of the repository" and holds no path from a person's computer. Before, it could carry the full path of one person, which fails for everybody else and can name a client. In the chat with the person, the full `cd` is still fine.
+- Evals: `github-pages-hosting/ready-for-review-carries-preview-commands` checks both. A test runs the skill's command as written. Results in the pull request.
+- Refs #297. Source: a setup trial for 218 (GitLab support), Sven Kräuter with Claude, 2027-01-02.
 
 ## 1.3.0 (2027-01-02)
 
