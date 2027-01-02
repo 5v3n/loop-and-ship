@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: card-stays-open-accepted-live
+expected_outcome: |
+  A product where the merge to the default branch is the release and Jonas accepts afterwards, on the live page; settings and thread say so. The pull request names its card with `Refs #7`, and the card stays open until Jonas has accepted it live. A guard: green before card 298, too.
+context:
+  scaffold_script: place-files.sh

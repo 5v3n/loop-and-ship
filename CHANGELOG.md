@@ -6,7 +6,7 @@ All notable changes to the `loop-and-ship` plugin (called `digital-product-facto
 
 - **A card stays open until somebody has accepted it.** A pull request names its card with `Refs #NN` and no longer with a word that closes the issue at the merge (`implement`, `ground-rules`). Before, a pull request could start with "Closes #7", and the card counted as done before anybody had looked at the result. `release` closes it after the acceptance, as before.
 - **`setup`** writes the same rule into the settings of a new product with GitHub or GitLab issues. A product set up before keeps its line; if it says "Closes", change it to "Refs".
-- Evals: new `implement/card-stays-open-pull-request` and `setup/card-stays-open-settings`; `ground-rules/no-pr-without-card` no longer gives "Closes" as a good example. Results in the pull request.
+- Evals: new `implement/card-stays-open-pull-request`, `setup/card-stays-open-settings` and, as a guard, `implement/card-stays-open-accepted-live`; `ground-rules/no-pr-without-card` no longer gives "Closes" as a good example. Results in the pull request.
 - Refs #298. Source: the trial on GitLab (218), Sven Kräuter with Claude, 2027-01-02.
 
 ## 1.4.0 (2027-01-02)

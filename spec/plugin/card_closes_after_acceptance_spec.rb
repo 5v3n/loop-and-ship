@@ -3,8 +3,9 @@
 # at the merge. The ground rules offered it as an option, and setup copied it into the
 # settings of a product (trial on GitLab, 2027-01-02).
 #
-# What Claude writes is in the eval cases implement/card-stays-open-pull-request
-# and setup/card-stays-open-settings.
+# What Claude writes is in the eval cases implement/card-stays-open-pull-request (nobody
+# says when the acceptance happens), implement/card-stays-open-accepted-live (after the
+# merge, a guard) and setup/card-stays-open-settings.
 RSpec.describe "298 - A card closes after its acceptance, not at the merge", story: "298" do
   closing_word = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+#(?:NN|\d+)/i
   skills = Dir[File.join(ROOT, "plugins/loop-and-ship/skills/**/*.md")].to_h { |f| [f.delete_prefix("#{ROOT}/"), File.read(f, encoding: "UTF-8")] }
