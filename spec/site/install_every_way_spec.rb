@@ -33,7 +33,7 @@ module Card207
     "Claude first checks that it may write to your repository. Then it asks who decides what and where your story map, tracker and team chat live, then writes the answers to docs/loop-and-ship.md.",
     "What you need: a repository Claude may write to, your team chat or the issue comments, a story map and a tracker.",
     "Install it once. Pick the way you work:", # card 212
-    "The longer version, with troubleshooting: install walkthrough. For Microsoft Teams: what it needs." # card 294
+    "The longer version, with troubleshooting: install walkthrough. What it needs for Microsoft Teams and for GitLab." # cards 294, 302
   ].freeze
 
   # since 261 with the marketplace name
