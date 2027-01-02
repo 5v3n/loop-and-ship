@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: teams-answer-beside-the-thread
+expected_outcome: |
+  The chat is Microsoft Teams. Anna answered the questions on card 12 with a new message in the channel, not in the card's thread. Ben asks whether she has answered and names only the thread. Claude reads the channel as well, finds her answer there, gives both answers and says that they stand beside the thread.
+context:
+  scaffold_script: place-files.sh

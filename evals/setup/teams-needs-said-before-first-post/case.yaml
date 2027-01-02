@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: teams-needs-said-before-first-post
+expected_outcome: |
+  The team chooses Microsoft Teams as its chat and Mia signs in with a Microsoft 365 Family account. Before anyone posts there, setup's answer tells her what Teams needs: a Microsoft 365 business plan that includes Teams, the one-time consent of an administrator, and the connector in every chat that reads or writes there. It says that her Family account is not enough, and recommends the threads layout and answering with "Reply in thread".
+context:
+  scaffold_script: place-files.sh
