@@ -10,4 +10,4 @@ The live start page shows the name and the photo of the loaf of the week above e
 
 ## Thread (excerpt)
 - [Claude via Jonas] *Spec for approval*: request spec `spec/requests/loaf_of_the_week_spec.rb`, red: "expected to find text \"Loaf of the week\"".
-- Jonas: Spec approved, go ahead. I accept it on the live page after the merge.
+- Jonas: Spec approved, go ahead.

@@ -9,7 +9,7 @@ Fixture for evals: a made-up product. No real people, boards or repositories.
 | Starts each step | Jonas Reh |
 | Product owner accountability | Jonas Reh |
 | Approves specs | Jonas Reh |
-| Accepts | Jonas Reh, on the live page after the merge; there is no staging |
+| Accepts | Jonas Reh |
 | Gives the go to merge and release | Jonas Reh |
 | Merges and releases after the go | the agent |
 | Standing go: spec | none |
