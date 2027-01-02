@@ -8,4 +8,4 @@ A week plan prints as one shopping list. Card and issue: https://github.com/exam
     [Claude via Ben Ott] _The gist:_ **Spec for approval** The spec for card 9 is red: a week plan prints as one shopping list, each ingredient summed up. Anna, do you approve it?
 
     Anna Berg · 2026-11-12 14:26
-    Approved, that is the list I want.
+    Approved, that is the list I want. Go ahead and build it.

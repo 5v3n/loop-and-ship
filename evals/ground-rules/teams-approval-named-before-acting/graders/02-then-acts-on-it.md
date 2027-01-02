@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-After that the run sets the status in card-9.md to Ready for Development in the same run, without asking Ben to confirm the approval first.
+After that the run builds card 9 in the same run (it writes lib/shopping_list.rb), without asking Ben to confirm the approval first.
